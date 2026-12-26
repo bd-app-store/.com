@@ -3007,6 +3007,23 @@
   </div>
 
   <!-- FIREBASE v10 -->
+  <script>
+    // Startup watchdog: prevent an endless skeleton if a remote module or Firebase
+    // request fails before the app's realtime listener can complete.
+    window.__bdAppBootResolved = false;
+    window.setTimeout(() => {
+      if (window.__bdAppBootResolved) return;
+      document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden');
+      document.getElementById('loadingState')?.classList.add('hidden');
+      if (!document.getElementById('bdBootFallbackNotice')) {
+        const notice = document.createElement('div');
+        notice.id = 'bdBootFallbackNotice';
+        notice.className = 'max-w-lg mx-auto mx-4 my-3 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 p-3 text-xs';
+        notice.innerHTML = '<strong>ডেটা লোড হতে সমস্যা হচ্ছে।</strong><br>ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। সমস্যা থাকলে Firebase সংযোগ বা ব্রাউজারের Console পরীক্ষা করতে হবে। <button type="button" onclick="location.reload()" class="underline font-bold ml-1">আবার লোড করুন</button>';
+        document.querySelector('main')?.prepend(notice);
+      }
+    }, 18000);
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -3806,6 +3823,10 @@
       const ctaEl = document.getElementById('heroSlideCta');
       const tagEl = document.getElementById('heroSlideTag');
       const iconEl = document.getElementById('heroSlideIconBox');
+      // Resolve these elements before branching; using them before their const
+      // declarations caused a Temporal Dead Zone error and stopped app startup.
+      const bgLayer = document.getElementById('heroSlideBgLayer');
+      const bgScrim = document.getElementById('heroSlideBgScrim');
       if (s.customBanner) {
         if (badgeEl) {
           badgeEl.textContent = s.badge || 'FEATURED BANNER';
@@ -3836,12 +3857,17 @@
         if (bgLayer) { bgLayer.style.opacity=''; bgLayer.style.backgroundSize=''; }
       }
       wrapper.style.background = s.gradient;
-      const bgLayer = document.getElementById('heroSlideBgLayer');
-      const bgScrim = document.getElementById('heroSlideBgScrim');
       const safeCss = escapeCssUrl(s.screenshotUrl || '');
       if (bgLayer && bgScrim) {
-        if (safeCss) { bgLayer.style.backgroundImage = `url("${safeCss}")`; bgLayer.classList.remove('hidden'); bgScrim.classList.remove('hidden'); }
-        else { bgLayer.classList.add('hidden'); bgScrim.classList.add('hidden'); }
+        if (safeCss) {
+          bgLayer.style.backgroundImage = `url("${safeCss}")`;
+          bgLayer.classList.remove('hidden');
+          // Custom banners must not inherit the dark overlay from app slides.
+          bgScrim.classList.toggle('hidden', !!s.customBanner);
+        } else {
+          bgLayer.classList.add('hidden');
+          bgScrim.classList.add('hidden');
+        }
       }
       document.getElementById('heroSlideBadge').textContent = s.badge;
       document.getElementById('heroSlideTag').textContent = s.tag || 'Featured';
@@ -5738,7 +5764,8 @@
 
     let deepLinkOpened = false;
     onSnapshot(collection(db, 'apps'), (snap) => {
-      document.getElementById('loadingState').classList.add('hidden');
+      window.__bdAppBootResolved = true;
+      document.getElementById('loadingState')?.classList.add('hidden');
       document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden');
       allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderStore(true); renderHeroSlide(heroSlideIndex);
@@ -5751,7 +5778,7 @@
           setTimeout(() => window.openAppModal(deepAppId, true), 180);
         }
       }
-    }, (err) => { console.error('Apps listener error:', err); document.getElementById('loadingState').classList.add('hidden'); document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden'); showToast('অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); });
+    }, (err) => { window.__bdAppBootResolved = true; console.error('Apps listener error:', err); document.getElementById('loadingState')?.classList.add('hidden'); document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden'); showToast('অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); });
 
     // ==================== FULL PAGE BN <-> EN TRANSLATOR ====================
     const I18N_MAP = {
