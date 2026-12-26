@@ -11,7 +11,7 @@
   <meta name="author" content="BD App Store">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#F1F5F9">
-  <link rel="canonical" href="https://bd-store-apps.netlify.app/">
+  <link rel="canonical" href="https://bdappstore.netlify.app/">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./bd%20apps%20icon.png">
   <link rel="apple-touch-icon" href="./bd%20apps%20icon.png">
@@ -1434,7 +1434,7 @@
         <video id="heroSlideVideo" class="hidden absolute inset-0 z-0 w-full h-full object-cover" playsinline muted preload="metadata"></video>
         <div id="heroVideoControls" class="hidden absolute bottom-3 right-3 z-30">
           <button type="button" id="heroVideoSoundBtn" onclick="toggleHeroVideoSound(event)" aria-label="ভিডিওর সাউন্ড চালু করুন" title="সাউন্ড চালু / বন্ধ" class="w-10 h-10 rounded-full bg-black/65 text-white border border-white/35 backdrop-blur-md flex items-center justify-center shadow-lg active:scale-90 transition">
-            <svg id="heroVideoSoundIcon" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg>
+            <svg id="heroVideoSoundIcon" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
           </button>
         </div>
         <div id="heroSlideBgScrim" class="hidden absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-slate-950/75 via-slate-950/45 to-slate-950/20"></div>
@@ -3085,7 +3085,7 @@
         return false;
       });
 
-    const LIVE_STORE_URL = "https://bd-store-apps.netlify.app/";
+    const LIVE_STORE_URL = "https://bdappstore.netlify.app/";
 
     function isAndroidWebViewEnv() {
       const ua = navigator.userAgent || '';
@@ -3973,7 +3973,7 @@
     // Smart hero video behavior: play + sound only while the banner is visible on the Apps tab.
     let heroBannerObserver = null;
     let heroBannerIsVisible = false;
-    let heroBannerManualMute = false;
+    let heroBannerManualMute = true; // Start muted; sound requires an explicit user tap.
 
     function syncHeroBannerPlayback() {
       const video = document.getElementById('heroSlideVideo');
@@ -4000,7 +4000,7 @@
         const visible = !!entry && entry.isIntersecting && entry.intersectionRatio >= 0.55;
         if (visible !== heroBannerIsVisible) {
           heroBannerIsVisible = visible;
-          if (visible) heroBannerManualMute = false; // Re-entering the viewport restores automatic sound.
+          // Preserve the user's sound choice while scrolling; only tab navigation resets it.
         }
         syncHeroBannerPlayback();
       }, { threshold: [0, 0.15, 0.35, 0.55, 0.75, 1] });
@@ -4712,7 +4712,9 @@
 
     // ==================== NAVIGATION, THEME & PAYMENT ====================
     window.switchTab = (tab, fromPopState = false) => {
+      if (tab === 'admin' && !isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন এই পেজ দেখতে পারবেন', 'error');
       if (tab !== 'store') {
+        heroBannerManualMute = true; // Leaving Apps permanently resets sound until the user taps again.
         const heroVideo = document.getElementById('heroSlideVideo');
         if (heroVideo) {
           heroVideo.muted = true;
@@ -4724,7 +4726,6 @@
         }
       }
 
-      if (tab === 'admin' && !isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন এই পেজ দেখতে পারবেন', 'error');
       const changed = tab !== activeTab; activeTab = tab;
       ['store','saved','submit','profile','admin'].forEach(t => document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.toggle('text-blue-500', btn.dataset.tab === tab); btn.classList.toggle('text-slate-400', btn.dataset.tab !== tab); });
@@ -5986,6 +5987,39 @@
 
     // ==================== FULL PAGE BN <-> EN TRANSLATOR ====================
     const I18N_MAP = {
+      "ব্যানার": "Banners",
+      "হোমপেজ ব্যানার কন্ট্রোল": "Homepage Banner Controls",
+      "স্লট নির্বাচন করে মিডিয়া, ক্রম, লেখা, লিংক ও ভিডিও ভলিউম নিয়ন্ত্রণ করুন। সব ব্যানার একই মাপে দেখাবে। ভিডিও চলার সময় শেষ না হওয়া পর্যন্ত স্লাইড বদলাবে না। সর্বোচ্চ ৫টি ব্যানার।": "Choose a slot to control media, order, text, links, and video volume. All banners use the same dimensions. Slides will not change until a video finishes. Up to 5 banners.",
+      "ব্যানার স্লট": "Banner Slot",
+      "ব্যানার ১": "Banner 1",
+      "ব্যানার ২": "Banner 2",
+      "ব্যানার ৩": "Banner 3",
+      "ব্যানার ৪": "Banner 4",
+      "ব্যানার ৫": "Banner 5",
+      "ব্যানার চালু রাখুন": "Enable Banner",
+      "মিডিয়ার ধরন": "Media Type",
+      "ছবি": "Image",
+      "ভিডিও (MP4/WebM)": "Video (MP4/WebM)",
+      "স্লাইডের ক্রম": "Slide Order",
+      "ছবির Direct URL": "Image Direct URL",
+      "ভিডিওর Direct URL (MP4/WebM)": "Video Direct URL (MP4/WebM)",
+      "নোট: এখানে সরাসরি .mp4 বা .webm ভিডিও ফাইলের URL দিন; YouTube watch/share link নয়।": "Note: Enter a direct .mp4 or .webm video file URL here, not a YouTube watch/share link.",
+      "ভিডিওর সাউন্ড / ভলিউম": "Video Sound / Volume",
+      "ভিডিও চালু হলে এই ভলিউম ব্যবহার হবে। দর্শক ব্যানারের 🔊 আইকন থেকে সাউন্ড বন্ধ/চালু করতে পারবেন। ব্রাউজারের autoplay নীতিতে সাউন্ড চালাতে প্রথমে ট্যাপ লাগতে পারে।": "This volume is used when the video starts. Viewers can mute or unmute using the 🔊 banner icon. Browser autoplay policies may require a tap before sound can play.",
+      "ছবির ফিট": "Image Fit",
+      "Cover (ভরে দেখান)": "Cover (Fill Frame)",
+      "Contain (সম্পূর্ণ ছবি)": "Contain (Show Entire Image)",
+      "ব্যাজ / ছোট লেখা": "Badge / Short Text",
+      "শিরোনাম": "Title",
+      "বিবরণ": "Description",
+      "লেখা দেখান": "Show Text",
+      "বাটন দেখান": "Show Button",
+      "বাটনের লেখা": "Button Text",
+      "বাটনের / ব্যানারের লিংক": "Button / Banner Link",
+      "লাইভ প্রিভিউ": "Live Preview",
+      "মিডিয়ার URL দিলে এখানে প্রিভিউ দেখা যাবে": "A preview will appear here when you enter a media URL.",
+      "এই ব্যানার সেভ করুন": "Save This Banner",
+      "এই ব্যানার মুছুন": "Delete This Banner",
       "কিভাবে আপলোড করবেন? (বিস্তারিত গাইড)": "How to Upload? (Detailed Guide)",
       "সব ধাপ টিক দিয়ে প্রস্তুতি নিশ্চিত করুন": "Check off every step to confirm readiness",
       "প্রতিটি ধাপ ভালোভাবে পড়ে সম্পন্ন করে পাশে থাকা চেকবক্সে টিক দিন। সব ৬টি ধাপ প্রস্তুত হলেই সরাসরি ফর্ম পূরণ করে সাবমিট করুন।": "Read each step carefully and check the box once done. When all 6 steps are ready, fill out the form and submit.",
