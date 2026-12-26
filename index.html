@@ -2151,7 +2151,7 @@
           </div>
         </div>
 
-        <div class="bg-slate-900/70 p-1 rounded-2xl grid grid-cols-4 gap-1 border border-white/10">
+        <div class="bg-slate-900/70 p-1 rounded-2xl grid grid-cols-5 gap-1 border border-white/10">
           <button type="button" id="adminTabBtnPending" onclick="switchAdminSubTab('pending')" class="mode-seg-active py-2.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1">
             <span>পেন্ডিং</span>
             <span id="adminPendingPill" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] leading-none">0</span>
@@ -2164,6 +2164,9 @@
           </button>
           <button type="button" id="adminTabBtnStoreApp" onclick="switchAdminSubTab('storeapp')" class="mode-seg-inactive py-2.5 rounded-xl text-[11px] font-bold text-slate-300 transition flex items-center justify-center gap-1">
             <span>স্টোর অ্যাপ</span>
+          </button>
+          <button type="button" id="adminTabBtnBanner" onclick="switchAdminSubTab('banner')" class="mode-seg-inactive py-2.5 rounded-xl text-[11px] font-bold text-slate-300 transition flex items-center justify-center gap-1">
+            <span>ব্যানার</span>
           </button>
         </div>
 
@@ -2290,6 +2293,46 @@
               </div>
             </div>
             <button type="submit" id="saveStoreAppBtn" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-[0.98] transition text-sm">সেভ ও আপডেট করুন</button>
+          </form>
+        </div>
+
+        <div id="adminSubBanner" class="hidden glass-card rounded-3xl p-4 space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div>
+              <span class="section-label text-blue-400">Store Hero Banner</span>
+              <h3 class="text-sm font-bold">হোমপেজ ব্যানার ছবি সেটিংস</h3>
+            </div>
+            <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">Live Sync</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">এখানে সরাসরি ছবির URL দিন। সেভ করলে হোমপেজের উপরের ব্যানার স্লাইডে ছবিটি দেখাবে। JPG, PNG বা WebP Direct Image URL ব্যবহার করুন।</p>
+          <form onsubmit="handleSaveHeroBanner(event)" class="space-y-3">
+            <div class="space-y-1">
+              <label for="heroBannerImageUrl" class="text-[10px] font-bold text-slate-400 uppercase">ব্যানার ছবির URL *</label>
+              <input type="url" id="heroBannerImageUrl" oninput="updateHeroBannerPreview(this.value)" placeholder="https://example.com/banner.jpg" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div class="space-y-1">
+              <label for="heroBannerTitle" class="text-[10px] font-bold text-slate-400 uppercase">ব্যানার শিরোনাম (ঐচ্ছিক)</label>
+              <input type="text" id="heroBannerTitle" maxlength="70" placeholder="যেমন: নতুন অ্যাপ কালেকশন" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div class="space-y-1">
+              <label for="heroBannerSubtitle" class="text-[10px] font-bold text-slate-400 uppercase">ব্যানার বিবরণ (ঐচ্ছিক)</label>
+              <textarea id="heroBannerSubtitle" rows="2" maxlength="180" placeholder="ব্যানার সম্পর্কে ছোট বিবরণ লিখুন" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white resize-none focus:outline-none focus:border-blue-500"></textarea>
+            </div>
+            <div class="space-y-1">
+              <label for="heroBannerLinkUrl" class="text-[10px] font-bold text-slate-400 uppercase">ক্লিক করলে যে লিংকে যাবে (ঐচ্ছিক)</label>
+              <input type="url" id="heroBannerLinkUrl" placeholder="https://example.com" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div class="space-y-2">
+              <label class="text-[10px] font-bold text-slate-400 uppercase">ছবির প্রিভিউ</label>
+              <div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-900/60 aspect-[16/9] flex items-center justify-center">
+                <img id="heroBannerPreview" src="" alt="Banner preview" class="hidden w-full h-full object-cover">
+                <span id="heroBannerPreviewEmpty" class="text-xs text-slate-400">ছবির URL দিলে এখানে প্রিভিউ দেখা যাবে</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="submit" id="saveHeroBannerBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-[0.98] transition text-sm">ব্যানার সেভ করুন</button>
+              <button type="button" onclick="clearHeroBanner()" class="bg-slate-800/80 border border-white/10 text-slate-200 font-bold py-3 rounded-2xl text-sm">ব্যানার সরান</button>
+            </div>
           </form>
         </div>
 
@@ -3727,7 +3770,19 @@
           gradient: appGradients[idx % appGradients.length]
         };
       });
-      return [...trendingSlides, ...HERO_SLIDES];
+      const customBannerUrl = normalizeImageUrl(storeAppConfig.heroBannerImageUrl || '');
+      const customBannerSlides = customBannerUrl ? [{
+        badge: 'Featured Banner',
+        tag: 'BD App Store',
+        title: String(storeAppConfig.heroBannerTitle || 'বিশেষ আয়োজন').slice(0, 70),
+        desc: String(storeAppConfig.heroBannerSubtitle || 'নতুন আপডেট ও বিশেষ কালেকশন দেখুন।').slice(0, 180),
+        cta: storeAppConfig.heroBannerLinkUrl ? 'বিস্তারিত দেখুন →' : 'BD App Store',
+        bannerLinkUrl: sanitizeHttpUrl(storeAppConfig.heroBannerLinkUrl || ''),
+        iconUrl: '',
+        screenshotUrl: customBannerUrl,
+        gradient: 'linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #4338CA 100%)'
+      }] : [];
+      return [...customBannerSlides, ...trendingSlides, ...HERO_SLIDES];
     }
 
     function renderHeroSlide(idx) {
@@ -3778,7 +3833,7 @@
     window.jumpHeroSlide = (i) => { renderHeroSlide(i); restartHeroCarousel(); };
     window.pauseHeroCarousel = () => clearInterval(heroCarouselTimer);
     window.resumeHeroCarousel = () => { if (!heroDismissedThisSession) restartHeroCarousel(); };
-    window.handleHeroSlideAction = () => { if (heroSuppressClick) return; const s = buildActiveHeroSlides()[heroSlideIndex]; if (!s) return; if (s.action === 'installStoreApp') return window.triggerPwaInstall(); if (s.appId) return window.openAppModal(s.appId); if (s.tab) window.switchTab(s.tab); };
+    window.handleHeroSlideAction = () => { if (heroSuppressClick) return; const s = buildActiveHeroSlides()[heroSlideIndex]; if (!s) return; if (s.action === 'installStoreApp') return window.triggerPwaInstall(); if (s.bannerLinkUrl) { window.open(s.bannerLinkUrl, '_blank', 'noopener,noreferrer'); return; } if (s.appId) return window.openAppModal(s.appId); if (s.tab) window.switchTab(s.tab); };
     window.dismissHeroCarousel = () => { heroDismissedThisSession = true; sessionStorage.setItem('bd_hero_dismissed', '1'); clearInterval(heroCarouselTimer); const w = document.getElementById('heroCarouselWrapper'); if (w) { w.classList.add('hero-banner-closing'); setTimeout(() => w.remove(), 360); } };
     function restartHeroCarousel() { clearInterval(heroCarouselTimer); if (!heroDismissedThisSession) heroCarouselTimer = setInterval(() => renderHeroSlide(heroSlideIndex + 1), 3600); }
 
@@ -4130,7 +4185,8 @@
     // ==================== ADMIN PANEL ====================
     window.switchAdminSubTab = (sub) => {
       adminSubTab = sub;
-      const map = { pending: ['adminTabBtnPending', 'adminSubPending'], upload: ['adminTabBtnUpload', 'adminSubUpload'], manage: ['adminTabBtnManage', 'adminSubManage'], storeapp: ['adminTabBtnStoreApp', 'adminSubStoreApp'] };
+      if (sub === 'banner') populateHeroBannerAdminForm();
+      const map = { pending: ['adminTabBtnPending', 'adminSubPending'], upload: ['adminTabBtnUpload', 'adminSubUpload'], manage: ['adminTabBtnManage', 'adminSubManage'], storeapp: ['adminTabBtnStoreApp', 'adminSubStoreApp'], banner: ['adminTabBtnBanner', 'adminSubBanner'] };
       Object.entries(map).forEach(([key, [btnId, panelId]]) => {
         const active = key === sub;
         document.getElementById(btnId).className = `${active ? 'mode-seg-active' : 'mode-seg-inactive text-slate-300'} py-2.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1`;
@@ -5158,6 +5214,80 @@
       }
     };
 
+    // ==================== ADMIN HERO BANNER SETTINGS ====================
+    window.updateHeroBannerPreview = (value) => {
+      const img = document.getElementById('heroBannerPreview');
+      const empty = document.getElementById('heroBannerPreviewEmpty');
+      const safeUrl = sanitizeHttpUrl(String(value || '').trim());
+      if (img) {
+        if (safeUrl) {
+          img.onerror = () => { img.classList.add('hidden'); if (empty) { empty.textContent = 'ছবিটি লোড করা যায়নি—সঠিক Direct Image URL দিন'; empty.classList.remove('hidden'); } };
+          img.onload = () => { img.classList.remove('hidden'); if (empty) empty.classList.add('hidden'); };
+          img.src = safeUrl;
+        } else {
+          img.removeAttribute('src'); img.classList.add('hidden');
+          if (empty) { empty.textContent = 'ছবির URL দিলে এখানে প্রিভিউ দেখা যাবে'; empty.classList.remove('hidden'); }
+        }
+      }
+    };
+    function populateHeroBannerAdminForm() {
+      const url = document.getElementById('heroBannerImageUrl');
+      const title = document.getElementById('heroBannerTitle');
+      const subtitle = document.getElementById('heroBannerSubtitle');
+      const link = document.getElementById('heroBannerLinkUrl');
+      if (url) url.value = storeAppConfig.heroBannerImageUrl || '';
+      if (title) title.value = storeAppConfig.heroBannerTitle || '';
+      if (subtitle) subtitle.value = storeAppConfig.heroBannerSubtitle || '';
+      if (link) link.value = storeAppConfig.heroBannerLinkUrl || '';
+      window.updateHeroBannerPreview(storeAppConfig.heroBannerImageUrl || '');
+    }
+    window.handleSaveHeroBanner = async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন ব্যানার পরিবর্তন করতে পারবেন', 'error');
+      const imageUrl = sanitizeHttpUrl(document.getElementById('heroBannerImageUrl').value.trim());
+      if (!imageUrl) return showToast('সঠিক ছবির HTTP/HTTPS URL দিন', 'error');
+      const linkUrlRaw = document.getElementById('heroBannerLinkUrl').value.trim();
+      const linkUrl = linkUrlRaw ? sanitizeHttpUrl(linkUrlRaw) : '';
+      if (linkUrlRaw && !linkUrl) return showToast('সঠিক HTTP/HTTPS লিংক দিন', 'error');
+      const btn = document.getElementById('saveHeroBannerBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...'; }
+      const payload = {
+        heroBannerImageUrl: imageUrl,
+        heroBannerTitle: document.getElementById('heroBannerTitle').value.trim().slice(0, 70),
+        heroBannerSubtitle: document.getElementById('heroBannerSubtitle').value.trim().slice(0, 180),
+        heroBannerLinkUrl: linkUrl,
+        heroBannerUpdatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, 'store_config', 'official_app'), payload, { merge: true });
+        storeAppConfig = { ...storeAppConfig, ...payload };
+        renderHeroSlide(0);
+        showToast('হোমপেজ ব্যানার সফলভাবে আপডেট হয়েছে!', 'success');
+      } catch (err) {
+        console.error('Hero banner save error:', err);
+        showToast('ব্যানার সেভ হয়নি—Firebase Rules ও সংযোগ পরীক্ষা করুন', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'ব্যানার সেভ করুন'; }
+      }
+    };
+    window.clearHeroBanner = async () => {
+      if (!isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন ব্যানার সরাতে পারবেন', 'error');
+      if (!confirm('হোমপেজের কাস্টম ব্যানার সরিয়ে ফেলবেন?')) return;
+      try {
+        await setDoc(doc(db, 'store_config', 'official_app'), {
+          heroBannerImageUrl: '', heroBannerTitle: '', heroBannerSubtitle: '',
+          heroBannerLinkUrl: '', heroBannerUpdatedAt: serverTimestamp()
+        }, { merge: true });
+        storeAppConfig = { ...storeAppConfig, heroBannerImageUrl: '', heroBannerTitle: '', heroBannerSubtitle: '', heroBannerLinkUrl: '' };
+        populateHeroBannerAdminForm();
+        renderHeroSlide(0);
+        showToast('কাস্টম ব্যানার সরানো হয়েছে', 'success');
+      } catch (err) {
+        console.error('Hero banner clear error:', err);
+        showToast('ব্যানার সরানো যায়নি', 'error');
+      }
+    };
+
     // ==================== ADMIN CRUD ====================
     window.handleSaveApp = async (e) => {
       e.preventDefault(); if (!isAdminUser(currentUser)) return;
@@ -5530,6 +5660,7 @@
       if (snap.exists()) {
         storeAppConfig = { ...storeAppConfig, ...snap.data() };
         applyStoreAppConfigUI();
+        renderHeroSlide(heroSlideIndex);
       }
     }, (err) => { console.error('Store config listener error:', err); showToast('স্টোর সেটিংস লোড হয়নি। Firebase Rules পরীক্ষা করুন।', 'error'); });
 
