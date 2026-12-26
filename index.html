@@ -2134,10 +2134,7 @@
                   </div>
                 </div>
                 <div class="min-w-0 flex-1 space-y-1">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/90 text-white border border-white/15 shadow-sm max-w-full">
-                    <span class="text-[11px] font-bold text-white truncate">স্বয়ংক্রিয় একাউন্ট</span>
-                  </div>
-                  <p id="adminBioPreview" class="hidden text-[11px] text-white bg-slate-950/85 px-2.5 py-1 rounded-xl border border-white/15 line-clamp-2"></p>
+                  <p id="adminBioPreview" class="hidden text-[11px] text-white/90 line-clamp-2"></p>
                 </div>
               </div>
             </div>
@@ -3948,11 +3945,10 @@
         syncSoundIcon();
         videoLayer.onended = () => { if (heroSlideIndex === slides.indexOf(s)) restartHeroCarousel(); };
         videoLayer.onerror = () => { console.error('Hero banner video could not be loaded:', s.videoUrl); videoLayer.dataset.failed='1'; showToast('ব্যানার ভিডিও লোড হয়নি—Direct MP4/WebM URL পরীক্ষা করুন','error'); restartHeroCarousel(); };
-        // Start muted on every visit; sound is enabled only by an explicit speaker-button tap.
-        videoLayer.play().then(() => clearInterval(heroCarouselTimer)).catch(() => {
-          clearInterval(heroCarouselTimer);
-          showToast('ভিডিও চালাতে ব্যানারে ট্যাপ করুন', 'info');
-        });
+        // Playback and sound are controlled by banner visibility + active tab.
+        heroBannerManualMute = false;
+        clearInterval(heroCarouselTimer);
+        requestAnimationFrame(() => syncHeroBannerPlayback());
       }
       document.getElementById('heroSlideBadge').textContent = s.badge;
       document.getElementById('heroSlideTag').textContent = s.tag || 'Featured';
@@ -3972,6 +3968,48 @@
       if (dots) {
         dots.innerHTML = slides.map((_, i) => `<button type="button" onclick="event.stopPropagation(); jumpHeroSlide(${i})" class="h-1.5 rounded-full transition-all ${i === heroSlideIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/40'}"></button>`).join('');
       }
+    }
+
+    // Smart hero video behavior: play + sound only while the banner is visible on the Apps tab.
+    let heroBannerObserver = null;
+    let heroBannerIsVisible = false;
+    let heroBannerManualMute = false;
+
+    function syncHeroBannerPlayback() {
+      const video = document.getElementById('heroSlideVideo');
+      if (!video || video.classList.contains('hidden') || !video.src) return;
+      const shouldPlay = heroBannerIsVisible && activeTab === 'store' && !document.hidden;
+      if (!shouldPlay) {
+        video.muted = true;
+        video.pause();
+        return;
+      }
+      video.muted = heroBannerManualMute;
+      video.play().catch(() => {
+        // Autoplay with sound may be blocked by the browser; the sound button remains available.
+        if (!video.muted) video.muted = true;
+      });
+    }
+
+    function initHeroBannerVisibility() {
+      const wrapper = document.getElementById('heroCarouselWrapper');
+      if (!wrapper) return;
+      if (heroBannerObserver) heroBannerObserver.disconnect();
+      heroBannerObserver = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        const visible = !!entry && entry.isIntersecting && entry.intersectionRatio >= 0.55;
+        if (visible !== heroBannerIsVisible) {
+          heroBannerIsVisible = visible;
+          if (visible) heroBannerManualMute = false; // Re-entering the viewport restores automatic sound.
+        }
+        syncHeroBannerPlayback();
+      }, { threshold: [0, 0.15, 0.35, 0.55, 0.75, 1] });
+      heroBannerObserver.observe(wrapper);
+      document.addEventListener('visibilitychange', syncHeroBannerPlayback);
+      window.addEventListener('pagehide', () => {
+        const video = document.getElementById('heroSlideVideo');
+        if (video) { video.muted = true; video.pause(); }
+      });
     }
 
     function initHeroSwipe() {
@@ -4678,6 +4716,7 @@
         const heroVideo = document.getElementById('heroSlideVideo');
         if (heroVideo) {
           heroVideo.muted = true;
+          heroVideo.pause();
           const icon = document.getElementById('heroVideoSoundIcon');
           const button = document.getElementById('heroVideoSoundBtn');
           if (icon) icon.innerHTML = '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>';
@@ -4694,6 +4733,7 @@
       if (tab === 'saved') renderSaved(); if (tab === 'profile') renderProfile(); if (tab === 'submit') { renderMySubmissions(); refreshMySubmissionsStatus(); } if (tab === 'admin') renderAdminDashboard();
       if (changed && !fromPopState) pushNavState({ tab });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'store') setTimeout(() => syncHeroBannerPlayback(), 180);
     };
 
     function applyTheme(mode) {
@@ -5408,8 +5448,13 @@
       const video = document.getElementById('heroSlideVideo');
       if (!video) return;
       video.muted = !video.muted;
+      heroBannerManualMute = video.muted;
       if (!video.muted && video.volume === 0) video.volume = 0.8;
-      if (!video.paused) video.play().catch(() => {});
+      if (activeTab === 'store' && heroBannerIsVisible && !document.hidden) {
+        video.play().catch(() => { video.muted = true; });
+      } else {
+        video.muted = true;
+      }
       const icon = document.getElementById('heroVideoSoundIcon');
       const button = document.getElementById('heroVideoSoundBtn');
       const muted = video.muted || video.volume === 0;
@@ -5891,6 +5936,7 @@
     renderCategoryChips();
     renderHeroSlide(0);
     initHeroSwipe();
+    initHeroBannerVisibility();
     restartHeroCarousel();
     renderProfile();
     renderMySubmissions();
