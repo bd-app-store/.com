@@ -1197,7 +1197,57 @@
       color: #92400E !important;
     }
 
-  </style>
+  
+    /* Full-page loading state shown while the initial Firebase app snapshot loads */
+    .page-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: max(18px, env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom));
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .22s ease, visibility .22s ease;
+    }
+    html:not(.light) .page-loading-overlay { background: #0b1220; color: #e2e8f0; }
+    .page-loading-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .page-loading-inner { width: 100%; max-width: 760px; margin: 0 auto; }
+    .page-skeleton-top { display:flex; align-items:center; gap:12px; margin: 8px 2px 18px; }
+    .page-skel-logo { width:42px; height:42px; border-radius:13px; flex:none; }
+    .page-skel-search { height:48px; border-radius:28px; flex:1; }
+    .page-skel-avatar { width:42px; height:42px; border-radius:50%; flex:none; }
+    .page-skeleton-categories { display:flex; gap:10px; overflow:hidden; margin:0 0 28px; }
+    .page-skeleton-categories span { height:42px; min-width:82px; border-radius:24px; }
+    .page-skeleton-categories span:first-child { min-width:70px; }
+    .page-skel-hero { height: min(410px, 54vw); min-height:245px; border-radius:30px; margin-bottom:28px; }
+    .page-skeleton-heading { display:flex; justify-content:space-between; align-items:center; gap:14px; margin:0 0 16px; }
+    .page-skeleton-heading span:first-child { width:145px; height:23px; border-radius:8px; }
+    .page-skeleton-heading span:last-child { width:68px; height:26px; border-radius:18px; }
+    .page-skeleton-list { display:grid; gap:14px; }
+    .page-skeleton-card { display:flex; align-items:center; gap:14px; min-height:144px; padding:18px; border-radius:25px; background:rgba(255,255,255,.88); box-shadow:0 5px 18px rgba(15,23,42,.055); }
+    html:not(.light) .page-skeleton-card { background:rgba(30,41,59,.78); }
+    .page-skel-icon { width:96px; height:96px; border-radius:22px; flex:none; }
+    .page-skel-lines { flex:1; min-width:0; display:grid; gap:11px; }
+    .page-skel-lines span { height:15px; border-radius:12px; }
+    .page-skel-lines span:nth-child(1) { width:58%; }
+    .page-skel-lines span:nth-child(2) { width:88%; }
+    .page-skel-lines span:nth-child(3) { width:48%; }
+    .page-skel-action { width:108px; height:62px; border-radius:18px; flex:none; }
+    .page-skeleton-bottom { position:fixed; z-index:1; left:0; right:0; bottom:0; display:flex; justify-content:space-around; gap:14px; padding:15px 18px calc(15px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.94); border-top:1px solid rgba(148,163,184,.2); backdrop-filter:blur(14px); }
+    html:not(.light) .page-skeleton-bottom { background:rgba(15,23,42,.96); }
+    .page-skeleton-bottom span { width:54px; height:34px; border-radius:12px; }
+    @media (max-width:480px) {
+      .page-skel-hero { min-height:250px; height: min(410px, 62vw); }
+      .page-skeleton-card { min-height:144px; padding:16px; gap:13px; }
+      .page-skel-icon { width:96px; height:96px; }
+      .page-skel-action { width:clamp(76px,20vw,108px); height:62px; }
+    }
+
+</style>
   <script>
     (function() {
       var t = localStorage.getItem('bd_theme');
@@ -1212,6 +1262,32 @@
   </script>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
+
+  <!-- FULL PAGE INITIAL LOADING SKELETON -->
+  <div id="pageLoadingOverlay" class="page-loading-overlay" role="status" aria-live="polite" aria-label="পেজ লোড হচ্ছে">
+    <div class="page-loading-inner">
+      <div class="page-skeleton-top">
+        <div class="skeleton-box page-skel-logo"></div>
+        <div class="skeleton-box page-skel-search"></div>
+        <div class="skeleton-box page-skel-avatar"></div>
+      </div>
+      <div class="page-skeleton-categories">
+        <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
+      </div>
+      <div class="skeleton-box page-skel-hero"></div>
+      <div class="page-skeleton-heading"><span class="skeleton-box"></span><span class="skeleton-box"></span></div>
+      <div class="page-skeleton-list">
+        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+      </div>
+    </div>
+    <div class="page-skeleton-bottom">
+      <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
+    </div>
+  </div>
+
 
   <!-- PWA INSTALL POPUP -->
   <div id="pwaInstallBanner" class="hidden fixed inset-0 z-[80] items-center justify-center p-4">
@@ -5476,6 +5552,7 @@
     let deepLinkOpened = false;
     onSnapshot(collection(db, 'apps'), (snap) => {
       document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden');
       allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderStore(true); renderHeroSlide(heroSlideIndex);
       if (activeTab === 'saved') renderSaved(); if (activeTab === 'admin') renderAdminDashboard();
@@ -5487,7 +5564,7 @@
           setTimeout(() => window.openAppModal(deepAppId, true), 180);
         }
       }
-    }, (err) => { console.error('Apps listener error:', err); document.getElementById('loadingState').classList.add('hidden'); showToast('অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); });
+    }, (err) => { console.error('Apps listener error:', err); document.getElementById('loadingState').classList.add('hidden'); document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden'); showToast('অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); });
 
     // ==================== FULL PAGE BN <-> EN TRANSLATOR ====================
     const I18N_MAP = {
