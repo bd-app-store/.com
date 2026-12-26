@@ -1432,10 +1432,11 @@
       <div id="heroCarouselWrapper" onmouseenter="pauseHeroCarousel()" onmouseleave="resumeHeroCarousel()" class="hero-shimmer hero-fixed-frame relative overflow-hidden hero-gradient rounded-3xl p-5 shadow-2xl shadow-indigo-950/40 border border-white/20 transition-all">
         <div id="heroSlideBgLayer" class="hidden absolute inset-0 z-0 pointer-events-none bg-cover bg-center opacity-70 scale-[1.02] transition-all duration-500"></div>
         <video id="heroSlideVideo" class="hidden absolute inset-0 z-0 w-full h-full object-cover" playsinline muted preload="metadata"></video>
-        <div id="heroVideoControls" class="hidden absolute top-3 right-3 z-30 flex items-center gap-2">
-          <button type="button" id="heroVideoSoundBtn" onclick="toggleHeroVideoSound(event)" aria-label="ভিডিওর সাউন্ড চালু বা বন্ধ করুন" title="Sound on/off" class="w-9 h-9 rounded-full bg-black/65 text-white border border-white/30 backdrop-blur flex items-center justify-center text-lg shadow-lg">🔊</button>
+        <div id="heroVideoControls" class="hidden absolute bottom-3 right-3 z-30">
+          <button type="button" id="heroVideoSoundBtn" onclick="toggleHeroVideoSound(event)" aria-label="ভিডিওর সাউন্ড চালু করুন" title="সাউন্ড চালু / বন্ধ" class="w-10 h-10 rounded-full bg-black/65 text-white border border-white/35 backdrop-blur-md flex items-center justify-center shadow-lg active:scale-90 transition">
+            <svg id="heroVideoSoundIcon" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg>
+          </button>
         </div>
-        <button type="button" id="heroVideoEnableSound" onclick="enableHeroVideoSound(event)" class="hidden absolute inset-x-0 bottom-4 z-30 mx-auto w-max max-w-[90%] rounded-full bg-black/75 border border-white/30 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur">▶ সাউন্ডসহ ভিডিও চালু করুন</button>
         <div id="heroSlideBgScrim" class="hidden absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-slate-950/75 via-slate-950/45 to-slate-950/20"></div>
         <div class="relative z-10 flex items-center justify-between gap-2 mb-1">
           <div class="inline-flex items-center gap-1.5 bg-black/25 backdrop-blur-md border border-white/15 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase text-white">
@@ -1466,10 +1467,7 @@
           </div>
         </div>
 
-        <div class="relative z-10 mt-2 space-y-2">
-          <div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
-            <div id="heroProgressBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 12.5%;"></div>
-          </div>
+        <div class="relative z-10 mt-2">
           <div id="heroSlideDots" class="flex items-center justify-center gap-1.5"></div>
         </div>
       </div>
@@ -3875,8 +3873,8 @@
         videoLayer.onerror = null;
         delete videoLayer.dataset.failed;
         videoLayer.pause();
+        videoLayer.muted = true;
         document.getElementById('heroVideoControls')?.classList.add('hidden');
-        document.getElementById('heroVideoEnableSound')?.classList.add('hidden');
         videoLayer.onvolumechange = null;
         videoLayer.removeAttribute('src');
         videoLayer.load();
@@ -3930,30 +3928,30 @@
         videoLayer.classList.remove('hidden');
         videoLayer.src = s.videoUrl;
         videoLayer.volume = Math.max(0, Math.min(1, Number(s.volume ?? 80) / 100));
-        videoLayer.muted = false;
+        videoLayer.muted = true;
         videoLayer.playsInline = true;
         videoLayer.controls = false;
         const soundControls = document.getElementById('heroVideoControls');
         const soundBtn = document.getElementById('heroVideoSoundBtn');
         const enableSoundBtn = document.getElementById('heroVideoEnableSound');
         if (soundControls) soundControls.classList.remove('hidden');
-        if (enableSoundBtn) enableSoundBtn.classList.add('hidden');
-        if (soundBtn) soundBtn.textContent = '🔊';
-        videoLayer.onvolumechange = () => {
-          if (soundBtn) soundBtn.textContent = (videoLayer.muted || videoLayer.volume === 0) ? '🔇' : '🔊';
+        const syncSoundIcon = () => {
+          const muted = videoLayer.muted || videoLayer.volume === 0;
+          const icon = document.getElementById('heroVideoSoundIcon');
+          const button = document.getElementById('heroVideoSoundBtn');
+          if (icon) icon.innerHTML = muted
+            ? '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>'
+            : '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19 5a10 10 0 0 1 0 14"/>';
+          if (button) { button.setAttribute('aria-label', muted ? 'ভিডিওর সাউন্ড চালু করুন' : 'ভিডিওর সাউন্ড বন্ধ করুন'); button.title = muted ? 'সাউন্ড চালু করুন' : 'সাউন্ড বন্ধ করুন'; }
         };
+        videoLayer.onvolumechange = syncSoundIcon;
+        syncSoundIcon();
         videoLayer.onended = () => { if (heroSlideIndex === slides.indexOf(s)) restartHeroCarousel(); };
         videoLayer.onerror = () => { console.error('Hero banner video could not be loaded:', s.videoUrl); videoLayer.dataset.failed='1'; showToast('ব্যানার ভিডিও লোড হয়নি—Direct MP4/WebM URL পরীক্ষা করুন','error'); restartHeroCarousel(); };
+        // Start muted on every visit; sound is enabled only by an explicit speaker-button tap.
         videoLayer.play().then(() => clearInterval(heroCarouselTimer)).catch(() => {
-          // Browsers often block autoplay with sound. Start muted, and offer a one-tap sound action.
-          videoLayer.muted = true;
-          videoLayer.play().then(() => {
-            clearInterval(heroCarouselTimer);
-            if (enableSoundBtn) enableSoundBtn.classList.remove('hidden');
-          }).catch(() => {
-            clearInterval(heroCarouselTimer);
-            if (enableSoundBtn) enableSoundBtn.classList.remove('hidden');
-          });
+          clearInterval(heroCarouselTimer);
+          showToast('ভিডিও চালাতে ব্যানারে ট্যাপ করুন', 'info');
         });
       }
       document.getElementById('heroSlideBadge').textContent = s.badge;
@@ -3968,7 +3966,7 @@
           : (HERO_ICONS[s.icon] || HERO_ICONS.shield);
       }
       document.getElementById('heroSlideCounter').textContent = `${heroSlideIndex + 1} / ${slides.length}`;
-      document.getElementById('heroProgressBar').style.width = `${((heroSlideIndex + 1) / slides.length) * 100}%`;
+      const progressBar = document.getElementById('heroProgressBar'); if (progressBar) progressBar.style.width = `${((heroSlideIndex + 1) / slides.length) * 100}%`;
       track.classList.remove('hero-slide-anim'); void track.offsetWidth; track.classList.add('hero-slide-anim');
       const dots = document.getElementById('heroSlideDots');
       if (dots) {
@@ -4676,6 +4674,17 @@
 
     // ==================== NAVIGATION, THEME & PAYMENT ====================
     window.switchTab = (tab, fromPopState = false) => {
+      if (tab !== 'store') {
+        const heroVideo = document.getElementById('heroSlideVideo');
+        if (heroVideo) {
+          heroVideo.muted = true;
+          const icon = document.getElementById('heroVideoSoundIcon');
+          const button = document.getElementById('heroVideoSoundBtn');
+          if (icon) icon.innerHTML = '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>';
+          if (button) { button.setAttribute('aria-label', 'ভিডিওর সাউন্ড চালু করুন'); button.title = 'সাউন্ড চালু করুন'; }
+        }
+      }
+
       if (tab === 'admin' && !isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন এই পেজ দেখতে পারবেন', 'error');
       const changed = tab !== activeTab; activeTab = tab;
       ['store','saved','submit','profile','admin'].forEach(t => document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tab));
@@ -5401,19 +5410,13 @@
       video.muted = !video.muted;
       if (!video.muted && video.volume === 0) video.volume = 0.8;
       if (!video.paused) video.play().catch(() => {});
-      const prompt = document.getElementById('heroVideoEnableSound');
-      if (prompt) prompt.classList.toggle('hidden', !video.muted);
-    };
-    window.enableHeroVideoSound = (event) => {
-      event?.stopPropagation();
-      const video = document.getElementById('heroSlideVideo');
-      if (!video) return;
-      video.muted = false;
-      if (video.volume === 0) video.volume = 0.8;
-      video.play().then(() => document.getElementById('heroVideoEnableSound')?.classList.add('hidden')).catch(() => {
-        video.muted = true;
-        showToast('সাউন্ড চালু করতে আবার ভিডিওতে ট্যাপ করুন','info');
-      });
+      const icon = document.getElementById('heroVideoSoundIcon');
+      const button = document.getElementById('heroVideoSoundBtn');
+      const muted = video.muted || video.volume === 0;
+      if (icon) icon.innerHTML = muted
+        ? '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>'
+        : '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19 5a10 10 0 0 1 0 14"/>';
+      if (button) { button.setAttribute('aria-label', muted ? 'ভিডিওর সাউন্ড চালু করুন' : 'ভিডিওর সাউন্ড বন্ধ করুন'); button.title = muted ? 'সাউন্ড চালু করুন' : 'সাউন্ড বন্ধ করুন'; }
     };
     window.updateHeroBannerPreview = (value) => {
       const field = document.getElementById('heroBannerImageUrl');
