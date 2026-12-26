@@ -1432,6 +1432,10 @@
       <div id="heroCarouselWrapper" onmouseenter="pauseHeroCarousel()" onmouseleave="resumeHeroCarousel()" class="hero-shimmer hero-fixed-frame relative overflow-hidden hero-gradient rounded-3xl p-5 shadow-2xl shadow-indigo-950/40 border border-white/20 transition-all">
         <div id="heroSlideBgLayer" class="hidden absolute inset-0 z-0 pointer-events-none bg-cover bg-center opacity-70 scale-[1.02] transition-all duration-500"></div>
         <video id="heroSlideVideo" class="hidden absolute inset-0 z-0 w-full h-full object-cover" playsinline muted preload="metadata"></video>
+        <div id="heroVideoControls" class="hidden absolute top-3 right-3 z-30 flex items-center gap-2">
+          <button type="button" id="heroVideoSoundBtn" onclick="toggleHeroVideoSound(event)" aria-label="ভিডিওর সাউন্ড চালু বা বন্ধ করুন" title="Sound on/off" class="w-9 h-9 rounded-full bg-black/65 text-white border border-white/30 backdrop-blur flex items-center justify-center text-lg shadow-lg">🔊</button>
+        </div>
+        <button type="button" id="heroVideoEnableSound" onclick="enableHeroVideoSound(event)" class="hidden absolute inset-x-0 bottom-4 z-30 mx-auto w-max max-w-[90%] rounded-full bg-black/75 border border-white/30 px-4 py-2 text-xs font-bold text-white shadow-xl backdrop-blur">▶ সাউন্ডসহ ভিডিও চালু করুন</button>
         <div id="heroSlideBgScrim" class="hidden absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-slate-950/75 via-slate-950/45 to-slate-950/20"></div>
         <div class="relative z-10 flex items-center justify-between gap-2 mb-1">
           <div class="inline-flex items-center gap-1.5 bg-black/25 backdrop-blur-md border border-white/15 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase text-white">
@@ -2313,10 +2317,10 @@
 
         <div id="adminSubBanner" class="hidden glass-card rounded-3xl p-4 space-y-4">
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-            <div><span class="section-label text-blue-400">CUSTOM BANNER MANAGER</span><h3 class="text-sm font-bold">হোমপেজের ৫টি কাস্টম ব্যানার</h3></div>
+            <div><span class="section-label text-blue-400">CUSTOM BANNER MANAGER</span><h3 class="text-sm font-bold">হোমপেজ ব্যানার কন্ট্রোল</h3></div>
             <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">Live Sync</span>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">প্রতিটি স্লটে ছবি অথবা MP4/WebM ভিডিও, লেখা, বাটন ও লিংক দিন। সব ব্যানারের মাপ একই থাকবে। ভিডিও চলার সময় সেটি শেষ না হওয়া পর্যন্ত অটো-স্ক্রল বন্ধ থাকবে। শুধু ছবি দেখাতে চাইলে “লেখা দেখান” ও “বাটন দেখান” বন্ধ রাখুন। কোনো ব্যানারে স্বয়ংক্রিয় Install App বাটন যোগ হবে না। সর্বোচ্চ ৫টি ব্যানার।</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">স্লট নির্বাচন করে মিডিয়া, ক্রম, লেখা, লিংক ও ভিডিও ভলিউম নিয়ন্ত্রণ করুন। সব ব্যানার একই মাপে দেখাবে। ভিডিও চলার সময় শেষ না হওয়া পর্যন্ত স্লাইড বদলাবে না। সর্বোচ্চ ৫টি ব্যানার।</p>
           <div id="heroBannerManagerList" class="grid grid-cols-1 gap-2"></div>
           <form onsubmit="handleSaveHeroBanner(event)" class="space-y-3 border-t border-white/10 pt-4">
             <div class="grid grid-cols-2 gap-2">
@@ -2343,6 +2347,11 @@
             <div id="heroBannerVideoField" class="hidden space-y-1"><label for="heroBannerVideoUrl" class="text-[10px] font-bold text-slate-400">ভিডিওর Direct URL (MP4/WebM)</label>
               <input type="url" id="heroBannerVideoUrl" oninput="updateHeroBannerMediaPreview()" placeholder="https://example.com/promo.mp4" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
               <p class="text-[10px] text-amber-300">নোট: এখানে সরাসরি .mp4 বা .webm ভিডিও ফাইলের URL দিন; YouTube watch/share link নয়।</p>
+              <div class="rounded-xl border border-white/10 bg-slate-800/60 p-3 space-y-2">
+                <div class="flex items-center justify-between"><label for="heroBannerVolume" class="text-xs font-semibold text-slate-200">ভিডিওর সাউন্ড / ভলিউম</label><span id="heroBannerVolumeValue" class="text-xs font-bold text-blue-300">80%</span></div>
+                <input type="range" id="heroBannerVolume" min="0" max="100" step="1" value="80" oninput="updateHeroBannerVolumeLabel(this.value)" class="w-full accent-blue-500">
+                <p class="text-[10px] text-slate-400">ভিডিও চালু হলে এই ভলিউম ব্যবহার হবে। দর্শক ব্যানারের 🔊 আইকন থেকে সাউন্ড বন্ধ/চালু করতে পারবেন। ব্রাউজারের autoplay নীতিতে সাউন্ড চালাতে প্রথমে ট্যাপ লাগতে পারে।</p>
+              </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div class="space-y-1"><label class="text-[10px] font-bold text-slate-400">ছবির ফিট</label><select id="heroBannerFit" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white"><option value="cover">Cover (ভরে দেখান)</option><option value="contain">Contain (সম্পূর্ণ ছবি)</option></select></div>
@@ -2358,7 +2367,7 @@
               <div class="space-y-1"><label class="text-[10px] font-bold text-slate-400">বাটনের লেখা</label><input id="heroBannerButtonText" maxlength="35" placeholder="এখনই দেখুন" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white"></div>
               <div class="space-y-1"><label class="text-[10px] font-bold text-slate-400">বাটনের / ব্যানারের লিংক</label><input type="url" id="heroBannerLinkUrl" placeholder="https://example.com" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white"></div>
             </div>
-            <div class="space-y-2"><label class="text-[10px] font-bold text-slate-400">লাইভ প্রিভিউ</label><div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-900/60 aspect-[2/1] flex items-center justify-center"><img id="heroBannerPreview" src="" alt="Banner preview" class="hidden w-full h-full object-cover"><video id="heroBannerVideoPreview" class="hidden w-full h-full object-cover" muted controls playsinline></video><span id="heroBannerPreviewEmpty" class="text-xs text-slate-400">মিডিয়ার URL দিলে এখানে প্রিভিউ দেখা যাবে</span></div></div>
+            <div class="space-y-2"><label class="text-[10px] font-bold text-slate-400">লাইভ প্রিভিউ</label><div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-900/60 aspect-[2/1] flex items-center justify-center"><img id="heroBannerPreview" src="" alt="Banner preview" class="hidden w-full h-full object-cover"><video id="heroBannerVideoPreview" class="hidden w-full h-full object-cover" controls playsinline></video><span id="heroBannerPreviewEmpty" class="text-xs text-slate-400">মিডিয়ার URL দিলে এখানে প্রিভিউ দেখা যাবে</span></div></div>
             <div class="grid grid-cols-2 gap-2">
               <button type="submit" id="saveHeroBannerBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3 rounded-2xl text-sm">এই ব্যানার সেভ করুন</button>
               <button type="button" onclick="clearHeroBanner()" class="bg-slate-800/80 border border-white/10 text-slate-200 font-bold py-3 rounded-2xl text-sm">এই ব্যানার মুছুন</button>
@@ -3829,6 +3838,7 @@
         .slice(0, 5).map((b) => ({
           customBanner: true, mediaType: b.mediaType === 'video' ? 'video' : 'image',
           videoUrl: b.mediaType === 'video' ? sanitizeHttpUrl(b.videoUrl || '') : '',
+          volume: Math.max(0, Math.min(100, Number(b.volume ?? 80))),
           badge: b.badge || 'FEATURED BANNER', tag: '',
           title: String(b.title || '').slice(0, 90), desc: String(b.subtitle || '').slice(0, 220),
           cta: String(b.buttonText || 'বিস্তারিত দেখুন'), bannerLinkUrl: sanitizeHttpUrl(b.linkUrl || ''),
@@ -3865,6 +3875,9 @@
         videoLayer.onerror = null;
         delete videoLayer.dataset.failed;
         videoLayer.pause();
+        document.getElementById('heroVideoControls')?.classList.add('hidden');
+        document.getElementById('heroVideoEnableSound')?.classList.add('hidden');
+        videoLayer.onvolumechange = null;
         videoLayer.removeAttribute('src');
         videoLayer.load();
         videoLayer.classList.add('hidden');
@@ -3916,14 +3929,31 @@
         if (bgScrim) bgScrim.classList.add('hidden');
         videoLayer.classList.remove('hidden');
         videoLayer.src = s.videoUrl;
-        videoLayer.muted = true;
+        videoLayer.volume = Math.max(0, Math.min(1, Number(s.volume ?? 80) / 100));
+        videoLayer.muted = false;
         videoLayer.playsInline = true;
-        videoLayer.controls = true;
+        videoLayer.controls = false;
+        const soundControls = document.getElementById('heroVideoControls');
+        const soundBtn = document.getElementById('heroVideoSoundBtn');
+        const enableSoundBtn = document.getElementById('heroVideoEnableSound');
+        if (soundControls) soundControls.classList.remove('hidden');
+        if (enableSoundBtn) enableSoundBtn.classList.add('hidden');
+        if (soundBtn) soundBtn.textContent = '🔊';
+        videoLayer.onvolumechange = () => {
+          if (soundBtn) soundBtn.textContent = (videoLayer.muted || videoLayer.volume === 0) ? '🔇' : '🔊';
+        };
         videoLayer.onended = () => { if (heroSlideIndex === slides.indexOf(s)) restartHeroCarousel(); };
         videoLayer.onerror = () => { console.error('Hero banner video could not be loaded:', s.videoUrl); videoLayer.dataset.failed='1'; showToast('ব্যানার ভিডিও লোড হয়নি—Direct MP4/WebM URL পরীক্ষা করুন','error'); restartHeroCarousel(); };
         videoLayer.play().then(() => clearInterval(heroCarouselTimer)).catch(() => {
-          // Autoplay may be blocked by the browser; keep the slide in place until the user starts and finishes the video.
-          clearInterval(heroCarouselTimer);
+          // Browsers often block autoplay with sound. Start muted, and offer a one-tap sound action.
+          videoLayer.muted = true;
+          videoLayer.play().then(() => {
+            clearInterval(heroCarouselTimer);
+            if (enableSoundBtn) enableSoundBtn.classList.remove('hidden');
+          }).catch(() => {
+            clearInterval(heroCarouselTimer);
+            if (enableSoundBtn) enableSoundBtn.classList.remove('hidden');
+          });
         });
       }
       document.getElementById('heroSlideBadge').textContent = s.badge;
@@ -5357,6 +5387,34 @@
       while (arr.length < 5) arr.push(null);
       return arr;
     }
+    window.updateHeroBannerVolumeLabel = (value) => {
+      const n = Math.max(0, Math.min(100, Number(value) || 0));
+      const out = document.getElementById('heroBannerVolumeValue');
+      if (out) out.textContent = `${n}%`;
+      const preview = document.getElementById('heroBannerVideoPreview');
+      if (preview) preview.volume = n / 100;
+    };
+    window.toggleHeroVideoSound = (event) => {
+      event?.stopPropagation();
+      const video = document.getElementById('heroSlideVideo');
+      if (!video) return;
+      video.muted = !video.muted;
+      if (!video.muted && video.volume === 0) video.volume = 0.8;
+      if (!video.paused) video.play().catch(() => {});
+      const prompt = document.getElementById('heroVideoEnableSound');
+      if (prompt) prompt.classList.toggle('hidden', !video.muted);
+    };
+    window.enableHeroVideoSound = (event) => {
+      event?.stopPropagation();
+      const video = document.getElementById('heroSlideVideo');
+      if (!video) return;
+      video.muted = false;
+      if (video.volume === 0) video.volume = 0.8;
+      video.play().then(() => document.getElementById('heroVideoEnableSound')?.classList.add('hidden')).catch(() => {
+        video.muted = true;
+        showToast('সাউন্ড চালু করতে আবার ভিডিওতে ট্যাপ করুন','info');
+      });
+    };
     window.updateHeroBannerPreview = (value) => {
       const field = document.getElementById('heroBannerImageUrl');
       if (field && typeof value === 'string') field.value = value;
@@ -5369,6 +5427,8 @@
     };
     window.updateHeroBannerMediaPreview = () => {
       const type = document.getElementById('heroBannerMediaType')?.value || 'image';
+      const volumeControl = document.getElementById('heroBannerVolume');
+      if (volumeControl) window.updateHeroBannerVolumeLabel(volumeControl.value);
       const img = document.getElementById('heroBannerPreview');
       const vid = document.getElementById('heroBannerVideoPreview');
       const empty = document.getElementById('heroBannerPreviewEmpty');
@@ -5383,7 +5443,7 @@
       if (type === 'video' && vid) {
         vid.onloadeddata = () => { vid.classList.remove('hidden'); };
         vid.onerror = () => { vid.classList.add('hidden'); if (empty) { empty.textContent='ভিডিও প্রিভিউ লোড হয়নি—Direct MP4/WebM URL দিন'; empty.classList.remove('hidden'); } };
-        vid.src = safeUrl; vid.load();
+        vid.volume = Math.max(0,Math.min(1,Number(document.getElementById('heroBannerVolume')?.value ?? 80)/100)); vid.src = safeUrl; vid.load();
       } else if (img) {
         img.onerror = () => { img.classList.add('hidden'); if (empty) { empty.textContent='ছবিটি লোড করা যায়নি—Direct Image URL যাচাই করুন'; empty.classList.remove('hidden'); } };
         img.onload = () => { img.classList.remove('hidden'); if (empty) empty.classList.add('hidden'); };
@@ -5408,7 +5468,7 @@
     function populateHeroBannerAdminForm() {
       const i=Number(document.getElementById('heroBannerSlot')?.value || 0);
       const b=getConfiguredHeroBanners()[i] || {};
-      const values={heroBannerImageUrl:b.imageUrl||'',heroBannerVideoUrl:b.videoUrl||'',heroBannerTitle:b.title||'',heroBannerSubtitle:b.subtitle||'',heroBannerLinkUrl:b.linkUrl||'',heroBannerBadge:b.badge||'',heroBannerButtonText:b.buttonText||'',heroBannerOrder:String(b.order||i+1)};
+      const values={heroBannerImageUrl:b.imageUrl||'',heroBannerVideoUrl:b.videoUrl||'',heroBannerTitle:b.title||'',heroBannerSubtitle:b.subtitle||'',heroBannerLinkUrl:b.linkUrl||'',heroBannerBadge:b.badge||'',heroBannerButtonText:b.buttonText||'',heroBannerOrder:String(b.order||i+1),heroBannerVolume:String(b.volume??80)};
       Object.entries(values).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});
       const checks={heroBannerEnabled:b.enabled!==false,heroBannerShowText:!!b.showText,heroBannerShowButton:!!b.showButton};
       Object.entries(checks).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.checked=v;});
@@ -5433,6 +5493,7 @@
       banners[i]={
         mediaType, videoUrl:mediaType==='video'?videoUrl:'', imageUrl:mediaType==='image'?imageUrl:'',
         order:Math.max(1,Math.min(5,Number(document.getElementById('heroBannerOrder').value)||i+1)),
+        volume:Math.max(0,Math.min(100,Number(document.getElementById('heroBannerVolume').value)||0)),
         title:document.getElementById('heroBannerTitle').value.trim().slice(0,90),
         subtitle:document.getElementById('heroBannerSubtitle').value.trim().slice(0,220),
         badge:document.getElementById('heroBannerBadge').value.trim().slice(0,35),
