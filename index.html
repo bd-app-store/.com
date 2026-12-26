@@ -445,13 +445,27 @@
     html.modal-open, html.modal-open body { overflow: hidden; }
     .hero-slide-anim { animation: heroFadeIn 0.32s ease; }
     .hero-fixed-frame {
-      min-height: 228px;
       height: auto;
+      min-height: 0;
+      aspect-ratio: 2 / 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      isolation: isolate;
     }
+    .hero-fixed-frame > #heroSlideVideo,
+    .hero-fixed-frame > #heroSlideBgLayer,
+    .hero-fixed-frame > #heroSlideBgScrim { width:100%; height:100%; }
+    .hero-fixed-frame.hero-custom-image-only { padding: 0 !important; }
+    .hero-fixed-frame.hero-custom-image-only .hero-slide-stage { min-height:0; flex:1; padding:0; }
+    .hero-fixed-frame.hero-custom-image-only > .relative.z-10:first-of-type { padding: 12px 14px 0; margin:0; }
+    .hero-fixed-frame.hero-custom-image-only > .relative.z-10:last-of-type { padding: 0 14px 12px; margin:0; }
+    .hero-fixed-frame.hero-custom-image-only #heroSlideTrack { height:100%; }
+    .hero-fixed-frame.hero-custom-image-only #heroSlideBadge,
+    .hero-fixed-frame.hero-custom-image-only #heroSlideTag,
+    .hero-fixed-frame.hero-custom-image-only #heroSlideIconBox { display:none !important; }
+    .hero-fixed-frame.hero-custom-image-only #heroSlideVideo { pointer-events:auto; }
     .hero-slide-stage {
       min-height: 126px;
       height: auto;
@@ -1417,6 +1431,7 @@
     <section id="view-store" class="space-y-5">
       <div id="heroCarouselWrapper" onmouseenter="pauseHeroCarousel()" onmouseleave="resumeHeroCarousel()" class="hero-shimmer hero-fixed-frame relative overflow-hidden hero-gradient rounded-3xl p-5 shadow-2xl shadow-indigo-950/40 border border-white/20 transition-all">
         <div id="heroSlideBgLayer" class="hidden absolute inset-0 z-0 pointer-events-none bg-cover bg-center opacity-70 scale-[1.02] transition-all duration-500"></div>
+        <video id="heroSlideVideo" class="hidden absolute inset-0 z-0 w-full h-full object-cover" playsinline muted preload="metadata"></video>
         <div id="heroSlideBgScrim" class="hidden absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-slate-950/75 via-slate-950/45 to-slate-950/20"></div>
         <div class="relative z-10 flex items-center justify-between gap-2 mb-1">
           <div class="inline-flex items-center gap-1.5 bg-black/25 backdrop-blur-md border border-white/15 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase text-white">
@@ -2301,7 +2316,7 @@
             <div><span class="section-label text-blue-400">CUSTOM BANNER MANAGER</span><h3 class="text-sm font-bold">হোমপেজের ৫টি কাস্টম ব্যানার</h3></div>
             <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">Live Sync</span>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">প্রতিটি স্লটে আলাদা ছবি, লেখা, বাটন ও লিংক দিন। শুধু ছবি দেখাতে চাইলে “লেখা দেখান” ও “বাটন দেখান” বন্ধ রাখুন। কোনো ব্যানারে স্বয়ংক্রিয় Install App বাটন যোগ হবে না। সর্বোচ্চ ৫টি ব্যানার।</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">প্রতিটি স্লটে ছবি অথবা MP4/WebM ভিডিও, লেখা, বাটন ও লিংক দিন। সব ব্যানারের মাপ একই থাকবে। ভিডিও চলার সময় সেটি শেষ না হওয়া পর্যন্ত অটো-স্ক্রল বন্ধ থাকবে। শুধু ছবি দেখাতে চাইলে “লেখা দেখান” ও “বাটন দেখান” বন্ধ রাখুন। কোনো ব্যানারে স্বয়ংক্রিয় Install App বাটন যোগ হবে না। সর্বোচ্চ ৫টি ব্যানার।</p>
           <div id="heroBannerManagerList" class="grid grid-cols-1 gap-2"></div>
           <form onsubmit="handleSaveHeroBanner(event)" class="space-y-3 border-t border-white/10 pt-4">
             <div class="grid grid-cols-2 gap-2">
@@ -2314,8 +2329,20 @@
                 <label class="flex items-center justify-between bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5"><span class="text-xs">Active</span><input type="checkbox" id="heroBannerEnabled" checked class="w-4 h-4 accent-emerald-500"></label>
               </div>
             </div>
-            <div class="space-y-1"><label for="heroBannerImageUrl" class="text-[10px] font-bold text-slate-400">ছবির Direct URL *</label>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1"><label class="text-[10px] font-bold text-slate-400">মিডিয়ার ধরন</label>
+                <select id="heroBannerMediaType" onchange="toggleHeroBannerMediaFields(); updateHeroBannerMediaPreview()" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white"><option value="image">ছবি</option><option value="video">ভিডিও (MP4/WebM)</option></select>
+              </div>
+              <div class="space-y-1"><label class="text-[10px] font-bold text-slate-400">স্লাইডের ক্রম</label>
+                <input type="number" id="heroBannerOrder" min="1" max="5" value="1" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white">
+              </div>
+            </div>
+            <div id="heroBannerImageField" class="space-y-1"><label for="heroBannerImageUrl" class="text-[10px] font-bold text-slate-400">ছবির Direct URL</label>
               <input type="url" id="heroBannerImageUrl" oninput="updateHeroBannerPreview(this.value)" placeholder="https://example.com/banner.jpg" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            </div>
+            <div id="heroBannerVideoField" class="hidden space-y-1"><label for="heroBannerVideoUrl" class="text-[10px] font-bold text-slate-400">ভিডিওর Direct URL (MP4/WebM)</label>
+              <input type="url" id="heroBannerVideoUrl" oninput="updateHeroBannerMediaPreview()" placeholder="https://example.com/promo.mp4" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
+              <p class="text-[10px] text-amber-300">নোট: এখানে সরাসরি .mp4 বা .webm ভিডিও ফাইলের URL দিন; YouTube watch/share link নয়।</p>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div class="space-y-1"><label class="text-[10px] font-bold text-slate-400">ছবির ফিট</label><select id="heroBannerFit" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white"><option value="cover">Cover (ভরে দেখান)</option><option value="contain">Contain (সম্পূর্ণ ছবি)</option></select></div>
@@ -2331,7 +2358,7 @@
               <div class="space-y-1"><label class="text-[10px] font-bold text-slate-400">বাটনের লেখা</label><input id="heroBannerButtonText" maxlength="35" placeholder="এখনই দেখুন" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white"></div>
               <div class="space-y-1"><label class="text-[10px] font-bold text-slate-400">বাটনের / ব্যানারের লিংক</label><input type="url" id="heroBannerLinkUrl" placeholder="https://example.com" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white"></div>
             </div>
-            <div class="space-y-2"><label class="text-[10px] font-bold text-slate-400">লাইভ প্রিভিউ</label><div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-900/60 aspect-[16/9] flex items-center justify-center"><img id="heroBannerPreview" src="" alt="Banner preview" class="hidden w-full h-full object-contain"><span id="heroBannerPreviewEmpty" class="text-xs text-slate-400">ছবির URL দিলে এখানে প্রিভিউ দেখা যাবে</span></div></div>
+            <div class="space-y-2"><label class="text-[10px] font-bold text-slate-400">লাইভ প্রিভিউ</label><div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-900/60 aspect-[2/1] flex items-center justify-center"><img id="heroBannerPreview" src="" alt="Banner preview" class="hidden w-full h-full object-cover"><video id="heroBannerVideoPreview" class="hidden w-full h-full object-cover" muted controls playsinline></video><span id="heroBannerPreviewEmpty" class="text-xs text-slate-400">মিডিয়ার URL দিলে এখানে প্রিভিউ দেখা যাবে</span></div></div>
             <div class="grid grid-cols-2 gap-2">
               <button type="submit" id="saveHeroBannerBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3 rounded-2xl text-sm">এই ব্যানার সেভ করুন</button>
               <button type="button" onclick="clearHeroBanner()" class="bg-slate-800/80 border border-white/10 text-slate-200 font-bold py-3 rounded-2xl text-sm">এই ব্যানার মুছুন</button>
@@ -3797,13 +3824,16 @@
         enabled: true, showText: false, showButton: false, fit: 'cover', badge: ''
       }] : [];
       const customBannerSlides = (configuredBanners.length ? configuredBanners : legacyBanner)
-        .filter(b => b && b.enabled !== false && normalizeImageUrl(b.imageUrl || ''))
-        .slice(0, 5).map((b, i) => ({
-          customBanner: true, badge: b.badge || 'FEATURED BANNER', tag: '',
+        .filter(b => b && b.enabled !== false && (b.mediaType === 'video' ? !!sanitizeHttpUrl(b.videoUrl || '') : !!normalizeImageUrl(b.imageUrl || '')))
+        .sort((a,b) => (Number(a.order)||99) - (Number(b.order)||99))
+        .slice(0, 5).map((b) => ({
+          customBanner: true, mediaType: b.mediaType === 'video' ? 'video' : 'image',
+          videoUrl: b.mediaType === 'video' ? sanitizeHttpUrl(b.videoUrl || '') : '',
+          badge: b.badge || 'FEATURED BANNER', tag: '',
           title: String(b.title || '').slice(0, 90), desc: String(b.subtitle || '').slice(0, 220),
           cta: String(b.buttonText || 'বিস্তারিত দেখুন'), bannerLinkUrl: sanitizeHttpUrl(b.linkUrl || ''),
           showText: !!b.showText, showButton: !!b.showButton, fit: b.fit === 'contain' ? 'contain' : 'cover',
-          iconUrl: '', screenshotUrl: normalizeImageUrl(b.imageUrl), gradient: '#0F172A'
+          iconUrl: '', screenshotUrl: normalizeImageUrl(b.imageUrl || ''), gradient: '#0F172A'
         }));
       return [...customBannerSlides, ...trendingSlides, ...HERO_SLIDES];
     }
@@ -3827,6 +3857,18 @@
       // declarations caused a Temporal Dead Zone error and stopped app startup.
       const bgLayer = document.getElementById('heroSlideBgLayer');
       const bgScrim = document.getElementById('heroSlideBgScrim');
+      const videoLayer = document.getElementById('heroSlideVideo');
+      if (videoLayer) {
+        videoLayer.onclick = (e) => e.stopPropagation();
+        videoLayer.ontouchstart = (e) => e.stopPropagation();
+        videoLayer.onended = null;
+        videoLayer.onerror = null;
+        delete videoLayer.dataset.failed;
+        videoLayer.pause();
+        videoLayer.removeAttribute('src');
+        videoLayer.load();
+        videoLayer.classList.add('hidden');
+      }
       if (s.customBanner) {
         if (badgeEl) {
           badgeEl.textContent = s.badge || 'FEATURED BANNER';
@@ -3869,6 +3911,21 @@
           bgScrim.classList.add('hidden');
         }
       }
+      if (s.customBanner && s.mediaType === 'video' && videoLayer) {
+        if (bgLayer) { bgLayer.style.backgroundImage = 'none'; bgLayer.classList.add('hidden'); }
+        if (bgScrim) bgScrim.classList.add('hidden');
+        videoLayer.classList.remove('hidden');
+        videoLayer.src = s.videoUrl;
+        videoLayer.muted = true;
+        videoLayer.playsInline = true;
+        videoLayer.controls = true;
+        videoLayer.onended = () => { if (heroSlideIndex === slides.indexOf(s)) restartHeroCarousel(); };
+        videoLayer.onerror = () => { console.error('Hero banner video could not be loaded:', s.videoUrl); videoLayer.dataset.failed='1'; showToast('ব্যানার ভিডিও লোড হয়নি—Direct MP4/WebM URL পরীক্ষা করুন','error'); restartHeroCarousel(); };
+        videoLayer.play().then(() => clearInterval(heroCarouselTimer)).catch(() => {
+          // Autoplay may be blocked by the browser; keep the slide in place until the user starts and finishes the video.
+          clearInterval(heroCarouselTimer);
+        });
+      }
       document.getElementById('heroSlideBadge').textContent = s.badge;
       document.getElementById('heroSlideTag').textContent = s.tag || 'Featured';
       document.getElementById('heroSlideTitle').textContent = s.title;
@@ -3903,7 +3960,14 @@
     window.resumeHeroCarousel = () => { if (!heroDismissedThisSession) restartHeroCarousel(); };
     window.handleHeroSlideAction = () => { if (heroSuppressClick) return; const s = buildActiveHeroSlides()[heroSlideIndex]; if (!s) return; if (s.action === 'installStoreApp') return window.triggerPwaInstall(); if (s.bannerLinkUrl) { window.open(s.bannerLinkUrl, '_blank', 'noopener,noreferrer'); return; } if (s.appId) return window.openAppModal(s.appId); if (s.tab) window.switchTab(s.tab); };
     window.dismissHeroCarousel = () => { heroDismissedThisSession = true; sessionStorage.setItem('bd_hero_dismissed', '1'); clearInterval(heroCarouselTimer); const w = document.getElementById('heroCarouselWrapper'); if (w) { w.classList.add('hero-banner-closing'); setTimeout(() => w.remove(), 360); } };
-    function restartHeroCarousel() { clearInterval(heroCarouselTimer); if (!heroDismissedThisSession) heroCarouselTimer = setInterval(() => renderHeroSlide(heroSlideIndex + 1), 3600); }
+    function restartHeroCarousel() {
+      clearInterval(heroCarouselTimer);
+      if (heroDismissedThisSession) return;
+      const activeSlide = buildActiveHeroSlides()[heroSlideIndex];
+      const activeVideo = document.getElementById('heroSlideVideo');
+      if (activeSlide?.customBanner && activeSlide.mediaType === 'video' && activeVideo && !activeVideo.ended && activeVideo.dataset.failed !== '1') return;
+      heroCarouselTimer = setInterval(() => renderHeroSlide(heroSlideIndex + 1), 3600);
+    }
 
     setTimeout(() => {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -5294,21 +5358,44 @@
       return arr;
     }
     window.updateHeroBannerPreview = (value) => {
-      const img = document.getElementById('heroBannerPreview'), empty = document.getElementById('heroBannerPreviewEmpty');
-      const safeUrl = sanitizeHttpUrl(String(value || '').trim());
-      if (!img) return;
-      if (safeUrl) {
+      const field = document.getElementById('heroBannerImageUrl');
+      if (field && typeof value === 'string') field.value = value;
+      window.updateHeroBannerMediaPreview();
+    };
+    window.toggleHeroBannerMediaFields = () => {
+      const type = document.getElementById('heroBannerMediaType')?.value || 'image';
+      document.getElementById('heroBannerImageField')?.classList.toggle('hidden', type !== 'image');
+      document.getElementById('heroBannerVideoField')?.classList.toggle('hidden', type !== 'video');
+    };
+    window.updateHeroBannerMediaPreview = () => {
+      const type = document.getElementById('heroBannerMediaType')?.value || 'image';
+      const img = document.getElementById('heroBannerPreview');
+      const vid = document.getElementById('heroBannerVideoPreview');
+      const empty = document.getElementById('heroBannerPreviewEmpty');
+      const raw = type === 'video' ? document.getElementById('heroBannerVideoUrl')?.value : document.getElementById('heroBannerImageUrl')?.value;
+      const safeUrl = sanitizeHttpUrl(String(raw || '').trim());
+      img?.classList.add('hidden'); vid?.pause(); vid?.classList.add('hidden');
+      if (!safeUrl) {
+        if (empty) { empty.textContent = type === 'video' ? 'ভিডিও URL দিলে এখানে প্রিভিউ দেখা যাবে' : 'ছবির URL দিলে এখানে প্রিভিউ দেখা যাবে'; empty.classList.remove('hidden'); }
+        return;
+      }
+      if (empty) empty.classList.add('hidden');
+      if (type === 'video' && vid) {
+        vid.onloadeddata = () => { vid.classList.remove('hidden'); };
+        vid.onerror = () => { vid.classList.add('hidden'); if (empty) { empty.textContent='ভিডিও প্রিভিউ লোড হয়নি—Direct MP4/WebM URL দিন'; empty.classList.remove('hidden'); } };
+        vid.src = safeUrl; vid.load();
+      } else if (img) {
         img.onerror = () => { img.classList.add('hidden'); if (empty) { empty.textContent='ছবিটি লোড করা যায়নি—Direct Image URL যাচাই করুন'; empty.classList.remove('hidden'); } };
         img.onload = () => { img.classList.remove('hidden'); if (empty) empty.classList.add('hidden'); };
         img.src = safeUrl;
-      } else { img.removeAttribute('src'); img.classList.add('hidden'); if (empty) { empty.textContent='ছবির URL দিলে এখানে প্রিভিউ দেখা যাবে'; empty.classList.remove('hidden'); } }
+      }
     };
     function renderHeroBannerManagerList() {
       const host = document.getElementById('heroBannerManagerList'); if (!host) return;
       const banners = getConfiguredHeroBanners();
       host.innerHTML = banners.map((b,i) => `
         <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-slate-900/50 p-2.5">
-          <div class="w-20 h-12 rounded-lg overflow-hidden bg-slate-800 shrink-0">${b?.imageUrl ? `<img src="${escapeHTML(normalizeImageUrl(b.imageUrl))}" class="w-full h-full object-cover" alt="">` : '<div class="w-full h-full flex items-center justify-center text-[10px] text-slate-500">খালি</div>'}</div>
+          <div class="w-20 h-12 rounded-lg overflow-hidden bg-slate-800 shrink-0">${b?.mediaType === 'video' && b?.videoUrl ? '<div class="w-full h-full flex items-center justify-center text-white text-lg">▶ VIDEO</div>' : b?.imageUrl ? `<img src="${escapeHTML(normalizeImageUrl(b.imageUrl))}" class="w-full h-full object-cover" alt="">` : '<div class="w-full h-full flex items-center justify-center text-[10px] text-slate-500">খালি</div>'}</div>
           <div class="min-w-0 flex-1"><p class="text-xs font-bold">ব্যানার ${i+1} ${b?.enabled === false ? '• বন্ধ' : (b?.imageUrl ? '• চালু' : '• খালি')}</p><p class="text-[10px] text-slate-400 truncate">${escapeHTML(b?.title || b?.imageUrl || 'নতুন ব্যানার যোগ করুন')}</p></div>
           <button type="button" onclick="editHeroBannerSlot(${i})" class="px-3 py-2 rounded-lg bg-blue-600 text-white text-[11px] font-bold">এডিট</button>
         </div>`).join('');
@@ -5321,25 +5408,32 @@
     function populateHeroBannerAdminForm() {
       const i=Number(document.getElementById('heroBannerSlot')?.value || 0);
       const b=getConfiguredHeroBanners()[i] || {};
-      const values={heroBannerImageUrl:b.imageUrl||'',heroBannerTitle:b.title||'',heroBannerSubtitle:b.subtitle||'',heroBannerLinkUrl:b.linkUrl||'',heroBannerBadge:b.badge||'',heroBannerButtonText:b.buttonText||''};
+      const values={heroBannerImageUrl:b.imageUrl||'',heroBannerVideoUrl:b.videoUrl||'',heroBannerTitle:b.title||'',heroBannerSubtitle:b.subtitle||'',heroBannerLinkUrl:b.linkUrl||'',heroBannerBadge:b.badge||'',heroBannerButtonText:b.buttonText||'',heroBannerOrder:String(b.order||i+1)};
       Object.entries(values).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});
       const checks={heroBannerEnabled:b.enabled!==false,heroBannerShowText:!!b.showText,heroBannerShowButton:!!b.showButton};
       Object.entries(checks).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.checked=v;});
       const fit=document.getElementById('heroBannerFit'); if(fit)fit.value=b.fit==='contain'?'contain':'cover';
-      window.updateHeroBannerPreview(b.imageUrl||'');
+      const mediaType=document.getElementById('heroBannerMediaType'); if(mediaType)mediaType.value=b.mediaType==='video'?'video':'image';
+      window.toggleHeroBannerMediaFields();
+      window.updateHeroBannerMediaPreview();
       renderHeroBannerManagerList();
     }
     window.handleSaveHeroBanner = async (e) => {
       e.preventDefault();
       if (!isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন ব্যানার পরিবর্তন করতে পারবেন','error');
       const i=Number(document.getElementById('heroBannerSlot').value);
+      const mediaType=document.getElementById('heroBannerMediaType').value==='video'?'video':'image';
       const imageUrl=sanitizeHttpUrl(document.getElementById('heroBannerImageUrl').value.trim());
-      if(!imageUrl) return showToast('সঠিক ছবির HTTP/HTTPS URL দিন','error');
+      const videoUrl=sanitizeHttpUrl(document.getElementById('heroBannerVideoUrl').value.trim());
+      if(mediaType==='image'&&!imageUrl) return showToast('সঠিক ছবির HTTP/HTTPS URL দিন','error');
+      if(mediaType==='video'&&!videoUrl) return showToast('সঠিক Direct MP4/WebM ভিডিও URL দিন','error');
       const rawLink=document.getElementById('heroBannerLinkUrl').value.trim(), linkUrl=rawLink?sanitizeHttpUrl(rawLink):'';
       if(rawLink&&!linkUrl) return showToast('সঠিক HTTP/HTTPS লিংক দিন','error');
       const banners=getConfiguredHeroBanners();
       banners[i]={
-        imageUrl, title:document.getElementById('heroBannerTitle').value.trim().slice(0,90),
+        mediaType, videoUrl:mediaType==='video'?videoUrl:'', imageUrl:mediaType==='image'?imageUrl:'',
+        order:Math.max(1,Math.min(5,Number(document.getElementById('heroBannerOrder').value)||i+1)),
+        title:document.getElementById('heroBannerTitle').value.trim().slice(0,90),
         subtitle:document.getElementById('heroBannerSubtitle').value.trim().slice(0,220),
         badge:document.getElementById('heroBannerBadge').value.trim().slice(0,35),
         buttonText:document.getElementById('heroBannerButtonText').value.trim().slice(0,35),
