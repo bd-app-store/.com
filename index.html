@@ -1366,6 +1366,79 @@
       #categoryChipsBar .category-icon-btn { width: 44px; height: 44px; }
     }
 
+
+
+    /* v6.0 visual refinement: high-visibility category selection in both themes */
+    html:not(.light) #categoryChipsBar .category-icon-btn.is-active,
+    html.dark #categoryChipsBar .category-icon-btn.is-active {
+      background: linear-gradient(145deg, #2563EB 0%, #4F46E5 100%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(147,197,253,.72) !important;
+      box-shadow: 0 0 0 3px rgba(59,130,246,.16), 0 8px 22px rgba(37,99,235,.38), inset 0 1px 0 rgba(255,255,255,.24) !important;
+    }
+    html:not(.light) #categoryChipsBar .category-icon-btn:not(.is-active),
+    html.dark #categoryChipsBar .category-icon-btn:not(.is-active) {
+      background: #172235 !important;
+      color: #DCE8F8 !important;
+      border: 1px solid rgba(148,163,184,.22) !important;
+    }
+    html.light #categoryChipsBar .category-icon-btn.is-active {
+      background: linear-gradient(145deg, #2563EB 0%, #4F46E5 100%) !important;
+      color: #FFFFFF !important;
+      border-color: rgba(59,130,246,.55) !important;
+      box-shadow: 0 0 0 3px rgba(59,130,246,.12), 0 7px 18px rgba(37,99,235,.25) !important;
+    }
+    .store-heading-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      color: #3B82F6;
+      border-radius: 12px;
+      background: rgba(59,130,246,.12);
+      border: 1px solid rgba(59,130,246,.20);
+      box-shadow: 0 4px 12px rgba(37,99,235,.10);
+    }
+    .store-heading-icon svg { width: 20px; height: 20px; }
+    html:not(.light) .store-heading-icon,
+    html.dark .store-heading-icon {
+      color: #93C5FD;
+      background: rgba(37,99,235,.20);
+      border-color: rgba(96,165,250,.28);
+      box-shadow: 0 4px 14px rgba(37,99,235,.18);
+    }
+    /* Ensure the brand mark and its image share the exact same circular crop. */
+    header button[aria-label="BD App Store Home"] .store-brand-mark {
+      width: 44px !important;
+      height: 44px !important;
+      padding: 2px !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      background: #FFFFFF !important;
+      border: 1.5px solid rgba(59,130,246,.42) !important;
+      box-sizing: border-box !important;
+    }
+    header button[aria-label="BD App Store Home"] .store-brand-mark img,
+    header img[alt="BD App Store Icon"] {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      clip-path: circle(50% at 50% 50%);
+    }
+    .sort-chip {
+      letter-spacing: .01em;
+      padding: 8px 14px !important;
+      border-radius: 9999px !important;
+      font-size: 11px !important;
+      line-height: 1.25 !important;
+      transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .16s ease !important;
+    }
+    .sort-chip:active { transform: scale(.97); }
+
 </style>
   <script>
     (function() {
@@ -1591,9 +1664,11 @@
       </div>
 
       <div class="flex items-center justify-between pt-1">
-        <h1 id="storeHeading" class="text-base font-bold flex items-center gap-2">
-          <span class="w-1.5 h-4 bg-gradient-to-b from-blue-500 to-indigo-500 rounded-full inline-block"></span>
-          সব অ্যাপস
+        <h1 id="storeHeading" class="store-heading-icon" aria-label="সব অ্যাপস" title="সব অ্যাপস">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+          </svg><span class="sr-only">সব অ্যাপস</span>
         </h1>
         <span id="appCountBadge" class="text-[11px] font-semibold text-blue-300 bg-blue-500/15 px-2.5 py-0.5 rounded-full border border-blue-500/20">0 টি</span>
       </div>
@@ -1629,10 +1704,10 @@
       </div>
 
       <div id="sortChipsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-sort="downloads" onclick="setStoreSort('downloads')" class="sort-chip is-active-sort px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0">সর্বাধিক ডাউনলোড</button>
-        <button type="button" data-sort="rating" onclick="setStoreSort('rating')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">সর্বোচ্চ রেটিং</button>
-        <button type="button" data-sort="newest" onclick="setStoreSort('newest')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">সর্বশেষ আপডেট</button>
-        <button type="button" data-sort="size" onclick="setStoreSort('size')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">ছোট সাইজ</button>
+        <button type="button" data-sort="downloads" onclick="setStoreSort('downloads')" class="sort-chip is-active-sort px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0">জনপ্রিয়</button>
+        <button type="button" data-sort="rating" onclick="setStoreSort('rating')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">সেরা রেটিং</button>
+        <button type="button" data-sort="newest" onclick="setStoreSort('newest')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">নতুন আপডেট</button>
+        <button type="button" data-sort="size" onclick="setStoreSort('size')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">কম সাইজ</button>
       </div>
 
       <div id="appsContainer" class="space-y-3"></div>
