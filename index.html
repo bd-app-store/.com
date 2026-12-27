@@ -13,10 +13,12 @@
   <meta property="og:title" content="BD App Store — Android Apps & Games">
   <meta property="og:description" content="বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।">
   <meta property="og:site_name" content="BD App Store">
+  <meta property="og:image" content="https://bd-app-store.github.io/.com/bd%20apps%20icon.png">
   <meta name="twitter:card" content="summary">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#F1F5F9">
-  <link rel="canonical" href="https://bdappstore.netlify.app/">
+  <link rel="canonical" href="">
+  <script>document.querySelector('link[rel="canonical"]').href = location.origin + location.pathname;</script>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./bd%20apps%20icon.png">
   <link rel="apple-touch-icon" href="./bd%20apps%20icon.png">
@@ -122,11 +124,11 @@
     html.light #pwaInstallBanner button.bg-gradient-to-r { color: #FFFFFF !important; }
     html.light .hero-gradient span.text-slate-950, html.light #heroSlideCta { color: #0F172A !important; }
 
-    html.light .text-slate-200, html.light .text-slate-300 { color: #1E293B !important; }
+    
     html.light .text-slate-400 { color: #334155 !important; }
-    html.light .text-blue-400, html.light .text-blue-300 { color: #1D4ED8 !important; }
-    html.light .text-emerald-400, html.light .text-emerald-300 { color: #047857 !important; }
-    html.light .text-amber-400, html.light .text-amber-300 { color: #B45309 !important; }
+    
+    
+    
     html.light .text-red-400 { color: #B91C1C !important; }
 
     html.light .bg-slate-900\/60, html.light .bg-slate-900\/70, html.light .bg-slate-900\/75,
@@ -186,21 +188,9 @@
       color: #1E293B !important;
       border-color: rgba(15, 23, 42, 0.12) !important;
     }
-    html.light .pay-method-btn[data-pay="bKash"].is-active-pay {
-      background-color: #FDF2F8 !important;
-      color: #BE185D !important;
-      border-color: rgba(219, 39, 119, 0.42) !important;
-    }
-    html.light .pay-method-btn[data-pay="Nagad"].is-active-pay {
-      background-color: #FFF7ED !important;
-      color: #C2410C !important;
-      border-color: rgba(234, 88, 12, 0.42) !important;
-    }
-    html.light .pay-method-btn[data-pay="Rocket"].is-active-pay {
-      background-color: #F5F3FF !important;
-      color: #6D28D9 !important;
-      border-color: rgba(124, 58, 237, 0.42) !important;
-    }
+    
+    
+    
     html.light .mode-seg-inactive { color: #0F172A !important; background-color: #F1F5F9 !important; }
     html.light .nav-btn.text-slate-400 { color: #334155 !important; }
     html.light .bg-slate-950\/70, html.light .bg-slate-950\/60 {
@@ -876,7 +866,7 @@
       box-shadow: 0 5px 16px rgba(37, 99, 235, .2), inset 0 0 0 1px rgba(255,255,255,.05);
     }
     .category-icon-btn:active { transform: scale(.94); }
-    .category-icon-btn:focus-visible { outline: 2px solid #3B82F6; outline-offset: 3px; }
+    
 
     /* Circular store mark and round profile portrait */
     header button[aria-label="BD App Store Home"] > div {
@@ -1044,13 +1034,7 @@
     html.light #uploadGuidePanel summary .text-slate-400 {
       color: #475569 !important;
     }
-    html.light #uploadGuidePanel .bg-slate-950\/50,
-    html.light #uploadGuidePanel .bg-slate-950\/60,
-    html.light #uploadGuidePanel .bg-slate-950\/70 {
-      background-color: #F8FAFC !important;
-      color: #0F172A !important;
-      border-color: rgba(15, 23, 42, 0.14) !important;
-    }
+    
     /* Crisp step badges (01-06) in both Light & Dark */
     html.light #uploadGuidePanel .text-pink-400 { color: #BE185D !important; background-color: #FCE7F3 !important; border-color: rgba(190, 24, 93, 0.30) !important; }
     html.light #uploadGuidePanel .text-cyan-400 { color: #0E7490 !important; background-color: #CFFAFE !important; border-color: rgba(14, 116, 144, 0.30) !important; }
@@ -1088,9 +1072,7 @@
       color: #F8FAFC !important;
       border-color: rgba(148, 163, 184, 0.20) !important;
     }
-    .pay-method-btn {
-      font-weight: 800 !important;
-    }
+    
     html.light .pay-method-btn:not(.is-active-pay) {
       background-color: #F1F5F9 !important;
       color: #0F172A !important;
@@ -1889,7 +1871,7 @@
       </div>
       <div class="space-y-2">
         <button type="button" id="pwaPopupPrimaryBtn" onclick="triggerPwaInstall()" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-bold shadow-lg active:scale-[0.98] transition">
-          ইন্সটল করুন
+          ইনস্টল করুন
         </button>
         <button type="button" onclick="dismissPwaBanner()" class="w-full py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs font-semibold">
           পরে করবো
@@ -1921,13 +1903,13 @@
         </div>
 
         <div class="space-y-1.5">
-          <h3 class="text-base font-extrabold leading-snug">একাউন্ট লগইন না করা থাকলে অ্যাপ ইন্সটল পারমিশন দিবে না</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন হলেই অ্যাপটি স্বয়ংক্রিয়ভাবে ইনস্টল শুরু হবে।</p>
+          <h3 class="text-base font-extrabold leading-snug">একাউন্ট লগইন না করা থাকলে অ্যাপ ইনস্টল পারমিশন দিবে না</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন করার পর ডাউনলোড শুরু করতে পারবেন।</p>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5 text-[10px] font-semibold">
           <div class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-xl py-2 px-1.5">✓ ভেরিফায়েড APK</div>
-          <div class="bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-xl py-2 px-1.5">✓ অটো-রিজিউম</div>
+          <div class="bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-xl py-2 px-1.5">✓ ডাউনলোড হিস্ট্রি</div>
           <div class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-xl py-2 px-1.5">✓ সেফ লগ</div>
         </div>
 
@@ -1983,12 +1965,12 @@
             onkeydown="if(event.key==='Enter'){this.blur();submitStoreSearch();}"
             class="w-full bg-slate-900/80 border border-white/10 rounded-full py-2 pl-11 pr-9 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/80 transition"
           >
-          <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 p-1">
+          <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 p-1">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
 
-        <button type="button" onclick="switchTab('profile')" class="shrink-0 w-9 h-9 rounded-full overflow-hidden border-2 border-blue-500/30 bg-slate-800 flex items-center justify-center focus:outline-none">
+        <button type="button" onclick="switchTab('profile')" aria-label="প্রোফাইল খুলুন" class="shrink-0 w-9 h-9 rounded-full overflow-hidden border-2 border-blue-500/30 bg-slate-800 flex items-center justify-center focus:outline-none">
           <img id="headerAvatar" src="" class="hidden w-full h-full object-cover" alt="User">
           <svg id="headerAvatarIcon" class="w-5 h-5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
@@ -2243,8 +2225,7 @@
           <div class="min-w-0">
             <p class="text-[10px] text-slate-400 font-medium" id="payMethodLabel">bKash পার্সোনাল (Send Money • ৳2,000)</p>
             <div class="flex items-center gap-2 mt-0.5">
-              <p class="masked-phone-display text-base font-mono font-extrabold tracking-wider" id="payNumberDisplay">019••••4756</p>
-              <span class="hidden-badge text-[10px] px-1.5 py-0.5 rounded font-semibold">Hidden</span>
+              <p class="masked-phone-display text-base font-mono font-extrabold tracking-wider" id="payNumberDisplay">01906684756</p>
             </div>
           </div>
           <button type="button" id="copyPayBtn" onclick="copyPayNumber()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md active:scale-95 transition flex items-center gap-1.5">
@@ -2255,7 +2236,7 @@
 
         <p class="text-[11px] text-slate-400 leading-relaxed flex items-start gap-1.5">
           <svg class="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span>নিরাপত্তার স্বার্থে স্ক্রিনে নম্বরটি আংশিক গোপন রাখা হয়েছে। <strong class="text-slate-200">"কপি নম্বর"</strong> চাপলে পূর্ণ নম্বর ক্লিপবোর্ডে কপি হবে।</span>
+          <span>"কপি নম্বর" চাপলে নম্বরটি ক্লিপবোর্ডে কপি হবে।</span>
         </p>
       </div>
 
@@ -2295,7 +2276,7 @@
                 <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
                 পেমেন্ট পাঠানো নম্বর *
               </label>
-              <input type="tel" id="sSender" required placeholder="01XXXXXXXXX" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+              <input type="tel" id="sSender" required inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" title="১১ সংখ্যার মোবাইল নম্বর দিন" placeholder="01XXXXXXXXX" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
             </div>
           </div>
 
@@ -2634,12 +2615,16 @@
           </div>
         </div>
         <div class="flex items-center justify-start gap-2.5 py-1 flex-wrap">
+          <!-- facebook: নিচের লিংকে আপনার পেজের ঠিকানা বসিয়ে কমেন্ট সরিয়ে দিন
           <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #1877F2;">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg>
           </a>
+          -->
+          <!-- instagram: নিচের লিংকে আপনার পেজের ঠিকানা বসিয়ে কমেন্ট সরিয়ে দিন
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
+          -->
           <a href="https://wa.me/8801906684756" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (01906684756)" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #25D366;">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
           </a>
@@ -2655,6 +2640,7 @@
             <button type="button" onclick="openLegalDoc('privacy')" class="hover:underline">Privacy</button>
             <button type="button" onclick="openLegalDoc('dmca')" class="hover:underline">DMCA</button>
             <button type="button" onclick="openLegalDoc('terms')" class="hover:underline">Terms</button>
+            <button type="button" id="adminLoginLink" onclick="switchTab('admin')" class="hover:underline">অ্যাডমিন লগইন</button>
           </div>
         </div>
       </div>
@@ -2675,6 +2661,7 @@
         <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
           <input type="email" id="loginEmail" required placeholder="admin@example.com" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
           <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+<button type="button" onclick="resetAdminPassword()" class="text-xs font-bold text-blue-500 py-1">পাসওয়ার্ড ভুলে গেছেন?</button>
           <button type="submit" id="loginBtn" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-3 rounded-xl shadow-lg active:scale-[0.98] transition">ইমেইল দিয়ে লগইন করুন</button>
         </form>
       </div>
@@ -2856,7 +2843,7 @@
             </div>
             <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">Live Sync</span>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">অ্যাপ ওপেন হলে বা <strong class="text-white">Install App (PWA)</strong> চাপলে যে পপআপটি আসে, সেখানে <strong class="text-white">"ইন্সটল করুন"</strong> বাটনে ক্লিক করলে সরাসরি নিচের ডাইরেক্ট APK লিংকটি ডাউনলোড/ইনস্টল হবে। লিংক ফাঁকা থাকলে PWA ইনস্টল প্রম্পট চালু হবে।</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">অ্যাপ ওপেন হলে বা <strong class="text-white">Install App (PWA)</strong> চাপলে যে পপআপটি আসে, সেখানে <strong class="text-white">"ইনস্টল করুন"</strong> বাটনে ক্লিক করলে সরাসরি নিচের ডাইরেক্ট APK লিংকটি ডাউনলোড/ইনস্টল হবে। লিংক ফাঁকা থাকলে PWA ইনস্টল প্রম্পট চালু হবে।</p>
           <form onsubmit="handleSaveStoreAppConfig(event)" class="space-y-3">
             <div class="flex items-center gap-3">
               <img id="saIconPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e293b'/%3E%3Cpath d='M32 16l14 8v16l-14 8-14-8V24z' fill='none' stroke='%233b82f6' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10 shrink-0" alt="Preview">
@@ -3031,7 +3018,7 @@
       <div id="lightboxThumbs" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
       <div class="space-y-1.5">
         <div id="lightboxDots" class="flex items-center justify-center gap-1.5"></div>
-        <p id="lightboxHint" class="text-[11px] text-slate-400">সোয়াইপ করে ছবি বদলান • ছবির ওপর ট্যাপ করে জুম ইন/আউট করুন</p>
+        <p id="lightboxHint" class="text-[11px] text-slate-400">সোয়াইপ করে ছবি বদলান • ছবির ওপর ডাবল ট্যাপ করে জুম ইন/আউট করুন</p>
       </div>
     </div>
   </div>
@@ -3273,7 +3260,7 @@
               </div>
               <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
                 <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                <span>নিরাপত্তার জন্য নম্বরটি আংশিক গোপন থাকে—তাই কপি নম্বর বাটনে চাপ দিয়ে পূর্ণ নম্বর কপি করুন।</span>
+                <span>কপি নম্বর বাটনে চাপ দিয়ে নম্বরটি কপি করুন।</span>
               </div>
               <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
                 <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
@@ -3640,8 +3627,8 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, where, getDocs, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, where, getDocs, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBPdpyMW6j04oNk2ZMooZxpq9RsLxM8MII",
@@ -3668,7 +3655,7 @@
         return false;
       });
 
-    const LIVE_STORE_URL = "https://bdappstore.netlify.app/";
+    const LIVE_STORE_URL = "https://bd-app-store.github.io/.com/";
 
     function isAndroidWebViewEnv() {
       const ua = navigator.userAgent || '';
@@ -3765,7 +3752,6 @@
     let pendingDeleteId = null;
     let currentOpenModalId = null;
     let isDescriptionExpanded = false;
-    let dlStates = {};
     let deferredPrompt = null;
     let lastStoreRenderTs = 0;
     let storeSortMode = 'downloads';
@@ -3861,15 +3847,12 @@
     }
 
     function parseSizeMB(sizeStr = '') {
-      const m = String(sizeStr).match(/([\d.]+)/);
-      const val = m ? parseFloat(m[1]) : 12;
-      return Number.isFinite(val) && val > 0 ? Math.min(val, 500) : 12;
-    }
-
-    function maskPhoneNumber(num = '') {
-      const s = String(num).replace(/\s+/g, '');
-      if (s.length < 7) return s || '••••';
-      return `${s.slice(0, 3)}••••${s.slice(-4)}`;
+      const text = String(sizeStr).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+      const m = text.match(/([\d.]+)\s*(GB|MB|KB)?/i);
+      const val = m ? parseFloat(m[1]) : NaN;
+      if (!Number.isFinite(val) || val <= 0) return Number.MAX_SAFE_INTEGER;
+      const unit = (m[2] || 'MB').toUpperCase();
+      return unit === 'GB' ? val * 1024 : unit === 'KB' ? val / 1024 : val;
     }
 
     function getAverageRating(a) {
@@ -4163,14 +4146,13 @@
       if (pkg) bridgeInstalledPackages.delete(pkg);
       installedIds = installedIds.filter(x => x !== id);
       delete installedVersions[id];
-      delete dlStates[id];
       installedIds = [...new Set(installedIds)];
         persistInstallState();
       renderStore(true);
       if (activeTab === 'saved') renderSaved();
       renderProfile();
       if (currentOpenModalId === id) window.openAppModal(id, true);
-      showToast(a ? `"${a.name}" আনইন্সটল হিসেবে রিসেট হয়েছে—এখন আবার ইনস্টল করা যাবে।` : 'স্ট্যাটাস রিসেট হয়েছে', 'info');
+      showToast(a ? `"${a.name}" আনইনস্টল হিসেবে রিসেট হয়েছে—এখন আবার ইনস্টল করা যাবে।` : 'স্ট্যাটাস রিসেট হয়েছে', 'info');
     };
 
     window.syncInstalledAppsStatus = async (showFeedback = false) => {
@@ -4197,17 +4179,7 @@
               }
             });
 
-            [...installedIds].forEach(appId => {
-              const a = allApps.find(x => x.id === appId);
-              if (!a) return;
-              const pkg = normalizePkgKey(a);
-              if (pkg && a.isRelatedPwa === true && !detectedIds.has(pkg)) {
-                installedIds = installedIds.filter(x => x !== appId);
-                delete installedVersions[appId];
-                removedCount++;
-              }
-            });
-          }
+                      }
         }
 
         if (bridgeInstalledPackages.size > 0) {
@@ -4236,7 +4208,7 @@
         }
 
         if (showFeedback) {
-          if (removedCount > 0) showToast(`${removedCount}টি আনইন্সটল করা অ্যাপ রিসেট হয়েছে!`, 'success');
+          if (removedCount > 0) showToast(`${removedCount}টি আনইনস্টল করা অ্যাপ রিসেট হয়েছে!`, 'success');
           else if (addedCount > 0) showToast(`${addedCount}টি ইনস্টলকৃত অ্যাপ ডিটেক্ট হয়েছে!`, 'success');
           else showToast('ডিভাইস স্ট্যাটাস সিঙ্ক হয়েছে (ব্রাউজার স্যান্ডবক্সে ম্যানুয়াল রিসেটও সক্রিয়)', 'info');
         }
@@ -4340,8 +4312,6 @@
     function applyPreferencesUI() {
       const notifOn = !!userPrefs.notif;
       const autoOn = !!userPrefs.autoUpdate;
-      document.getElementById('prefNotifToggle')?.classList.toggle('on', notifOn);
-      document.getElementById('prefAutoUpdateToggle')?.classList.toggle('on', autoOn);
       document.getElementById('proModalNotifToggle')?.classList.toggle('on', notifOn);
       document.getElementById('proModalAutoUpdateToggle')?.classList.toggle('on', autoOn);
       const nLbl = document.getElementById('proModalNotifStatus');
@@ -4364,9 +4334,9 @@
 
     // ==================== HERO CAROUSEL ====================
     const HERO_SLIDES = [
-      { badge: 'Verified Store', tag: 'Official', title: 'BD App Store', desc: 'নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।', cta: 'ইন্সটল করুন →', action: 'installStoreApp', icon: 'shield', gradient: 'linear-gradient(135deg, #1E3A8A 0%, #4338CA 45%, #6D28D9 100%)' },
+      { badge: 'Verified Store', tag: 'Official', title: 'BD App Store', desc: 'নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।', cta: 'ইনস্টল করুন →', action: 'installStoreApp', icon: 'shield', gradient: 'linear-gradient(135deg, #1E3A8A 0%, #4338CA 45%, #6D28D9 100%)' },
       { badge: 'Zero Malware', tag: 'Safe APK', title: '১০০% ভাইরাস-মুক্ত APK', desc: 'প্রতিটি ফাইল যাচাইকৃত—নিশ্চিন্তে ডাউনলোড ও ব্যবহার করুন।', cta: 'যাচাইকৃত লিস্ট →', tab: 'store', icon: 'check', gradient: 'linear-gradient(135deg, #0F766E 0%, #0284C7 55%, #1D4ED8 100%)' },
-      { badge: 'Smart Installer', tag: 'Pro UI', title: 'ঘোরানো প্রোগ্রেস ডাউনলোড', desc: 'MB হিসাব, রিং প্রোগ্রেস এবং অটো-ইনস্টল—কোনো বাড়তি পপ-আপ নেই।', cta: 'সেভড অ্যাপস →', tab: 'saved', icon: 'download', gradient: 'linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%)' },
+      { badge: 'Smart Installer', tag: 'Pro UI', title: 'সহজ APK ডাউনলোড', desc: 'এক ট্যাপে ডাউনলোড লিংক খুলুন এবং পছন্দের অ্যাপ সেভ করে রাখুন।', cta: 'সেভড অ্যাপস →', tab: 'saved', icon: 'download', gradient: 'linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%)' },
       { badge: 'Creator Hub', tag: '60% ছাড়', title: 'নিজের অ্যাপ পাবলিশ করুন', desc: '৫০০০ টাকার বদলে মাত্র ২০০০ টাকায় সুরক্ষিত পেমেন্টে অ্যাপ তুলুন।', cta: 'পাবলিশ করুন →', tab: 'submit', icon: 'upload', gradient: 'linear-gradient(135deg, #BE185D 0%, #9333EA 55%, #4F46E5 100%)' }
     ];
     const HERO_ICONS = {
@@ -4376,7 +4346,8 @@
       upload: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 4h14"/></svg>`
     };
 
-    let heroSlideIndex = 0, heroCarouselTimer = null, heroDismissedThisSession = false;
+    let heroSlideIndex = 0, heroCarouselTimer = null, heroDismissedThisSession = sessionStorage.getItem('bd_hero_dismissed') === '1';
+    if (heroDismissedThisSession) document.getElementById('heroCarouselWrapper')?.remove();
     let heroSwipeStartX = 0, heroSwipeStartY = 0, heroSwipeDeltaX = 0, heroIsDragging = false, heroSuppressClick = false;
 
     function buildActiveHeroSlides() {
@@ -4523,7 +4494,6 @@
         videoLayer.controls = false;
         const soundControls = document.getElementById('heroVideoControls');
         const soundBtn = document.getElementById('heroVideoSoundBtn');
-        const enableSoundBtn = document.getElementById('heroVideoEnableSound');
         if (soundControls) soundControls.classList.remove('hidden');
         const syncSoundIcon = () => {
           const muted = videoLayer.muted || videoLayer.volume === 0;
@@ -4560,7 +4530,6 @@
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', !_heroAdmin);
       });
-      const progressBar = document.getElementById('heroProgressBar'); if (progressBar) progressBar.style.width = `${((heroSlideIndex + 1) / slides.length) * 100}%`;
       track.classList.remove('hero-slide-anim'); void track.offsetWidth; track.classList.add('hero-slide-anim');
       const dots = document.getElementById('heroSlideDots');
       if (dots) {
@@ -4633,17 +4602,19 @@
       heroCarouselTimer = setInterval(() => renderHeroSlide(heroSlideIndex + 1), 3600);
     }
 
-    setTimeout(() => {
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (storeAppConfig.enabled !== false && !isStandalone && !sessionStorage.getItem('bd_pwa_dismissed')) {
+    let pwaPopupChecked = false;
+    function maybeShowPwaPopup() {
+      if (pwaPopupChecked) return;
+      pwaPopupChecked = true;
+      setTimeout(() => {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
         const b = document.getElementById('pwaInstallBanner');
-        if (b) {
-          applyStoreAppConfigUI();
-          if (typeof applyLanguageToDOM === 'function') applyLanguageToDOM(currentLang);
-          b.classList.remove('hidden'); b.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'pwaBanner' });
-        }
-      }
-    }, 1800);
+        if (!b || storeAppConfig.enabled === false || isStandalone || sessionStorage.getItem('bd_pwa_dismissed')) return;
+        applyStoreAppConfigUI();
+        applyLanguageToDOM(currentLang);
+        b.classList.remove('hidden'); b.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'pwaBanner' });
+      }, 1200);
+    }
 
     let storeAppConfig = {
       title: 'BD App Store ইনস্টল করুন',
@@ -4818,28 +4789,12 @@
 
     // ==================== STORE BUTTONS & CARDS ====================
     function getDlButtonHTML(a) {
-      const st = dlStates[a.id];
       const status = getAppInstallStatus(a);
       const safeId = encodeURIComponent(a.id);
-
-      if (!st) {
-        if (status === 'installed_latest') {
-          return `<button type="button" onclick="event.stopPropagation(); showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে! আনইন্সটল করলে ডিটেইলস থেকে রিসেট করুন।', 'info')" class="shrink-0 bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-default opacity-95">ইনস্টল্ড ✓</button>`;
-        }
-        if (status === 'update_available') {
-          return `<button type="button" onclick="event.stopPropagation(); downloadApp('${safeId}')" class="shrink-0 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-md active:scale-95 transition">আপডেট করুন</button>`;
-        }
-        return `<button type="button" onclick="event.stopPropagation(); downloadApp('${safeId}')" class="shrink-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-md active:scale-95 transition">ইনস্টল করুন</button>`;
-      }
-
-      const r = 16, c = 2 * Math.PI * r, offset = c - (Math.min(100, st.pct) / 100) * c;
-      if (st.phase === 'downloading') {
-        return `<div class="shrink-0 flex flex-col items-center gap-0.5 w-16" onclick="event.stopPropagation()"><div class="relative w-10 h-10"><svg class="w-10 h-10 -rotate-90" viewBox="0 0 40 40"><circle cx="20" cy="20" r="${r}" stroke="currentColor" stroke-width="3" fill="none" class="text-slate-700/40"/><circle cx="20" cy="20" r="${r}" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round" class="${status === 'update_available' ? 'text-amber-500' : 'text-blue-500'} transition-all duration-150"/></svg><span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold">${Math.round(st.pct)}%</span></div><span class="text-[9px] font-mono ${status === 'update_available' ? 'text-amber-400' : 'text-blue-400'} whitespace-nowrap">${st.doneMB.toFixed(1)}/${st.totalMB.toFixed(1)}MB</span></div>`;
-      }
-      if (st.phase === 'installing') {
-        return `<div class="shrink-0 flex flex-col items-center gap-0.5 w-16" onclick="event.stopPropagation()"><div class="w-9 h-9 rounded-full border-2 border-emerald-500/30 border-t-emerald-400 animate-spin"></div><span class="text-[9px] font-semibold text-emerald-400">ইনস্টলিং...</span></div>`;
-      }
-      return `<button type="button" onclick="event.stopPropagation(); showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info')" class="shrink-0 bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-default opacity-95">ইনস্টল্ড ✓</button>`;
+      const base = 'shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold transition active:scale-95';
+      if (status === 'installed_latest') return `<button type="button" onclick="event.stopPropagation(); showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে! আনইনস্টল করলে ডিটেইলস থেকে রিসেট করুন।', 'info')" class="${base} bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">ইনস্টল্ড ✓</button>`;
+      const label = status === 'update_available' ? 'আপডেট করুন' : 'ইনস্টল করুন';
+      return `<button type="button" onclick="event.stopPropagation(); downloadApp('${safeId}')" class="${base} bg-blue-600 text-white">${label}</button>`;
     }
 
     function createAppCard(a) {
@@ -4858,7 +4813,7 @@
               <span class="text-amber-400 font-semibold">${rInfo.count > 0 ? '★ ' + rInfo.avg : 'নতুন'}</span>
             </div>
             <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 mt-1 text-[11px] text-slate-400">
-              <span>${escapeHTML(a.size)}</span><span>•</span><span>${formatNumber(a.downloads || 0)} ডাউনলোড</span>
+              <span>${escapeHTML(a.size || '—')}</span><span>•</span><span>${formatNumber(a.downloads || 0)} ডাউনলোড</span>
             </div>
           </div>
           ${getDlButtonHTML(a)}
@@ -4895,11 +4850,11 @@
       if (!searchQuery && selectedCategory === 'সব' && allApps.length >= 2) {
         const top = [...allApps].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 6);
         trendingSec.classList.remove('hidden');
-        trendingBox.innerHTML = top.map(a => `<div onclick="openAppModal('${encodeURIComponent(a.id)}')" class="glass-card rounded-2xl p-3 w-32 shrink-0 cursor-pointer flex flex-col items-center text-center gap-2"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10" alt=""><div class="w-full min-w-0"><h4 class="text-xs font-bold truncate">${escapeHTML(a.name)}</h4><p class="text-[10px] text-slate-400 truncate">${escapeHTML(a.size)}</p></div></div>`).join('');
+        trendingBox.innerHTML = top.map(a => `<div onclick="openAppModal('${encodeURIComponent(a.id)}')" class="glass-card rounded-2xl p-3 w-32 shrink-0 cursor-pointer flex flex-col items-center text-center gap-2"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10" alt=""><div class="w-full min-w-0"><h4 class="text-xs font-bold truncate">${escapeHTML(a.name)}</h4><p class="text-[10px] text-slate-400 truncate">${escapeHTML(a.size || '—')}</p></div></div>`).join('');
       } else trendingSec.classList.add('hidden');
 
       const filtered = allApps
-        .filter(a => (selectedCategory === 'সব' || a.category === selectedCategory) && (!searchQuery || (a.name || '').toLowerCase().includes(searchQuery.toLowerCase()) || (a.category || '').toLowerCase().includes(searchQuery.toLowerCase())))
+        .filter(a => (selectedCategory === 'সব' || a.category === selectedCategory) && (!searchQuery || (a.name || '').toLowerCase().includes(searchQuery.toLowerCase()) || (a.category || '').toLowerCase().includes(searchQuery.toLowerCase()) || (a.description || '').toLowerCase().includes(searchQuery.toLowerCase())))
         .sort((a, b) => {
           if (storeSortMode === 'rating') return (Number(b.ratingCount || 0) ? Number(b.ratingSum || 0) / Number(b.ratingCount || 0) : 0) - (Number(a.ratingCount || 0) ? Number(a.ratingSum || 0) / Number(a.ratingCount || 0) : 0);
           if (storeSortMode === 'size') return parseSizeMB(a.size) - parseSizeMB(b.size);
@@ -4936,7 +4891,7 @@
       section.classList.toggle('hidden', list.length === 0 || activeTab !== 'store');
       box.innerHTML = list.map(a => `<button type="button" onclick="openAppModal('${encodeURIComponent(a.id)}')" class="glass-card rounded-2xl p-3 w-28 shrink-0 flex flex-col items-center gap-2 text-center"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-12 h-12 rounded-2xl object-cover" alt=""><span class="text-[11px] font-bold truncate w-full">${escapeHTML(a.name)}</span></button>`).join('');
     }
-    window.clearRecentlyViewed = () => { recentlyViewedIds = []; localStorage.removeItem('bd_recently_viewed'); renderRecentlyViewed(); showToast('সম্প্রতি দেখা তালিকা মুছে ফেলা হয়েছে', 'success'); };
+    window.clearRecentlyViewed = async () => { if (!(await askConfirm('সম্প্রতি দেখা তালিকা মুছে ফেলবেন?'))) return; recentlyViewedIds = []; localStorage.removeItem('bd_recently_viewed'); renderRecentlyViewed(); showToast('সম্প্রতি দেখা তালিকা মুছে ফেলা হয়েছে', 'success'); };
 
     function renderSaved() {
       const box = document.getElementById('savedContainer');
@@ -4993,7 +4948,8 @@
       document.getElementById('profileStatDl').textContent = downloadHistory.length;
       document.getElementById('profileStatInstalled').textContent = Math.max(installedIds.length, Object.keys(installedVersions).length);
       const guest = document.getElementById('profileGuestCard'), card = document.getElementById('profileUserCard'), hAvatar = document.getElementById('headerAvatar'), hIcon = document.getElementById('headerAvatarIcon');
-      if (!currentUser) { guest.classList.remove('hidden'); card.classList.add('hidden'); hAvatar.classList.add('hidden'); hIcon.classList.remove('hidden'); return; }
+      document.getElementById('adminLoginLink')?.classList.toggle('hidden', !!currentUser);
+      if (!currentUser) { ['profileLogoutBtn','settingsLogoutBtn','profileAdminQuickBtn'].forEach(id => document.getElementById(id)?.classList.add('hidden')); guest.classList.remove('hidden'); card.classList.add('hidden'); hAvatar.classList.add('hidden'); hIcon.classList.remove('hidden'); return; }
       guest.classList.add('hidden'); card.classList.remove('hidden');
       const name = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
       const photo = getEffectiveUserPhoto(currentUser);
@@ -5008,7 +4964,7 @@
           _bioEl.textContent = '';
           _bioEl.classList.add('hidden');
         }
-      } if (typeof applyAdminCardBg === 'function') applyAdminCardBg(currentUser); document.getElementById('profileEmail').textContent = currentUser.email || ''; const _uidEl = document.getElementById('profileUid'); if (_uidEl) _uidEl.textContent = currentUser.uid || '';
+      } if (typeof applyAdminCardBg === 'function') applyAdminCardBg(currentUser); document.getElementById('profileEmail').textContent = currentUser.email || '';
       const _isAdm = isAdminUser(currentUser);
       const _profileLogout = document.getElementById('profileLogoutBtn');
       const _settingsLogout = document.getElementById('settingsLogoutBtn');
@@ -5017,8 +4973,6 @@
       document.getElementById('profileRoleBadge').classList.toggle('hidden', !_isAdm);
       const _admQuick = document.getElementById('profileAdminQuickBtn');
       if (_admQuick) _admQuick.classList.toggle('hidden', !_isAdm);
-      const _memStatus = document.getElementById('profileMemberStatus');
-      if (_memStatus) _memStatus.textContent = _isAdm ? 'সুপার অ্যাডমিন' : 'ভেরিফায়েড সদস্য';
       hAvatar.src = photo; hAvatar.classList.remove('hidden'); hIcon.classList.add('hidden');
     }
 
@@ -5073,11 +5027,12 @@
       const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
       const filteredApps = allApps.filter(a => !q || (a.name || '').toLowerCase().includes(q) || (a.category || '').toLowerCase().includes(q));
       document.getElementById('adminEmptyMsg').classList.toggle('hidden', filteredApps.length > 0);
-      document.getElementById('adminAppsList').innerHTML = filteredApps.map(a => `<div class="glass-card rounded-2xl p-3 flex items-center gap-3"><img src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" class="w-12 h-12 rounded-xl object-cover shrink-0" alt=""><div class="flex-1 min-w-0"><h4 class="text-sm font-bold truncate">${escapeHTML(a.name)}</h4><p class="text-[11px] text-slate-400">${escapeHTML(a.category)} • ${escapeHTML(a.version)} • ${formatNumber(a.downloads || 0)} DL</p></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="markAppUninstalled('${encodeURIComponent(a.id)}')" title="রিসেট ইনস্টল" class="p-2 rounded-xl bg-amber-500/15 text-amber-400 text-xs font-bold">↻</button><button type="button" onclick="editApp('${encodeURIComponent(a.id)}')" class="p-2 rounded-xl bg-blue-500/15 text-blue-400 text-xs font-bold">✎</button><button type="button" onclick="askDelete('${encodeURIComponent(a.id)}')" class="p-2 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold">🗑</button></div></div>`).join('');
+      document.getElementById('adminAppsList').innerHTML = filteredApps.map(a => `<div class="glass-card rounded-2xl p-3 flex items-center gap-3"><img src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" class="w-12 h-12 rounded-xl object-cover shrink-0" alt=""><div class="flex-1 min-w-0"><h4 class="text-sm font-bold truncate">${escapeHTML(a.name)}</h4><p class="text-[11px] text-slate-400">${escapeHTML(a.category)} • ${escapeHTML(a.version)} • ${formatNumber(a.downloads || 0)} DL</p></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="editApp('${encodeURIComponent(a.id)}')" class="p-2 rounded-xl bg-blue-500/15 text-blue-400 text-xs font-bold">✎</button><button type="button" onclick="askDelete('${encodeURIComponent(a.id)}')" class="p-2 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold">🗑</button></div></div>`).join('');
     }
 
     // ==================== REVIEWS ====================
     function formatReviewDate(ts) { if (!ts) return 'এইমাত্র'; try { return (ts.toDate ? ts.toDate() : new Date(ts)).toLocaleDateString('bn-BD', { year: 'numeric', month: 'short', day: 'numeric' }); } catch { return 'সম্প্রতি'; } }
+    window.setReviewDraft = (v) => { reviewDraft = v; };
     window.selectReviewStar = (stars) => { if (!currentUser) return showToast('রেটিং ও মতামত দিতে আগে Gmail দিয়ে লগইন করুন', 'info'); selectedReviewStars = stars; document.querySelectorAll('.rev-star-btn').forEach(btn => { const val = Number(btn.dataset.star); btn.classList.toggle('text-amber-400', val <= stars); btn.classList.toggle('text-slate-500', val > stars); }); };
 
     window.submitAppReview = async (e, encodedId) => {
@@ -5091,16 +5046,20 @@
         const reviewRef = doc(db, 'apps', appId, 'reviews', currentUser.uid);
         if ((await getDoc(reviewRef)).exists()) { showToast('আপনি ইতিমধ্যেই এই অ্যাপে রিভিউ দিয়েছেন!', 'info'); return; }
         const displayName = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
-        await setDoc(reviewRef, { uid: currentUser.uid, email: currentUser.email || '', userName: displayName, userPhoto: sanitizeHttpUrl(currentUser.photoURL || '') || generateInitialAvatar(displayName), rating: selectedReviewStars, comment, createdAt: serverTimestamp() });
-        await updateDoc(doc(db, 'apps', appId), { ratingSum: increment(selectedReviewStars), ratingCount: increment(1) });
-        allApps = allApps.map(a => a.id === appId ? { ...a, ratingSum: Number(a.ratingSum || 0) + selectedReviewStars, ratingCount: Number(a.ratingCount || 0) + 1 } : a);
-        selectedReviewStars = 0; renderStore(true); if (activeTab === 'saved') renderSaved(); if (currentOpenModalId === appId) renderReviewsSection(appId);
+        const batch = writeBatch(db);
+        batch.set(reviewRef, { uid: currentUser.uid, userName: displayName, userPhoto: sanitizeHttpUrl(currentUser.photoURL || '') || generateInitialAvatar(displayName), rating: selectedReviewStars, comment, createdAt: serverTimestamp() });
+        batch.update(doc(db, 'apps', appId), { ratingSum: increment(selectedReviewStars), ratingCount: increment(1) });
+        await batch.commit();
+        selectedReviewStars = 0; reviewDraft = ''; renderStore(true); if (activeTab === 'saved') renderSaved(); if (currentOpenModalId === appId) renderReviewsSection(appId);
         showToast('আপনার রিভিউ ও মতামত সফলভাবে পোস্ট হয়েছে!', 'success');
       } catch { showToast('রিভিউ পোস্ট করতে সমস্যা হয়েছে', 'error'); }
       finally { if (btn) { btn.disabled = false; btn.textContent = 'রিভিউ পোস্ট করুন'; } }
     };
 
+    let reviewDraft = '';
     function renderReviewsSection(appId) {
+      const oldInput = document.getElementById('reviewCommentInput');
+      const hadFocus = !!oldInput && document.activeElement === oldInput;
       const box = document.getElementById('appReviewsContainer'), formBox = document.getElementById('appReviewFormWrapper');
       if (!box || !formBox) return;
       const safeId = encodeURIComponent(appId);
@@ -5110,8 +5069,10 @@
         const myRev = currentAppReviews.find(r => r.uid === currentUser.uid || r.id === currentUser.uid);
         formBox.innerHTML = `<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5"><p class="text-xs font-bold text-emerald-400">আপনি ইতিমধ্যেই রিভিউ দিয়েছেন (${myRev?.rating || 5} ★)</p><p class="text-[11px] text-slate-300 truncate">${escapeHTML(myRev?.comment || '')}</p></div>`;
       } else {
-        formBox.innerHTML = `<form onsubmit="submitAppReview(event, '${safeId}')" class="bg-slate-900/60 border border-white/10 rounded-2xl p-3.5 space-y-3"><div class="flex items-center justify-center gap-2">${[1,2,3,4,5].map(n => `<button type="button" data-star="${n}" onclick="selectReviewStar(${n})" class="rev-star-btn text-3xl leading-none ${n <= selectedReviewStars ? 'text-amber-400' : 'text-slate-500'}">★</button>`).join('')}</div><textarea id="reviewCommentInput" rows="2" required maxlength="400" placeholder="অ্যাপটি কেমন লেগেছে? লিখুন..." class="w-full bg-slate-950/70 border border-white/10 rounded-xl px-3 py-2 text-xs text-white resize-none"></textarea><button type="submit" id="submitReviewBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold">রিভিউ পোস্ট করুন</button></form>`;
+        formBox.innerHTML = `<form onsubmit="submitAppReview(event, '${safeId}')" class="bg-slate-900/60 border border-white/10 rounded-2xl p-3.5 space-y-3"><div class="flex items-center justify-center gap-2">${[1,2,3,4,5].map(n => `<button type="button" data-star="${n}" onclick="selectReviewStar(${n})" class="rev-star-btn text-3xl leading-none ${n <= selectedReviewStars ? 'text-amber-400' : 'text-slate-500'}">★</button>`).join('')}</div><textarea id="reviewCommentInput" oninput="setReviewDraft(this.value)" rows="2" required maxlength="400" placeholder="অ্যাপটি কেমন লেগেছে? লিখুন..." class="w-full bg-slate-950/70 border border-white/10 rounded-xl px-3 py-2 text-xs text-white resize-none"></textarea><button type="submit" id="submitReviewBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold">রিভিউ পোস্ট করুন</button></form>`;
       }
+      const newInput = document.getElementById('reviewCommentInput');
+      if (newInput) { newInput.value = reviewDraft; if (hadFocus) newInput.focus({ preventScroll: true }); }
       box.innerHTML = !currentAppReviews.length
         ? `<p class="text-xs text-slate-400 text-center py-4 bg-slate-900/40 rounded-2xl border border-white/5">এখনো কোনো রিভিউ নেই।</p>`
         : currentAppReviews.map(r => `<div class="bg-slate-900/60 border border-white/10 rounded-2xl p-3 space-y-1.5"><div class="flex items-center gap-2.5"><img src="${escapeHTML(sanitizeHttpUrl(r.userPhoto || '') || generateInitialAvatar(r.userName || 'U'))}" class="w-8 h-8 rounded-full object-cover shrink-0" alt=""><div class="min-w-0"><p class="text-xs font-bold truncate">${escapeHTML(r.userName || 'User')}</p><span class="text-[11px] text-amber-400">${'★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5))))}</span> <span class="text-[10px] text-slate-400">${escapeHTML(formatReviewDate(r.createdAt))}</span></div></div><p class="text-xs text-slate-200 leading-relaxed pl-10">${escapeHTML(r.comment || '')}</p></div>`).join('');
@@ -5133,25 +5094,20 @@
       if (!a) return;
       const isNewOpen = currentOpenModalId !== id;
       if (isNewOpen) {
-        isDescriptionExpanded = false; selectedReviewStars = 0;
+        isDescriptionExpanded = false; selectedReviewStars = 0; reviewDraft = '';
         recentlyViewedIds = [id, ...recentlyViewedIds.filter(x => x !== id)].slice(0, 12);
         try { localStorage.setItem('bd_recently_viewed', JSON.stringify(recentlyViewedIds)); } catch {}
         pushNavState({ modal: 'appDetail', appId: id });
       }
       currentOpenModalId = id;
-      const safeId = encodeURIComponent(a.id), isSaved = savedIds.includes(a.id), rInfo = getAverageRating(a), st = dlStates[a.id], status = getAppInstallStatus(a);
+      const safeId = encodeURIComponent(a.id), isSaved = savedIds.includes(a.id), rInfo = getAverageRating(a), status = getAppInstallStatus(a);
 
-      const dlActionHTML = !st
-        ? (status === 'installed_latest'
-            ? `<div class="space-y-2"><button type="button" onclick="showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info')" class="w-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold py-3.5 rounded-2xl cursor-default opacity-95">ইনস্টল্ড ✓ (সর্বশেষ ভার্সন)</button><div class="grid grid-cols-3 gap-2"><button type="button" onclick="markAppUninstalled('${safeId}')" class="py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/25 text-[11px] font-bold active:scale-95 transition">আনইন্সটল রিসেট</button><button type="button" onclick="syncInstalledAppsStatus(true)" class="py-2 rounded-xl bg-slate-800/80 text-slate-300 border border-white/10 text-[11px] font-bold active:scale-95 transition">রি-স্ক্যান</button><button type="button" onclick="showToast('ডিভাইসে ইনস্টল আছে—নতুন ভার্সন এলে আপডেট দেখাবে', 'success')" class="py-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-[11px] font-bold active:scale-95 transition">হ্যাঁ, আছে ✓</button></div></div>`
+      const dlActionHTML =
+        (status === 'installed_latest'
+            ? `<div class="space-y-2"><button type="button" onclick="showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info')" class="w-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold py-3.5 rounded-2xl cursor-default opacity-95">ইনস্টল্ড ✓ (সর্বশেষ ভার্সন)</button><div class="grid grid-cols-2 gap-2"><button type="button" onclick="markAppUninstalled('${safeId}')" class="py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/25 text-[11px] font-bold active:scale-95 transition">আনইনস্টল রিসেট</button><button type="button" onclick="syncInstalledAppsStatus(true)" class="py-2 rounded-xl bg-slate-800/80 text-slate-300 border border-white/10 text-[11px] font-bold active:scale-95 transition">রি-স্ক্যান</button></div></div>`
             : status === 'update_available'
-              ? `<div class="space-y-2"><button type="button" onclick="downloadApp('${safeId}')" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.98] transition">আপডেট করুন (${escapeHTML(a.version)} • ${escapeHTML(a.size)})</button><button type="button" onclick="markAppUninstalled('${safeId}')" class="w-full py-2 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 text-[11px] font-bold active:scale-95 transition">মোবাইল থেকে আনইন্সটল করা হয়েছে? রিসেট করুন</button></div>`
-              : `<div class="space-y-2"><button type="button" onclick="downloadApp('${safeId}')" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.98] transition">ইনস্টল করুন (${escapeHTML(a.size)})</button><div class="flex items-center justify-between bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2 text-[11px]"><span class="text-slate-400">ডিভাইসে আগে থেকেই ইনস্টল আছে?</span><button type="button" onclick="markAppInstalledManual('${safeId}')" class="font-bold text-emerald-400 hover:underline">ইনস্টল্ড মার্ক করুন</button></div></div>`)
-        : st.phase === 'downloading'
-          ? `<div class="w-full bg-slate-900/60 border border-blue-500/30 rounded-2xl p-3 space-y-1.5"><div class="flex justify-between text-xs font-bold"><span>ডাউনলোড হচ্ছে...</span><span>${st.doneMB.toFixed(1)} / ${st.totalMB.toFixed(1)} MB (${Math.round(st.pct)}%)</span></div><div class="w-full h-2 bg-slate-700/50 rounded-full overflow-hidden"><div class="h-full bg-blue-500" style="width:${st.pct}%"></div></div></div>`
-          : st.phase === 'installing'
-            ? `<div class="w-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold py-3.5 rounded-2xl text-center">ইনস্টলিং হচ্ছে...</div>`
-            : `<button type="button" onclick="showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info')" class="w-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold py-3.5 rounded-2xl cursor-default opacity-95">ইনস্টল্ড ✓ (সর্বশেষ ভার্সন)</button>`;
+              ? `<div class="space-y-2"><button type="button" onclick="downloadApp('${safeId}')" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.98] transition">আপডেট করুন (${escapeHTML(a.version)} • ${escapeHTML(a.size || '—')})</button><button type="button" onclick="markAppUninstalled('${safeId}')" class="w-full py-2 rounded-xl bg-red-500/10 text-red-400 border border-red-500/20 text-[11px] font-bold active:scale-95 transition">মোবাইল থেকে আনইনস্টল করা হয়েছে? রিসেট করুন</button></div>`
+              : `<div class="space-y-2"><button type="button" onclick="downloadApp('${safeId}')" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.98] transition">ইনস্টল করুন (${escapeHTML(a.size || '—')})</button><div class="flex items-center justify-between bg-slate-900/60 border border-white/10 rounded-xl px-3 py-2 text-[11px]"><span class="text-slate-400">ডিভাইসে আগে থেকেই ইনস্টল আছে?</span><button type="button" onclick="markAppInstalledManual('${safeId}')" class="font-bold text-emerald-400 hover:underline">ইনস্টল্ড মার্ক করুন</button></div></div>`);
 
       const rawShots = Array.isArray(a.screenshots) ? a.screenshots : (typeof a.screenshots === 'string' && a.screenshots.trim() ? a.screenshots.split(',').map(s => s.trim()).filter(Boolean) : []);
       const shotsHTML = rawShots.length ? `<div class="space-y-2"><div class="flex items-center justify-between"><h4 class="text-xs font-bold text-slate-400 uppercase">স্ক্রিনশট গ্যালারি (${rawShots.length})</h4><span class="text-[10px] text-slate-400">ট্যাপ করে ফুল-স্ক্রিন ও জুম করুন</span></div><div class="ps-shot-strip no-scrollbar">${rawShots.map((shot, idx) => `<button type="button" onclick="openScreenshotLightboxByIndex(${idx}, '${safeId}')" class="ps-shot-card shrink-0 relative w-[160px] h-[256px] rounded-2xl overflow-hidden border border-white/15 bg-slate-900/90 shadow-lg flex items-center justify-center"><img src="${escapeHTML(normalizeImageUrl(shot) || FALLBACK_ICON)}" loading="eager" onerror="this.onerror=null;this.src='${FALLBACK_ICON}';" class="w-full h-full object-cover" alt=""></button>`).join('')}</div></div>` : '';
@@ -5169,6 +5125,7 @@
       const rawDesc = String(a.description || 'কোনো বিবরণ দেওয়া হয়নি।').trim();
       const shouldTruncate = rawDesc.length > 220 || rawDesc.split('\n').length > 5;
 
+      const typing = document.activeElement?.id === 'reviewCommentInput';
       document.getElementById('modalContent').innerHTML = `
         <div class="flex items-start gap-3">
           <img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-20 h-20 rounded-2xl object-cover border border-white/10 shrink-0" alt="">
@@ -5182,7 +5139,7 @@
         <button type="button" onclick="shareAppLink('${safeId}')" class="w-full py-2 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/25 text-xs font-bold">অ্যাপের লিংক শেয়ার করুন</button>
         <div class="grid grid-cols-4 gap-2 text-center bg-slate-900/60 border border-white/10 rounded-2xl p-3">
           <div><div class="text-xs font-bold">${escapeHTML(a.version)}</div><div class="text-[10px] text-slate-400">ভার্সন</div></div>
-          <div><div class="text-xs font-bold">${escapeHTML(a.size)}</div><div class="text-[10px] text-slate-400">সাইজ</div></div>
+          <div><div class="text-xs font-bold">${escapeHTML(a.size || '—')}</div><div class="text-[10px] text-slate-400">সাইজ</div></div>
           <div><div class="text-xs font-bold text-amber-400">${rInfo.count > 0 ? rInfo.avg + ' ★' : 'নতুন'}</div><div class="text-[10px] text-slate-400">${rInfo.count} রিভিউ</div></div>
           <div><div class="text-xs font-bold">${formatNumber(a.downloads || 0)}</div><div class="text-[10px] text-slate-400">ডাউনলোড</div></div>
         </div>
@@ -5206,7 +5163,10 @@
       if (isNewOpen) {
         requestAnimationFrame(() => { backdrop.classList.remove('opacity-0'); panel.classList.remove('translate-y-full'); });
         subscribeAppReviews(a.id);
-      } else renderReviewsSection(a.id);
+      } else {
+        renderReviewsSection(a.id);
+        if (typing) document.getElementById('reviewCommentInput')?.focus({ preventScroll: true });
+      }
     };
 
     window.closeAppModal = (fromPopState = false) => {
@@ -5245,8 +5205,6 @@
     }
     window.toggleLightboxZoom = () => { if (lightboxZoom > 1.05) { lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; } else { lightboxZoom = 2.15; lightboxPanX = 0; lightboxPanY = 0; } applyLightboxZoomTransform(); };
     window.jumpLightboxSlide = (i) => { if (!lightboxShots.length) return; lightboxIndex = ((i % lightboxShots.length) + lightboxShots.length) % lightboxShots.length; lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; updateLightboxUI(true); };
-    window.prevLightboxSlide = () => window.jumpLightboxSlide(lightboxIndex - 1);
-    window.nextLightboxSlide = () => window.jumpLightboxSlide(lightboxIndex + 1);
     window.openScreenshotLightboxByIndex = (idx, encodedId) => {
       const a = allApps.find(x => x.id === decodeURIComponent(encodedId));
       const rawShots = Array.isArray(a?.screenshots) ? a.screenshots : (typeof a?.screenshots === 'string' && a.screenshots.trim() ? a.screenshots.split(',').map(s => s.trim()).filter(Boolean) : []);
@@ -5310,60 +5268,31 @@
       const id = decodeURIComponent(encodedId);
       const a = allApps.find(x => x.id === id);
       if (!a) return;
-
-      // Firebase may restore a persisted Google session a moment after page boot.
-      // Wait for persistence before deciding whether to show the sign-in chooser.
       try { await authPersistenceReady; } catch {}
       currentUser = auth.currentUser || currentUser || null;
-      if (!currentUser) {
-        openInstallLoginModal(a);
-        return;
-      }
+      if (!currentUser) { openInstallLoginModal(a); return; }
+      if (getAppInstallStatus(a) === 'installed_latest') return showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info');
 
-      if (getAppInstallStatus(a) === 'installed_latest') {
-        showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info');
-        return;
-      }
-      if (dlStates[id]) return;
+      let url = sanitizeHttpUrl(a.downloadUrl);
+      if (!url) return showToast('এই অ্যাপের ডাউনলোড লিংক নেই', 'error');
+      const drive = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (drive) url = `https://drive.google.com/uc?export=download&id=${drive[1]}`;
+      // Browsers block new tabs without a fresh tap (e.g. right after the login popup).
+      if (navigator.userActivation && !navigator.userActivation.isActive) return showToast('ডাউনলোড শুরু করতে আবার ইনস্টল বাটনে চাপুন', 'info');
 
-      const totalMB = parseSizeMB(a.size);
-      dlStates[id] = { phase: 'downloading', pct: 0, doneMB: 0, totalMB };
-      renderStore(true);
+      const link = document.createElement('a');
+      link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      document.body.appendChild(link); link.click(); link.remove();
 
-      let pct = 0;
-      const timer = setInterval(async () => {
-        pct += Math.random() * 14 + 8;
-        if (pct >= 100) {
-          clearInterval(timer);
-          dlStates[id] = { phase: 'installing', pct: 100, doneMB: totalMB, totalMB };
-          renderStore(true);
-          if (currentOpenModalId === id) window.openAppModal(id, true);
-
-          setTimeout(async () => {
-            if (!installedIds.includes(id)) installedIds.push(id);
-            installedVersions[id] = String(a.version || 'installed').trim();
-            installedIds = [...new Set(installedIds)];
-        persistInstallState();
-            downloadHistory = [{ id: a.id, name: a.name, version: a.version, time: new Date().toLocaleDateString('bn-BD') }, ...downloadHistory.filter(x => x.id !== a.id)].slice(0, 15);
-            localStorage.setItem('bd_app_store_dl_history', JSON.stringify(downloadHistory));
-            delete dlStates[id];
-            renderStore(true); renderProfile();
-            if (currentOpenModalId === id) window.openAppModal(id, true);
-            showToast(`"${a.name}" ডাউনলোড ও ইনস্টল শুরু হয়েছে!`, 'success');
-            try { await updateDoc(doc(db, 'apps', id), { downloads: increment(1) }); } catch {}
-            const safeUrl = sanitizeHttpUrl(a.downloadUrl);
-            if (safeUrl) { const link = document.createElement('a'); link.href = safeUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; document.body.appendChild(link); link.click(); link.remove(); }
-          }, 900);
-        } else {
-          dlStates[id] = { phase: 'downloading', pct, doneMB: (totalMB * pct) / 100, totalMB };
-          renderStore();
-        }
-      }, 240);
+      downloadHistory = [{ id: a.id, name: a.name, version: a.version, time: new Date().toLocaleDateString('bn-BD') }, ...downloadHistory.filter(x => x.id !== a.id)].slice(0, 15);
+      localStorage.setItem('bd_app_store_dl_history', JSON.stringify(downloadHistory));
+      renderProfile();
+      showToast('ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।', 'success');
+      try { await updateDoc(doc(db, 'apps', id), { downloads: increment(1) }); } catch {}
     };
 
     // ==================== NAVIGATION, THEME & PAYMENT ====================
     window.switchTab = (tab, fromPopState = false) => {
-      if (tab === 'admin' && !isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন এই পেজ দেখতে পারবেন', 'error');
       if (tab !== 'store') {
         heroBannerManualMute = true; // Leaving Apps permanently resets sound until the user taps again.
         const heroVideo = document.getElementById('heroSlideVideo');
@@ -5443,7 +5372,18 @@
       window.handleSearch('');
     };
     window.toggleSave = (encId) => { const id = decodeURIComponent(encId); savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id]; localStorage.setItem('bd_app_store_saved_ids', JSON.stringify(savedIds)); if (currentOpenModalId === id) window.openAppModal(id, true); if (activeTab === 'saved') renderSaved(); renderProfile(); };
-    window.clearDownloadHistory = () => { downloadHistory = []; localStorage.setItem('bd_app_store_dl_history', '[]'); renderProfile(); showToast('ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে', 'info'); };
+    // Ask before anything that cannot be undone
+    function askConfirm(question) {
+      return new Promise(resolve => {
+        const tr = t => currentLang === 'en' ? translateTextValue(t, 'en') : t;
+        const d = document.createElement('dialog');
+        d.style.cssText = 'width:min(90vw,340px);border:0;border-radius:18px;padding:18px;background:#fff;color:#0F172A';
+        d.innerHTML = `<form method="dialog"><p style="font-weight:700;margin:0 0 14px">${tr(question)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button value="no" style="padding:8px 14px;border-radius:10px;background:#E2E8F0;color:#0F172A">${tr('বাতিল')}</button><button value="ok" style="padding:8px 14px;border-radius:10px;background:#DC2626;color:#fff">${tr('মুছুন')}</button></div></form>`;
+        d.addEventListener('close', () => { d.remove(); resolve(d.returnValue === 'ok'); });
+        document.body.appendChild(d); d.showModal();
+      });
+    }
+    window.clearDownloadHistory = async () => { if (!(await askConfirm('ডাউনলোড হিস্ট্রি মুছে ফেলবেন?'))) return; downloadHistory = []; localStorage.setItem('bd_app_store_dl_history', '[]'); renderProfile(); showToast('ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে', 'info'); };
     window.shareStore = async () => { if (navigator.share) { try { await navigator.share({ title: 'BD App Store', url: window.location.href }); return; } catch {} } await copyTextSafe(window.location.href); showToast('স্টোর লিংক কপি হয়েছে!', 'success'); };
     async function copyTextSafe(txt) {
       if (navigator.clipboard && window.isSecureContext) {
@@ -5460,7 +5400,6 @@
       ta.remove();
       return ok;
     }
-    window.copyUserUid = async () => { if (currentUser?.uid) { await copyTextSafe(currentUser.uid); showToast('UID কপি হয়েছে!', 'success'); } };
 
     // ==================== GUIDE MODAL & CHECKLIST ====================
     function updateGuideProgressUI() {
@@ -5556,7 +5495,7 @@
         btn.innerHTML = `<span class="w-2 h-2 rounded-full ${dots[pay]}"></span> ${pay === 'bKash' ? 'বিকাশ' : pay === 'Nagad' ? 'নগদ' : 'রকেট'}`;
       });
       document.getElementById('payMethodLabel').textContent = `${m} পার্সোনাল (Send Money • ৳${PAYMENT_CONFIG.fee.toLocaleString()})`;
-      document.getElementById('payNumberDisplay').textContent = maskPhoneNumber(PAYMENT_CONFIG.numbers[m]);
+      document.getElementById('payNumberDisplay').textContent = PAYMENT_CONFIG.numbers[m];
     };
 
     window.copyPayNumber = async () => {
@@ -5589,6 +5528,7 @@
       try {
         const trxId = document.getElementById('sTrxId').value.trim().toUpperCase();
         if (!trxId || trxId.length < 5) { showToast('সঠিক TrxID লিখুন', 'error'); return; }
+        if (!/^01[3-9]\d{8}$/.test(document.getElementById('sSender').value.trim())) { showToast('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (ইংরেজি সংখ্যায়)', 'error'); return; }
         const downloadUrl = mode === 'self' ? sanitizeHttpUrl(document.getElementById('sDownloadUrl').value.trim()) : '';
         if (mode === 'self' && !downloadUrl) { showToast('সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন', 'error'); return; }
         const name = mode === 'self' ? document.getElementById('sName').value.trim() : `অ্যাডমিন সহায়তা (${document.getElementById('sDevName').value.trim()})`;
@@ -5608,11 +5548,11 @@
         // with the same TrxID from creating separate records.
         const trxDocId = 'trx_' + encodeURIComponent(trxId).replace(/%/g, '_');
         const submissionRef = doc(db, 'app_submissions', trxDocId);
+        const legacyMatches = await getDocs(query(collection(db, 'app_submissions'), where('trxId', '==', trxId)));
+        if (!legacyMatches.empty) throw new Error('DUPLICATE_TRX');
         await runTransaction(db, async (tx) => {
           const ownDoc = await tx.get(submissionRef);
           if (ownDoc.exists()) throw new Error('DUPLICATE_TRX');
-          const legacyMatches = await tx.get(query(collection(db, 'app_submissions'), where('trxId', '==', trxId)));
-          if (!legacyMatches.empty) throw new Error('DUPLICATE_TRX');
           tx.set(submissionRef, submissionData);
         });
         mySubmissions = [{ name, trxId, status: 'pending', time: new Date().toLocaleDateString('bn-BD') }, ...mySubmissions].slice(0, 10);
@@ -5628,10 +5568,25 @@
       }
     };
 
+    let publishingSubmissionId = '';
+    function loadSubmissionIntoForm(s) {
+      window.switchAdminSubTab('upload');
+      window.resetAdminForm();
+      publishingSubmissionId = s.id;
+      const isAssisted = s.mode === 'assisted';
+      const set = (id, v) => { document.getElementById(id).value = v || ''; };
+      set('fName', isAssisted ? '' : s.name); set('fCategory', s.category || 'টুলস'); set('fVersion', s.version);
+      set('fSize', s.size === 'TBD' ? '' : s.size); set('fIcon', s.icon); set('fDownloadUrl', s.downloadUrl);
+      set('fScreenshots', (s.screenshots || []).join(', ')); set('fDescription', s.description);
+      window.updateAdminIconPreview(s.icon || '');
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      showToast('বাকি তথ্য পূরণ করে "পাবলিশ করুন" চাপুন', 'info');
+    }
     window.approveSubmission = async (encId) => {
       const id = decodeURIComponent(encId);
       const s = pendingSubmissions.find(x => x.id === id);
       if (!s || !isAdminUser(currentUser)) return showToast('অনুমোদনের অনুমতি নেই বা সাবমিশন পাওয়া যায়নি', 'error');
+      if (!sanitizeHttpUrl(s.downloadUrl || '')) return loadSubmissionIntoForm(s);
       try {
         const submissionRef = doc(db, 'app_submissions', id);
         const appRef = doc(db, 'apps', 'submission_' + id);
@@ -5644,7 +5599,7 @@
           const appSnap = await tx.get(appRef);
           if (!appSnap.exists()) {
             tx.set(appRef, {
-              name: liveData.name, category: liveData.category || 'টুলস', version: liveData.version || 'v1.0.0', size: liveData.size || '10 MB',
+              name: liveData.name, category: liveData.category || 'টুলস', version: liveData.version || 'v1.0.0', size: liveData.size === 'TBD' ? '' : (liveData.size || ''),
               icon: liveData.icon || '', downloadUrl: liveData.downloadUrl || '', screenshots: liveData.screenshots || [], description: liveData.description || '',
               downloads: 0, ratingSum: 0, ratingCount: 0, featured: false, createdAt: serverTimestamp(), sourceSubmissionId: id
             });
@@ -5686,6 +5641,12 @@
         showToast(friendlyAuthError(err), 'error');
       }
     };
+    window.resetAdminPassword = async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) return showToast('আগে ইমেইল লিখুন', 'error');
+      try { await sendPasswordResetEmail(auth, email); showToast('অ্যাকাউন্ট থাকলে রিসেট লিংক ইমেইলে যাবে', 'success'); }
+      catch { showToast('রিসেট লিংক পাঠানো যায়নি', 'error'); }
+    };
     window.handleAdminLogin = async (e) => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); showToast('অ্যাডমিন লগইন সফল!', 'success'); } catch { showToast('ইমেইল বা পাসওয়ার্ড ভুল!', 'error'); } };
 
     window.openLogoutConfirmModal = () => {
@@ -5706,7 +5667,6 @@
       if (activeTab === 'admin') window.switchTab('store');
       showToast('লগআউট সম্পন্ন হয়েছে', 'info');
     };
-    window.handleLogout = () => window.openLogoutConfirmModal();
 
     let pendingProfilePhotoDataUrl = null;
     let pendingProfileBgDataUrl = undefined;
@@ -5981,18 +5941,6 @@
       if (!fromPopState) cleanupModalHistoryEntry('editProfileModal');
     };
 
-    function countWords(text = '') {
-      const cleaned = String(text || '').trim();
-      if (!cleaned) return 0;
-      return cleaned.split(/\s+/).filter(Boolean).length;
-    }
-
-    function trimToWordLimit(text = '', maxWords = 25) {
-      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
-      if (words.length <= maxWords) return String(text || '');
-      return words.slice(0, maxWords).join(' ');
-    }
-
     window.updateProfileCharLimit = (inputId, counterId, maxChars) => {
       const el = document.getElementById(inputId);
       const counter = document.getElementById(counterId);
@@ -6010,23 +5958,19 @@
       }
     };
 
-    window.updateProfileWordLimit = (inputId, counterId, maxWords) => {
-      const el = document.getElementById(inputId);
-      const counter = document.getElementById(counterId);
-      if (!el) return;
-      let val = el.value;
-      const words = val.trim() ? val.trim().split(/\s+/).filter(Boolean) : [];
-      if (words.length > maxWords) {
-        val = words.slice(0, maxWords).join(' ');
-        el.value = val;
-        showToast(`সর্বোচ্চ ${maxWords}টি ওয়ার্ড দেওয়া যাবে!`, 'warning');
-      }
-      const currentCount = val.trim() ? val.trim().split(/\s+/).filter(Boolean).length : 0;
-      if (counter) {
-        counter.textContent = `${currentCount} / ${maxWords} ওয়ার্ড`;
-        counter.className = `text-[10px] font-mono font-bold ${currentCount >= maxWords ? 'text-amber-400' : 'text-slate-400'}`;
-      }
-    };
+    const PROFILE_KEYS = { avatarDataUrl: 'bd_custom_avatar_', bio: 'bd_custom_bio_', bgDataUrl: 'bd_custom_bg_', bgPrefs: 'bd_custom_bg_prefs_' };
+    async function loadCloudProfile(user) {
+      try {
+        const snap = await getDoc(doc(db, 'user_profiles', user.uid));
+        if (!snap.exists()) return;
+        const data = snap.data();
+        Object.entries(PROFILE_KEYS).forEach(([field, key]) => {
+          if (typeof data[field] !== 'string') return;
+          if (data[field]) localStorage.setItem(key + user.uid, data[field]); else localStorage.removeItem(key + user.uid);
+        });
+        renderProfile(); renderAdminDashboard();
+      } catch (err) { console.error('Profile load failed:', err); }
+    }
 
     window.saveProfileDetails = async (e) => {
       e.preventDefault();
@@ -6062,21 +6006,18 @@
           }
           localStorage.setItem('bd_custom_bg_prefs_' + auth.currentUser.uid, JSON.stringify({ mode: pendingBgMode, scale: pendingBgScale, posX: pendingBgPosX, posY: pendingBgPosY, size: computeCssBgSize({ mode: pendingBgMode, scale: pendingBgScale }), pos: computeCssBgPos({ posX: pendingBgPosX, posY: pendingBgPosY }) }));
         }
-        if (pendingProfilePhotoDataUrl) {
-          localStorage.setItem('bd_custom_avatar_' + auth.currentUser.uid, pendingProfilePhotoDataUrl);
-          try {
-            await setDoc(doc(db, 'user_profiles', auth.currentUser.uid), {
-              displayName: newName,
-              avatarDataUrl: pendingProfilePhotoDataUrl,
-              updatedAt: serverTimestamp()
-            }, { merge: true });
-          } catch {}
-        }
+        if (pendingProfilePhotoDataUrl) localStorage.setItem('bd_custom_avatar_' + auth.currentUser.uid, pendingProfilePhotoDataUrl);
+        let cloudSaved = true;
+        try {
+          const uid = auth.currentUser.uid, data = { displayName: newName, updatedAt: serverTimestamp() };
+          Object.entries(PROFILE_KEYS).forEach(([field, key]) => { data[field] = localStorage.getItem(key + uid) || ''; });
+          await setDoc(doc(db, 'user_profiles', uid), data, { merge: true });
+        } catch (err) { cloudSaved = false; console.error('Profile sync failed:', err); }
         currentUser = auth.currentUser;
         renderProfile();
         if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
         window.closeEditProfileModal();
-        showToast('প্রোফাইল সফলভাবে আপডেট হয়েছে!', 'success');
+        showToast(cloudSaved ? 'প্রোফাইল সফলভাবে আপডেট হয়েছে!' : 'প্রোফাইল শুধু এই ডিভাইসে সেভ হয়েছে', cloudSaved ? 'success' : 'warning');
       } catch {
         showToast('আপডেট ব্যর্থ হয়েছে—আবার চেষ্টা করুন', 'error');
       } finally {
@@ -6204,7 +6145,7 @@
       host.innerHTML = banners.map((b,i) => `
         <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-slate-900/50 p-2.5">
           <div class="w-20 h-12 rounded-lg overflow-hidden bg-slate-800 shrink-0">${b?.mediaType === 'video' && b?.videoUrl ? '<div class="w-full h-full flex items-center justify-center text-white text-lg">▶ VIDEO</div>' : b?.imageUrl ? `<img src="${escapeHTML(normalizeImageUrl(b.imageUrl))}" class="w-full h-full object-cover" alt="">` : '<div class="w-full h-full flex items-center justify-center text-[10px] text-slate-500">খালি</div>'}</div>
-          <div class="min-w-0 flex-1"><p class="text-xs font-bold">ব্যানার ${i+1} ${b?.enabled === false ? '• বন্ধ' : (b?.imageUrl ? '• চালু' : '• খালি')}</p><p class="text-[10px] text-slate-400 truncate">${escapeHTML(b?.title || b?.imageUrl || 'নতুন ব্যানার যোগ করুন')}</p></div>
+          <div class="min-w-0 flex-1"><p class="text-xs font-bold">ব্যানার ${i+1} ${b?.enabled === false ? '• বন্ধ' : (b?.imageUrl || b?.videoUrl ? '• চালু' : '• খালি')}</p><p class="text-[10px] text-slate-400 truncate">${escapeHTML(b?.title || b?.imageUrl || b?.videoUrl || 'নতুন ব্যানার যোগ করুন')}</p></div>
           <button type="button" onclick="editHeroBannerSlot(${i})" class="px-3 py-2 rounded-lg bg-blue-600 text-white text-[11px] font-bold">এডিট</button>
         </div>`).join('');
     }
@@ -6263,7 +6204,7 @@
     window.clearHeroBanner = async () => {
       if(!isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন ব্যানার মুছতে পারবেন','error');
       const i=Number(document.getElementById('heroBannerSlot').value);
-      if(!confirm(`ব্যানার ${i+1} মুছে ফেলবেন?`)) return;
+      if(!(await askConfirm('এই ব্যানারটি মুছে ফেলবেন?'))) return;
       const banners=getConfiguredHeroBanners(); banners[i]=null;
       try{
         await setDoc(doc(db,'store_config','official_app'),{heroBanners:banners,heroBannersUpdatedAt:serverTimestamp()},{merge:true});
@@ -6289,7 +6230,15 @@
       const prevBtnText = saveBtn ? saveBtn.textContent : 'পাবলিশ করুন';
       if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'সেভ হচ্ছে...'; }
       try {
+        if (!payload.downloadUrl) { showToast('সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন', 'error'); return; }
         if (editId) await updateDoc(doc(db, 'apps', editId), payload);
+        else if (publishingSubmissionId) {
+          const appId = 'submission_' + publishingSubmissionId;
+          const batch = writeBatch(db);
+          batch.set(doc(db, 'apps', appId), { ...payload, downloads: 0, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp(), sourceSubmissionId: publishingSubmissionId });
+          batch.update(doc(db, 'app_submissions', publishingSubmissionId), { status: 'approved', appId, approvedAt: serverTimestamp() });
+          await batch.commit();
+        }
         else await addDoc(collection(db, 'apps'), { ...payload, downloads: 0, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
         window.resetAdminForm(); showToast(editId ? 'অ্যাপ আপডেট হয়েছে!' : 'অ্যাপ পাবলিশ হয়েছে!', 'success'); window.switchAdminSubTab('manage');
       } catch { showToast('সেভ করতে সমস্যা হয়েছে', 'error'); }
@@ -6303,10 +6252,10 @@
       document.getElementById('formHeading').textContent = 'অ্যাপ এডিট করুন'; document.getElementById('saveAppBtn').textContent = 'আপডেট করুন'; document.getElementById('cancelEditBtn').classList.remove('hidden');
     };
 
-    window.resetAdminForm = () => { document.getElementById('appForm').reset(); document.getElementById('editAppId').value = ''; window.updateAdminIconPreview(''); document.getElementById('formHeading').textContent = 'নতুন অ্যাপ আপলোড করুন'; document.getElementById('saveAppBtn').textContent = 'পাবলিশ করুন'; document.getElementById('cancelEditBtn').classList.add('hidden'); };
+    window.resetAdminForm = () => { publishingSubmissionId = ''; document.getElementById('appForm').reset(); document.getElementById('editAppId').value = ''; window.updateAdminIconPreview(''); document.getElementById('formHeading').textContent = 'নতুন অ্যাপ আপলোড করুন'; document.getElementById('saveAppBtn').textContent = 'পাবলিশ করুন'; document.getElementById('cancelEditBtn').classList.add('hidden'); };
     window.askDelete = (encId) => { pendingDeleteId = decodeURIComponent(encId); const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'confirmDelete' }); };
     window.closeConfirmModal = (fromPopState = false) => { pendingDeleteId = null; const m = document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('confirmModal'); };
-    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => { if (!pendingDeleteId) return; const targetId = pendingDeleteId; try { await deleteDoc(doc(db, 'apps', targetId)); showToast('অ্যাপ ডিলিট হয়েছে', 'info'); window.closeConfirmModal(); } catch { showToast('ডিলিট ব্যর্থ', 'error'); } });
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => { if (!pendingDeleteId) return; const targetId = pendingDeleteId; try { await deleteDoc(doc(db, 'apps', targetId)); try { const rv = await getDocs(collection(db, 'apps', targetId, 'reviews')); await Promise.all(rv.docs.map(d => deleteDoc(d.ref))); } catch (err) { console.warn('Review cleanup:', err); } showToast('অ্যাপ ডিলিট হয়েছে', 'info'); window.closeConfirmModal(); } catch { showToast('ডিলিট ব্যর্থ', 'error'); } });
 
     // ==================== STORE SORT, REPORTS, SETTINGS & LEGAL ====================
     window.setStoreSort = (mode) => {
@@ -6353,26 +6302,21 @@
       if (!fromPopState) cleanupModalHistoryEntry('proSettingsModal');
     };
 
-    window.clearAppCaches = () => {
+    window.clearAppCaches = async () => {
       sessionStorage.clear();
-      showToast('অ্যাপের ক্যাশ পরিষ্কার হয়েছে!', 'success');
+      ['bd_bridge_packages','bd_app_store_device_scan_ts','bd_recently_viewed','bd_known_app_ids'].forEach(k => localStorage.removeItem(k));
+      recentlyViewedIds = []; bridgeInstalledPackages.clear();
+      try { if (window.caches) await Promise.all((await caches.keys()).map(k => caches.delete(k))); } catch {}
+      renderStore(true);
+      showToast('অ্যাপের ক্যাশ পরিষ্কার হয়েছে!', 'success');
     };
 
-    window.clearAllSaved = () => {
+    window.clearAllSaved = async () => { if (!(await askConfirm('সব সেভড অ্যাপ মুছে ফেলবেন?'))) return;
       savedIds = [];
       localStorage.setItem('bd_app_store_saved_ids', '[]');
       renderSaved();
       renderProfile();
       showToast('সব সেভড অ্যাপ মুছে ফেলা হয়েছে', 'info');
-    };
-
-    window.copySupportContact = async () => {
-      try { await copyTextSafe('01906684756'); showToast('সাপোর্ট নম্বর কপি হয়েছে!', 'success'); }
-      catch { showToast('নম্বর কপি করা যায়নি', 'error'); }
-    };
-    window.copySupportEmail = async () => {
-      try { await copyTextSafe('sobuj.islam.ofc@gmail.com'); showToast('সাপোর্ট ইমেইল কপি হয়েছে!', 'success'); }
-      catch { showToast('ইমেইল কপি করা যায়নি', 'error'); }
     };
 
     window.openLegalDoc = (type) => {
@@ -6389,7 +6333,8 @@
               <ul class="list-disc pl-4 space-y-1">
                 <li><strong>Account Information:</strong> When you sign in with Google (Firebase Authentication), we receive your display name, email address, profile photo URL, and unique user ID (UID).</li>
                 <li><strong>User Activity &amp; Reviews:</strong> Ratings, comments, bug reports, and app submission details (including payment method, sender number, and TrxID for developer verification).</li>
-                <li><strong>Local Device Storage:</strong> Preferences such as theme (Dark/Light), language (English/Bangla), saved apps, download history, and installed version status are stored locally on your device.</li>
+                <li><strong>Profile Sync:</strong> Your name, bio, profile photo and background image are stored in our cloud database so they follow your account.</li>
+              <li><strong>Local Device Storage:</strong> Preferences such as theme (Dark/Light), language (English/Bangla), saved apps, download history, and installed version status are stored locally on your device.</li>
               </ul>
             </div>
             <div class="space-y-1">
@@ -6416,7 +6361,8 @@
               <ul class="list-disc pl-4 space-y-1">
                 <li><strong>অ্যাকাউন্টের তথ্য:</strong> Google দিয়ে লগইন করলে (Firebase Authentication) আপনার নাম, ইমেইল ঠিকানা, প্রোফাইল ছবির লিংক এবং ইউনিক ইউজার আইডি (UID) ব্যবহৃত হয়।</li>
                 <li><strong>রিভিউ ও সাবমিশন তথ্য:</strong> আপনার দেওয়া রেটিং, মতামত, রিপোর্ট এবং ডেভেলপার হিসেবে অ্যাপ সাবমিট করার সময় প্রদত্ত পেমেন্ট মেথড, নম্বর ও TrxID।</li>
-                <li><strong>লোকাল স্টোরেজ:</strong> থিম (ডার্ক/লাইট), ভাষা (বাংলা/ইংরেজি), সেভড অ্যাপস, ডাউনলোড হিস্ট্রি এবং ইনস্টলকৃত ভার্সনের স্ট্যাটাস আপনার ডিভাইসের লোকাল স্টোরেজে সংরক্ষিত থাকে।</li>
+                <li><strong>প্রোফাইল সিঙ্ক:</strong> আপনার নাম, বায়ো, প্রোফাইল ছবি ও ব্যাকগ্রাউন্ড ছবি আমাদের ক্লাউড ডাটাবেজে সংরক্ষিত হয়।</li>
+              <li><strong>লোকাল স্টোরেজ:</strong> থিম (ডার্ক/লাইট), ভাষা (বাংলা/ইংরেজি), সেভড অ্যাপস, ডাউনলোড হিস্ট্রি এবং ইনস্টলকৃত ভার্সনের স্ট্যাটাস আপনার ডিভাইসের লোকাল স্টোরেজে সংরক্ষিত থাকে।</li>
               </ul>
             </div>
             <div class="space-y-1">
@@ -6571,11 +6517,29 @@
       if (!fromPopState) cleanupModalHistoryEntry('legalDocModal');
     };
 
+    let lastReportTs = 0;
+    function askReportReason(name) {
+      return new Promise(resolve => {
+        const d = document.createElement('dialog');
+        d.style.cssText = 'width:min(92vw,360px);border:0;border-radius:18px;padding:18px;background:#fff;color:#0F172A';
+        d.innerHTML = `<form method="dialog"><p style="font-weight:700;margin:0 0 8px">${escapeHTML(name || 'App')} — সমস্যা জানান</p><textarea maxlength="300" rows="4" required placeholder="যেমন: লিংক কাজ করে না" style="width:100%;border:1px solid #CBD5E1;border-radius:12px;padding:10px;background:#fff;color:#0F172A"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button value="no" formnovalidate style="padding:8px 14px;border-radius:10px;background:#E2E8F0;color:#0F172A">বাতিল</button><button value="ok" style="padding:8px 14px;border-radius:10px;background:#2563EB;color:#fff">পাঠান</button></div></form>`;
+        d.addEventListener('close', () => { const v = d.returnValue === 'ok' ? d.querySelector('textarea').value.trim() : ''; d.remove(); resolve(v); });
+        document.body.appendChild(d);
+        if (currentLang === 'en') {
+          const tr = t => translateTextValue(t, 'en');
+          d.querySelector('p').textContent = `${name || 'App'} — ${tr('সমস্যা জানান')}`;
+          d.querySelector('textarea').placeholder = tr('যেমন: লিংক কাজ করে না');
+          d.querySelectorAll('button').forEach(b => { b.textContent = tr(b.textContent); });
+        }
+        d.showModal();
+      });
+    }
     window.openReportAppModal = async (encId) => {
       const id = decodeURIComponent(encId);
       const a = allApps.find(x => x.id === id);
       if (!a) return;
-      const reason = prompt(`"${a.name}" অ্যাপের সমস্যা লিখুন (যেমন: লিংক কাজ করে না):`);
+      if (Date.now() - lastReportTs < 60000) return showToast('এক মিনিট পর আবার রিপোর্ট করুন', 'info');
+      const reason = await askReportReason(a.name);
       if (!reason || !reason.trim()) return;
       try {
         await addDoc(collection(db, 'app_reports'), {
@@ -6585,6 +6549,7 @@
           reporter: currentUser?.email || 'Guest',
           createdAt: serverTimestamp()
         });
+        lastReportTs = Date.now();
         showToast('রিপোর্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করবেন।', 'success');
       } catch {
         showToast('রিপোর্ট পাঠাতে সমস্যা হয়েছে', 'error');
@@ -6648,12 +6613,14 @@
         applyStoreAppConfigUI();
         renderHeroSlide(heroSlideIndex);
       }
+      maybeShowPwaPopup();
     }, (err) => { console.error('Store config listener error:', err); showToast('স্টোর সেটিংস লোড হয়নি। Firebase Rules পরীক্ষা করুন।', 'error'); });
 
     let pendingUnsub = null;
     let reportsUnsub = null;
     onAuthStateChanged(auth, (user) => {
       currentUser = user; renderProfile(); renderAdminDashboard();
+      if (user) loadCloudProfile(user);
       if (pendingUnsub) { pendingUnsub(); pendingUnsub = null; }
       if (reportsUnsub) { reportsUnsub(); reportsUnsub = null; }
       if (isAdminUser(user)) {
@@ -6666,6 +6633,19 @@
       } else { pendingSubmissions = []; adminReports = []; renderAdminReports(); }
     });
 
+    let updateNoticeShown = false;
+    function runStoreAlerts() {
+      let known = null;
+      try { known = JSON.parse(localStorage.getItem('bd_known_app_ids')); } catch {}
+      const fresh = Array.isArray(known) ? allApps.filter(a => !known.includes(a.id)) : [];
+      if (allApps.length) localStorage.setItem('bd_known_app_ids', JSON.stringify(allApps.map(a => a.id)));
+      if (userPrefs.notif && fresh.length) showToast(`নতুন অ্যাপ এসেছে: ${fresh[0].name}`, 'info');
+      if (userPrefs.autoUpdate && !updateNoticeShown) {
+        const count = allApps.filter(a => getAppInstallStatus(a) === 'update_available').length;
+        if (count) { updateNoticeShown = true; setTimeout(() => showToast(`${count}টি অ্যাপের আপডেট আছে`, 'info'), fresh.length ? 3200 : 0); }
+      }
+    }
+
     let deepLinkOpened = false;
     onSnapshot(collection(db, 'apps'), (snap) => {
       window.__bdAppBootResolved = true;
@@ -6675,6 +6655,7 @@
       renderStore(true); renderHeroSlide(heroSlideIndex);
       if (activeTab === 'saved') renderSaved(); if (activeTab === 'admin') renderAdminDashboard();
       window.syncInstalledAppsStatus(false);
+      runStoreAlerts();
       if (!deepLinkOpened) {
         const deepAppId = new URLSearchParams(window.location.search).get('app');
         if (deepAppId && allApps.some(a => a.id === deepAppId)) {
@@ -6725,7 +6706,7 @@
       "বিকাশ, নগদ বা রকেটে Send Money করে TrxID সংগ্রহ": "Send Money via bKash, Nagad, or Rocket and get TrxID",
       "সহজ ধাপসমূহ:": "Simple steps:",
       "পাবলিশ পেজের Step 01 থেকে বিকাশ, নগদ বা রকেট নির্বাচন করুন।": "Select bKash, Nagad, or Rocket from Step 01 on the Publish page.",
-      "নিরাপত্তার জন্য নম্বরটি আংশিক গোপন থাকে—তাই কপি নম্বর বাটনে চাপ দিয়ে পূর্ণ নম্বর কপি করুন।": "For security the number is partially masked—tap Copy Number to copy the full number.",
+      "কপি নম্বর বাটনে চাপ দিয়ে নম্বরটি কপি করুন।": "For security the number is partially masked—tap Copy Number to copy the full number.",
       "আপনার মোবাইল ব্যাংকিং অ্যাপ থেকে Send Money অপশনে গিয়ে ৳2,000 পাঠান (নিয়মিত ফি ৳5,000 থেকে ৬০% ছাড়)।": "Open your mobile banking app, choose Send Money, and send ৳2,000 (60% off from ৳5,000).",
       "পেমেন্ট সফল হলে কনফার্মেশন SMS থেকে Transaction ID (TrxID) কপি করে রাখুন।": "After successful payment, copy the Transaction ID (TrxID) from the confirmation SMS.",
       "নমুনা Transaction ID": "Sample Transaction ID",
@@ -6775,21 +6756,21 @@
       "BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড": "BD App Store — Free & Safe Android APK Apps and Games Download",
       "BD App Store থেকে সরাসরি ফ্রি, দ্রুত এবং নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ, গেমস ও টুলস ডাউনলোড করুন।": "Download free, fast, and safe Android APK apps, games, and tools directly from BD App Store.",
       "BD App Store ইনস্টল করুন": "Install BD App Store",
-      "BD App Store ইন্সটল করুন": "Install BD App Store",
+      "BD App Store ইনস্টল করুন": "Install BD App Store",
       "আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।": "Install it as an app on your phone so you can use it as fast as a native app without a browser.",
       "আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি দ্রুত ব্যবহার করতে পারবেন।": "Install it as an app on your phone so you can use it quickly right from your home screen without a browser.",
       "BD App Store": "BD App Store",
       "অ্যাপ ইনস্টল করুন": "Install App",
-      "ইন্সটল করুন": "Install Now",
-      "ইন্সটল করুন →": "Install Now →",
+      "ইনস্টল করুন": "Install Now",
+      "ইনস্টল করুন →": "Install Now →",
       "পরে করবো": "Maybe Later",
       "বন্ধ করুন": "Close",
       "ইনস্টল পারমিশন আটকে আছে": "Install Permission Required",
       "অ্যাপ": "App",
-      "একাউন্ট লগইন না করা থাকলে অ্যাপ ইন্সটল পারমিশন দিবে না": "Account login is required to grant app install permission",
-      "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন হলেই অ্যাপটি স্বয়ংক্রিয়ভাবে ইনস্টল শুরু হবে।": "Sign in with your Google (Gmail) account first to enable safe APK downloads, version tracking, and install permission. Installation will start automatically after login.",
+      "একাউন্ট লগইন না করা থাকলে অ্যাপ ইনস্টল পারমিশন দিবে না": "Account login is required to grant app install permission",
+      "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন করার পর ডাউনলোড শুরু করতে পারবেন।": "Sign in with your Google (Gmail) account first to enable safe APK downloads, version tracking, and install permission. Installation will start automatically after login.",
       "✓ ভেরিফায়েড APK": "✓ Verified APK",
-      "✓ অটো-রিজিউম": "✓ Auto-Resume",
+      "✓ ডাউনলোড হিস্ট্রি": "✓ Auto-Resume",
       "✓ সেফ লগ": "✓ Safe Log",
       "Google দিয়ে লগইন ও ইনস্টল": "Sign in with Google & Install",
       "পারমিশন দিয়ে এখনই শুরু করুন": "Grant permission and start now",
@@ -6925,7 +6906,7 @@
       "প্রিভিউ বন্ধ করুন": "Close preview",
       "আগের ছবি": "Previous image",
       "পরের ছবি": "Next image",
-      "সোয়াইপ করে ছবি বদলান • ছবির ওপর ট্যাপ করে জুম ইন/আউট করুন": "Swipe to switch photos • Tap image to zoom in/out",
+      "সোয়াইপ করে ছবি বদলান • ছবির ওপর ডাবল ট্যাপ করে জুম ইন/আউট করুন": "Swipe to switch photos • Tap image to zoom in/out",
       "প্রোফাইল আপডেট করুন": "Update Profile",
       "ডিভাইস থেকে ছবি সিলেক্ট করুন": "Choose photo from device",
       "নতুন ছবি সিলেক্ট হয়েছে ✓": "New photo selected ✓",
@@ -7030,7 +7011,7 @@
       "পাবলিশ করুন": "Publish App",
       "স্টোর অ্যাপ ও ইনস্টল পপআপ সেটিংস": "Store App & Install Popup Settings",
       "এখানে আপনার নিজের স্টোর অ্যাপের আইকন ও ডাইরেক্ট APK ডাউনলোড লিংক সেভ করে রাখুন। অ্যাপ ওপেন হলে যে পপআপটি আসে, সেখানে": "Save your store app icon and direct APK download link here. When users tap",
-      "\"ইন্সটল করুন\"": "\"Install Now\"",
+      "\"ইনস্টল করুন\"": "\"Install Now\"",
       "বাটনে ক্লিক করলেই এই লিংক থেকে সরাসরি ইনস্টল শুরু হবে।": "in the popup, installation will start directly from this link.",
       "অ্যাপ আইকন URL": "App Icon URL",
       "পপআপ শিরোনাম (Title)": "Popup Title",
@@ -7142,7 +7123,7 @@
       "স্বয়ংক্রিয় একাউন্ট": "Automatic Account",
       "অ্যাপ ওপেন হলে বা": "When the app opens or",
       "চাপলে যে পপআপটি আসে, সেখানে": "the popup that appears when you tap it,",
-      "\"ইন্সটল করুন\"": "\"Install\"",
+      "\"ইনস্টল করুন\"": "\"Install\"",
       "বাটনে ক্লিক করলে সরাসরি নিচের ডাইরেক্ট APK লিংকটি ডাউনলোড/ইনস্টল হবে। লিংক ফাঁকা থাকলে PWA ইনস্টল প্রম্পট চালু হবে।": "Clicking the button will download/install directly from the APK link below. If the link is empty, the PWA install prompt will appear.",
       "প্রোফাইল ও ব্যাকগ্রাউন্ড আপডেট করুন": "Update your profile and background",
       "ব্যাকগ্রাউন্ড ফটো": "Background Photo",
@@ -7173,12 +7154,12 @@
       "এখনো কোনো রিভিউ নেই।": "No reviews yet.",
       "এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!": "This app is already installed!",
       "ইনস্টল্ড ✓ (সর্বশেষ ভার্সন)": "Installed ✓ (Latest Version)",
-      "আনইন্সটল রিসেট": "Reset Uninstall Status",
+      "আনইনস্টল রিসেট": "Reset Uninstall Status",
       "রি-স্ক্যান": "Re-scan",
       "ডিভাইসে ইনস্টল আছে—নতুন ভার্সন এলে আপডেট দেখাবে": "Installed on device — an update will appear when a new version is available",
       "হ্যাঁ, আছে ✓": "Yes, Installed ✓",
       "আপডেট করুন": "Update",
-      "মোবাইল থেকে আনইন্সটল করা হয়েছে? রিসেট করুন": "Uninstalled from your phone? Reset status",
+      "মোবাইল থেকে আনইনস্টল করা হয়েছে? রিসেট করুন": "Uninstalled from your phone? Reset status",
       "ইনস্টল করুন": "Install",
       "ডিভাইসে আগে থেকেই ইনস্টল আছে?": "Already installed on your device?",
       "ইনস্টল্ড মার্ক করুন": "Mark as Installed",
@@ -7239,11 +7220,13 @@
       "অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।": "App list failed to load. Check your internet connection and Firebase Rules.",
       "ভাষা বাংলায় পরিবর্তন হয়েছে": "Language changed to Bengali",
       "কপি নম্বর": "Copy Number",
-      "ইন্সটল করুন": "Install",
+      "ইনস্টল করুন": "Install",
       "APK ফাইলটি আপলোড করে Share অপশনে যান এবং General Access অবশ্যই \"Anyone with the link (Viewer)\" করে লিংক কপি করুন।": "Upload the APK, open Share, set General Access to \"Anyone with the link (Viewer)\", and copy the link."
     };
 
-    const FULL_BN_TO_EN = Object.assign({}, I18N_MAP);
+    const FULL_BN_TO_EN = Object.assign({}, {"* আবশ্যক": "* Required", "0 / 150 অক্ষর": "0 / 150 chars", "0 / 20 অক্ষর": "0 / 20 chars", "0 টি": "0 items", "APK ফাইলটি আপলোড করে Share অপশনে যান এবং General Access অবশ্যই \"Anyone with the link (Viewer)\" করে লিংক কপি করুন।": "Upload the APK file, go to Share, and set General Access to \"Anyone with the link (Viewer)\" before copying the link.", "APK হোস্টিং, আইকন/স্ক্রিনশট, TrxID ও অ্যাডমিন সহায়তা—সব একসাথে": "APK hosting, icon/screenshots, TrxID, and admin support—all in one place", "BD App Store সম্পর্কে": "About BD App Store", "BD App Store • নিরাপদ ও ভেরিফায়েড অ্যান্ড্রয়েড APK প্ল্যাটফর্ম": "BD App Store • Safe & Verified Android APK Platform", "Contain (সম্পূর্ণ ছবি)": "Contain (Fit Full Image)", "Cover (ভরে দেখান)": "Cover (Fill Frame)", "GitHub Releases (সবচেয়ে সেরা)": "GitHub Releases (Best Choice)", "GitHub, Google Drive বা MediaFire থেকে সঠিক লিংক তৈরি": "Create valid links from GitHub, Google Drive, or MediaFire", "HD স্ক্রিনশট ভিউ •": "HD Screenshot View •", "ImgBB (imgbb.com) বা Postimages (postimages.org) সাইটে যান।": "Visit ImgBB (imgbb.com) or Postimages (postimages.org).", "JPG, PNG বা WebP (সর্বোচ্চ 5MB) • লিংক ছাড়াই সরাসরি গ্যালারি থেকে": "JPG, PNG, or WebP (max 5MB) • Directly from gallery without links", "TrxID ও ফর্ম": "TrxID & Form", "bKash পার্সোনাল (Send Money • ৳2,000)": "bKash Personal (Send Money • ৳2,000)", "অনুপাত: 9:16 পোর্ট্রেট": "Aspect: 9:16 Portrait", "অন্যের কপিরাইট করা অ্যাপ বা অনুমতিহীন ক্লোন অ্যাপ।": "Copyrighted apps or unauthorized clone apps.", "অ্যাডমিন কন্ট্রোল সেন্টারে যান →": "Go to Admin Control Center →", "অ্যাডমিন পেমেন্ট ও APK লিংক যাচাই করার পর আপনার অ্যাপটি BD App Store-এ সবার জন্য লাইভ হয়ে যাবে।": "After the admin verifies payment and the APK link, your app goes live for everyone on BD App Store.", "অ্যাডমিন সহায়তা ও নিরাপত্তা নিয়ম": "Admin Support & Safety Rules", "অ্যাডমিন সহায়তা মোডে যান →": "Switch to Admin Assisted Mode →", "অ্যাপ আইকন": "App Icon", "অ্যাপ আইকন URL": "App Icon URL", "অ্যাপ ওপেন হলে বা": "When the app opens or", "অ্যাপ প্রিভিউ গ্যালারি": "App Preview Gallery", "অ্যাপটিকে স্টোরে প্রফেশনাল ও আকর্ষণীয় দেখাতে পরিষ্কার আইকন ও স্ক্রিনশট ব্যবহার করা খুবই জরুরি।": "Clean icons and screenshots are essential to make your app look professional and appealing in the store.", "অ্যাপের নাম *": "App Name *", "অ্যাপের নাম, ভার্সন, সাইজ ও বিবরণ লেখার সঠিক নিয়ম": "Rules for writing app name, version, size, and description", "অ্যাপের সাইজ (Size)": "App Size", "অ্যাপের বিস্তারিত বিবরণ ও ফিচার *": "App Description & Features *", "অ্যাপটির মূল কাজ, বিশেষ ফিচার, প্রয়োজনীয় Android ভার্সন ও ব্যবহারের সহজ নিয়ম সংক্ষেপে পয়েন্ট আকারে লিখুন।": "Briefly list the app's core purpose, key features, required Android version, and usage instructions.", "অটো আপডেট চেক": "Auto Update Check", "অটো-রিজিউম": "Auto-Resume", "অনুমোদিত ✓": "Approved ✓", "অনুমোদন করুন": "Approve", "আগের স্লাইড": "Previous Slide", "আংশিক গোপন": "Partially Hidden", "ইনস্টল (PWA)": "Install (PWA)", "ইনস্টল পারমিশন": "Install Permission", "ইনস্টল পারমিশন আটকে আছে": "Install permission pending", "ইনস্টল রি-সিঙ্ক": "Re-sync Installs", "ইনস্টলকৃত": "Installed", "ইমেইল দিয়ে লগইন করুন": "Sign in with Email", "উপরে (Top)": "Top", "ঐচ্ছিক অ্যাডভান্সড সেটিংস (Package ID, Screenshots, Featured)": "Optional Advanced Settings (Package ID, Screenshots, Featured)", "ক্যাশ ক্লিয়ার": "Clear Cache", "ক্যাটাগরি (Category)": "Category", "কুইক টুলস": "Quick Tools", "ক্রপ (Cover)": "Crop (Cover)", "গড় রেটিং": "Avg. Rating", "ঘোরানো প্রোগ্রেস ডাউনলোড": "Circular Progress Download", "চালু (ON)": "ON", "ছবির Direct URL": "Image Direct URL", "ছবির ফিট": "Image Fit", "জুম ইন": "Zoom In", "ডাইরেক্ট APK ডাউনলোড লিংক *": "Direct APK Download Link *", "ডাইরেক্ট APK হোস্টিং লিংক": "Direct APK Hosting Link", "ডাইরেক্ট ইমেজ লিংক কীভাবে পাবেন?": "How to get a direct image link?", "ডাটা, সিঙ্ক ও শর্টকাট": "Data, Sync & Shortcuts", "ডাউনলোড": "Downloads", "ডাউনলোড হিস্ট্রি মুছুন": "Clear Downloads", "ডিভাইস থেকে ছবি সিলেক্ট করুন": "Select Photo from Device", "ডিভাইস থেকে ব্যাকগ্রাউন্ড সিলেক্ট করুন": "Select Background from Device", "ডেভেলপার / আপনার নাম *": "Developer / Your Name *", "তথ্য দিন": "Details", "নতুন অ্যাপ অ্যালার্ট": "New App Alerts", "নতুন আপডেট": "New Update", "নমুনা APK লিংক": "Sample APK Link", "নমুনা Transaction ID": "Sample Transaction ID", "নিজেই আপলোড": "Self Upload", "নিজেই আপলোড ফর্ম": "Self Upload Form", "নিজের অ্যাপ পাবলিশ": "Publish Your App", "নিচে (Bottom)": "Bottom", "পাবলিশ করুন": "Publish", "পাবলিশিং ফি": "Publishing Fee", "পাবলিক অ্যাপ অনুমোদন": "Public App Approval", "পেন্ডিং": "Pending", "পেন্ডিং রিকোয়েস্ট": "Pending Requests", "পেমেন্ট": "Payment", "পেমেন্ট ও TrxID যাচাই": "Payment & TrxID Verification", "পেমেন্ট ও অ্যাপের তথ্য": "Payment & App Info", "পেমেন্ট পাঠানো নম্বর *": "Payment Sender Number *", "পেমেন্ট সফল হলে কনফার্মেশন SMS থেকে Transaction ID (TrxID) কপি করে রাখুন।": "Once payment succeeds, copy the Transaction ID (TrxID) from the confirmation SMS.", "পোস্ট হচ্ছে...": "Posting...", "প্রিভিউ বন্ধ করুন": "Close Preview", "প্রো সেটিংস ও কন্ট্রোল সেন্টার": "Pro Settings & Control Center", "প্রোফাইল এডিট": "Edit Profile", "প্রোফাইল ও ব্যাকগ্রাউন্ড আপডেট করুন": "Update Profile & Background", "প্রোফাইল ও সেটিংস": "Profile & Settings", "প্রোফাইল পেজে যান": "Go to Profile Page", "ফাইল আপলোড করার পর ডাইরেক্ট শেয়ার লিংক কপি করুন। Do not use password-protected or expired links.": "After uploading the file, copy the direct share link. Do not use password-protected or expired links.", "ফাস্ট ডাউনলোড": "Fast Download", "বন্ধ করুন": "Close", "ব্যানার কন্ট্রোল": "Banner Control", "ব্যানার চালু রাখুন": "Keep Banner Active", "ব্যানার বন্ধ করুন": "Dismiss Banner", "ব্যানার স্লট": "Banner Slot", "বাম-ডান (X%)": "Horizontal (X%)", "বায়ো (Bio)": "Bio", "বাটনের / ব্যানারের লিংক": "Button / Banner Link", "বাটনের লেখা": "Button Text", "বিকাশ": "bKash", "বিস্তারিত দেখুন": "View Details", "বিস্তারিত দেখুন →": "View Details →", "ভবিষ্যতে অ্যাপের নতুন ভার্সন আনলে পূর্বের ইনস্টলকৃত ব্যবহারকারীরা স্টোরে স্বয়ংক্রিয়ভাবে আপডেট বাটন দেখতে পাবেন।": "When you release a new version, existing users will automatically see the Update button in the store.", "ভেরিফায়েড APK": "Verified APK", "ভাইরাস, ম্যালওয়্যার, স্পাইওয়্যার বা ক্ষতিকর কোডযুক্ত APK।": "APKs containing viruses, malware, spyware, or malicious code.", "ভুয়া পেমেন্ট তথ্য বা ডুপ্লিকেট TrxID।": "Fake payment details or duplicate TrxID.", "মাস্টার সেটিংস ও কন্ট্রোল": "Master Settings & Control", "মিডিয়ার URL দিলে এখানে প্রিভিউ দেখা যাবে": "Preview will appear here once a media URL is entered", "মিডিয়ার ধরন": "Media Type", "মুছুন": "Clear", "মোট অ্যাপ": "Total Apps", "মোট ডাউনলোড": "Total Downloads", "যাচাই চলছে": "Under Review", "যাচাইকৃত পেমেন্ট ও দ্রুত অ্যাডমিন রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ স্টোরে লাইভ করুন।": "Publish your Android app live on the store with verified payment and fast admin review.", "রকেট": "Rocket", "রিসেট": "Reset", "রিভিউ ও রেটিং": "Reviews & Ratings", "রিভিউ পোস্ট করুন": "Post Review", "লগআউট": "Logout", "লিংক হোস্টিং ঝামেলা হলে করণীয় ও স্টোর পলিসি": "What to do on hosting issues & store policy", "লাইভ": "Live", "লাইভ পাবলিশ ও পরবর্তী আপডেট": "Live Publish & Future Updates", "লাইভ প্রিভিউ": "Live Preview", "লেখা দেখান": "Show Text", "শিরোনাম": "Title", "শেয়ার": "Share", "সব (৬)": "All (6)", "সব অ্যাপ দেখুন": "Show All Apps", "সব অ্যাপস": "All Apps", "সব ধাপ টিক দিয়ে প্রস্তুতি নিশ্চিত করুন": "Check every step to confirm readiness", "সব ৬টি ধাপ প্রস্তুত হলেই সরাসরি ফর্ম পূরণ করে সাবমিট করুন।": "Once all 6 steps are ready, fill out and submit the form.", "সহজ ধাপসমূহ:": "Simple steps:", "সক্রিয় অ্যাকাউন্ট": "Active Account", "সর্বশেষ আপডেট: ডিসেম্বর ২০২৬": "Last updated: December 2026", "সর্বশেষ ১০টি": "Latest 10", "সর্বোচ্চ রেটিং": "Highest Rated", "সহায়তা ও নিয়ম": "Support & Rules", "সাবমিট করার পর পাবলিশ পেজের নিচে আমার সাবমিশনের স্ট্যাটাস সেকশনে আপনার রিকোয়েস্টের অবস্থা দেখতে পারবেন।": "After submitting, track your request status under My Submissions on the Publish tab.", "সাম্প্রতিক ডাউনলোড": "Recent Downloads", "সার্চ ও ফিল্টার পরিবর্তন করুন।": "Try changing your search or filter.", "স্লাইডের ক্রম": "Slide Order", "স্বয়ংক্রিয়ভাবে আপডেট বাটন দেখতে পাবেন।": "will automatically see the Update button.", "হোম স্ক্রিনে অ্যাপ হিসেবে যোগ করুন": "Add to home screen as an app", "হোমপেজ ব্যানার কন্ট্রোল": "Homepage Banner Control", "এখনই ফর্ম পূরণ করুন →": "Fill Form Now →", "এডিট": "Edit", "একাউন্ট লগইন না করা থাকলে অ্যাপ ইনস্টল পারমিশন দিবে না": "App install permission is blocked without account login", "একই ক্যাটাগরির অন্যান্য অ্যাপস": "More Apps in This Category", "ওয়েব ডোমেইন": "Web Domain", "কাস্টম (Custom)": "Custom", "কপি নম্বর": "Copy Number", "কপি": "Copy", "ক্লিক করুন": "Click", "খুলুন": "Open", "খুলুন →": "Open →", "গাইড বন্ধ করুন": "Close Guide", "গুরুত্বপূর্ণ:": "Important:", "চ্যানেল": "Channel", "ছোট সাইজ": "Smallest Size", "জনপ্রিয়": "Popular", "জনপ্রিয় অ্যাপস": "Popular Apps", "ঠিক আছে": "OK", "তালিকা": "List", "তারিখ": "Date", "থিম": "Theme", "দয়া করে": "Please", "নগদ": "Nagad", "নিরাপদ": "Safe", "নিরাপদ APK": "Safe APK", "নতুন": "New", "নতুন অ্যাপ আপলোড করুন": "Upload New App", "পরের স্লাইড": "Next Slide", "পরিবর্তন": "Switch", "পারমিশন": "Permission", "পুনরায়": "Retry", "প্রস্তুত": "Ready", "প্রায়": "About", "বাতিল": "Cancel", "বাতিল করুন": "Cancel", "ব্যাজ / ছোট লেখা": "Badge / Short Label", "ব্যবহার": "Use", "ভেরিফায়েড": "Verified", "মাঝে (Center)": "Center", "মতামত": "Review", "মিনিট": "min", "মূল": "Core", "যেকোনো": "Any", "রিসেট ইনস্টল": "Reset Install", "লিংক": "Link", "লিংক দিন": "Enter Link", "শুরু করুন": "Start", "সম্পূর্ণ (Fit)": "Fit (Contain)", "সফল": "Success", "সাবমিট": "Submit", "সাবমিট করুন": "Submit", "সুপারিশকৃত": "Recommended", "সেভ করুন": "Save", "সেভড অ্যাপ": "Saved Apps", "সেভড অ্যাপস": "Saved Apps", "সেভড রিসেট": "Reset Saved", "সোশ্যাল ও যোগাযোগ": "Social & Contact", "হ্যাঁ, আছে ✓": "Yes, Installed ✓", "হ্যাঁ, ডিলিট": "Yes, Delete", "হ্যাঁ, লগআউট": "Yes, Logout", "BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড": "BD App Store — Free & Safe Android APK Apps and Games Download", "BD App Store-এ Android অ্যাপ, গেমস ও টুলস খুঁজুন। বিস্তারিত, রেটিং, স্ক্রিনশট ও ভার্সন তথ্য দেখে APK ডাউনলোড করুন।": "Find Android apps, games, and tools on BD App Store. Download APKs with details, ratings, screenshots, and version info.", "বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।": "Discover apps, games, and tools from Bangladesh, view ratings, and download APKs.", "BD App Store হলো বাংলাদেশের একটি নিরাপদ ও ফ্রি অ্যান্ড্রয়েড APK ডাউনলোড প্ল্যাটফর্ম।": "BD App Store is a safe and free Android APK download platform in Bangladesh.", "BD App Store ইনস্টল করুন": "Install BD App Store", "আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।": "Install it as an app on your phone so you can use it directly and fast without a browser.", "আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি দ্রুত ব্যবহার করতে পারবেন।": "Install it as an app on your phone for direct, fast access without a browser.", "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন হলেই অ্যাপটি স্বয়ংক্রিয়ভাবে ইনস্টল শুরু হবে।": "Sign in with your Google (Gmail) account first to enable safe APK downloads, version tracking, and install permissions. Installation starts automatically after login.", "পারমিশন দিয়ে এখনই শুরু করুন": "Grant permission and start now", "Google দিয়ে লগইন ও ইনস্টল": "Sign in with Google & Install", "Google দিয়ে লগইন করুন": "Sign in with Google", "Google অ্যাকাউন্টে লগইন করুন": "Sign in with Google Account", "সুরক্ষিত ও দ্রুত • ১ ক্লিকে সাইন-ইন": "Safe & fast • One-click sign-in", "অ্যাকাউন্ট, ডাউনলোড এবং অ্যাপ প্রিফারেন্স": "Account, downloads, and app preferences", "ব্যাকগ্রাউন্ড ফটো": "Background Photo", "আপনার নাম": "Your Name", "আপনার পূর্ণ নাম লিখুন (সর্বোচ্চ ২০ অক্ষর)": "Enter your full name (max 20 characters)", "আপনার সম্পর্কে সংক্ষেপে লিখুন (সর্বোচ্চ ১৫০ অক্ষর)...": "Write a short bio about yourself (max 150 characters)...", "আপনি কি লগআউট করতে চান?": "Do you want to logout?", "লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।": "After logging out, you will need to sign in again for install permissions, reviews, and admin tools.", "না, বাতিল": "No, Cancel", "অ্যাপটি ডিলিট করবেন?": "Delete this app?", "সর্টিং, থিম, অটো-আপডেট, ক্যাশ ও ডাটা এক জায়গায়": "Sorting, theme, auto-update, cache, and data in one place", "স্টোর সর্টিং ও ডিসপ্লে": "Store Sorting & Display", "সর্বাধিক ডাউনলোড": "Most Downloaded", "সর্বশেষ আপডেট": "Latest Update", "অটোমেশন ও থিম": "Automation & Theme", "ডার্ক / লাইট থিম": "Dark / Light Theme", "লাইট মোড": "Light Mode", "ডার্ক মোড": "Dark Mode", "বন্ধ (OFF)": "OFF", "অ্যাপ ইনস্টল (PWA)": "Install App (PWA)", "ইনস্টল": "Install", "ইনস্টল করুন": "Install", "পরে করবো": "Later", "স্টোর শেয়ার করুন": "Share Store", "বন্ধুদের সাথে লিংক শেয়ার করুন": "Share link with friends", "ডেভেলপার পোর্টালে অ্যাপ সাবমিট করুন": "Submit your app in the developer portal", "ভার্সন ও স্ট্যাটাস": "Version & Status", "সরাসরি অফিসিয়াল চ্যানেল ও সাপোর্ট": "Direct official channels and support", "অ্যাপ পাবলিশ করুন": "Publish App", "অ্যাডমিন যাচাই": "Admin Review", "কিভাবে আপলোড করবেন?": "How to upload?", "পেমেন্ট মেথড ও সুরক্ষিত নম্বর": "Payment Method & Secure Number", "আবশ্যক": "Required", "অ্যাডমিন সহায়তা": "Admin Assisted", "ডেভেলপার / আপনার নাম": "Developer / Your Name", "পেমেন্ট পাঠানো নম্বর": "Payment Sender Number", "অ্যাপের নাম": "App Name", "ক্যাটাগরি": "Category", "ভার্সন": "Version", "সাইজ": "Size", "আইকন URL": "Icon URL", "ডাইরেক্ট APK ডাউনলোড লিংক": "Direct APK Download Link", "স্ক্রিনশট URL (কমা দিয়ে, ঐচ্ছিক)": "Screenshot URLs (comma-separated, optional)", "অ্যাপের বিস্তারিত বিবরণ ও ফিচার": "App Description & Features", "পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন": "Submit Payment Info & App", "আমার সাবমিশনের স্ট্যাটাস": "My Submission Status", "সম্প্রতি দেখা": "Recently Viewed", "সেরা রেটিং": "Top Rated", "কম সাইজ": "Smallest Size", "এখনো কোনো অ্যাপ প্রকাশ করা হয়নি।": "No apps have been published yet.", "অ্যাডমিন প্যানেল থেকে আপনার প্রথম অ্যাপ যোগ করুন।": "Add your first app from the admin panel.", "অ্যাডমিন লগইন": "Admin Login", "অ্যাডমিন কন্ট্রোল সেন্টার": "Admin Control Center", "আপলোড": "Upload", "স্টোর অ্যাপ": "Store App", "ব্যানার": "Banner", "অ্যাডমিন রিপোর্ট ইনবক্স": "Admin Report Inbox", "অ্যাডমিন অ্যাক্সেস নেই": "No Admin Access", "অ্যাপস স্টোরে ফিরে যান": "Back to App Store", "অ্যাপ খুলুন →": "Open App →", "ইনস্টল করুন": "Install", "আপডেট করুন": "Update", "ইনস্টল্ড ✓": "Installed ✓", "ডাউনলোড হচ্ছে...": "Downloading...", "ইনস্টলিং...": "Installing...", "রিভিউ ও মতামত": "Reviews & Feedback", "অ্যাপ সম্পর্কে": "About App", "অ্যাপের লিংক শেয়ার করুন": "Share App Link", "রিপোর্ট করুন (লিংক নষ্ট / সমস্যা)": "Report (Broken Link / Issue)", "নীতিমালা": "Policy", "অ্যাপ, গেম বা টুলস খুঁজুন...": "Search apps, games, or tools...", "পেজ লোড হচ্ছে": "Loading page", "সব": "All", "টুলস": "Tools", "গেমস": "Games", "মিডিয়া": "Media", "ইউটিলিটি": "Utility", "সোশ্যাল": "Social", "কোনো অ্যাপ সেভ করা নেই": "No saved apps", "যেকোনো অ্যাপের বিস্তারিত পেজ থেকে বুকমার্ক করে রাখতে পারেন।": "You can bookmark any app from its details page.", "স্মার্ট গাইড": "Smart Guide", "ক্যাটাগরি *": "Category *", "ভার্সন *": "Version *", "সাইজ *": "Size *", "আইকন URL *": "Icon URL *", "সুরক্ষিত অ্যাকাউন্ট": "Protected Account", "সাপোর্ট ও তথ্য": "Support & Info", "ভাষা / Language": "Language / ভাষা", "সম্পূর্ণ পেজ বাংলা বা ইংরেজিতে পরিবর্তন করুন": "Switch the entire page between Bengali and English", "বাংলা": "Bengali"}, I18N_MAP, {"\"কপি নম্বর\" চাপলে নম্বরটি ক্লিপবোর্ডে কপি হবে।": "Tap \"Copy Number\" to copy the number to your clipboard.", "অ্যাপটির ফিচার ও ব্যবহারবিধি লিখুন *": "Describe the app features and usage *", "আইকন URL (https://...) *": "Icon URL (https://...) *", "আপনার পছন্দের শিরোনাম": "Your title", "আপলোড করা অ্যাপ খুঁজুন...": "Search uploaded apps...", "এখনই দেখুন": "View now", "প্যাকেজ আইডি (ঐচ্ছিক, যেমন: com.example.app)": "Package ID (optional, e.g. com.example.app)", "প্রোফাইল এডিট করুন": "Edit profile", "প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন": "Change profile photo and background", "ব্যানারের বিবরণ লিখুন": "Write the banner description", "ভার্সন (v1.0)*": "Version (v1.0)*", "ভিডিওর সাউন্ড চালু করুন": "Turn video sound on", "ভিডিওর সাউন্ড বন্ধ করুন": "Turn video sound off", "ভেরিফায়েড অ্যাকাউন্ট": "Verified account", "যেমন: বিশেষ অফার": "e.g. Special offer", "সম্প্রতি দেখা অ্যাপ": "Recently viewed apps", "সরাসরি কল": "Direct call", "সাইজ (15 MB)*": "Size (15 MB)*", "সাউন্ড চালু / বন্ধ": "Sound on / off", "সাউন্ড চালু করুন": "Turn sound on", "সাউন্ড বন্ধ করুন": "Turn sound off", "স্ক্রিনশট URL (কমা দিয়ে একাধিক লিংক)": "Screenshot URLs (comma-separated)", "সহজ APK ডাউনলোড": "Easy APK Download", "এক ট্যাপে ডাউনলোড লিংক খুলুন এবং পছন্দের অ্যাপ সেভ করে রাখুন।": "Open the download link in one tap and save your favourite apps.", "✓ ডাউনলোড হিস্ট্রি": "✓ Download History", "অ্যাডমিন লগইন": "Admin Login", "কপি নম্বর বাটনে চাপ দিয়ে নম্বরটি কপি করুন।": "Tap Copy Number to copy the number.", "সোয়াইপ করে ছবি বদলান • ছবির ওপর ডাবল ট্যাপ করে জুম ইন/আউট করুন": "Swipe to change images • Double-tap an image to zoom", "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন করার পর ডাউনলোড শুরু করতে পারবেন।": "Sign in with your Google (Gmail) account to enable APK downloads and version tracking. You can start the download after signing in.", "এই অ্যাপের ডাউনলোড লিংক নেই": "This app has no download link", "ডাউনলোড শুরু করতে আবার ইনস্টল বাটনে চাপুন": "Tap Install again to start the download", "ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।": "Download link opened. Install the file once it finishes.", "বাকি তথ্য পূরণ করে \"পাবলিশ করুন\" চাপুন": "Fill in the remaining details and tap \"Publish\"", "সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন": "Enter a valid HTTP/HTTPS download link", "প্রোফাইল শুধু এই ডিভাইসে সেভ হয়েছে": "Profile saved on this device only", "ভেরিফায়েড অ্যাকাউন্ট": "Verified account", "স্ক্রিনশট URL (কমা দিয়ে একাধিক লিংক)": "Screenshot URLs (comma-separated)", "কপি নম্বর বাটনে চাপ দিয়ে নম্বরটি কপি করুন।": "Tap Copy Number to copy the number.", "সোয়াইপ করে ছবি বদলান • ছবির ওপর ডাবল ট্যাপ করে জুম ইন/আউট করুন": "Swipe to change images • Double-tap an image to zoom", "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন করার পর ডাউনলোড শুরু করতে পারবেন।": "Sign in with your Google (Gmail) account to enable APK downloads and version tracking. You can start the download after signing in.", "ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।": "Download link opened. Install the file once it finishes.", "প্রোফাইল শুধু এই ডিভাইসে সেভ হয়েছে": "Profile saved on this device only"});
+    Object.assign(FULL_BN_TO_EN, {"\"ইনস্টল করুন\"": "\"Install\"", "\"কপি নম্বর\" চাপলে নম্বরটি ক্লিপবোর্ডে কপি হবে।": "Tap \"Copy number\" to copy it to the clipboard.", "APK ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড ও ইনস্টল সম্পন্ন করতে পরের ধাপ অনুসরণ করুন।": "APK download link opened. Follow the next step to finish downloading and installing.", "BD App Store ইতিমধ্যেই অ্যাপ হিসেবে ইনস্টল করা আছে!": "BD App Store is already installed as an app!", "BD App Store সফলভাবে ইনস্টল হচ্ছে!": "BD App Store is installing!", "BD App Store সফলভাবে ইনস্টল হয়েছে!": "BD App Store installed successfully!", "Google লগইন সফল!": "Google login successful!", "Safari-তে Share (↑) বাটনে চেপে \"Add to Home Screen\" সিলেক্ট করুন": "In Safari, tap Share (↑) and choose \"Add to Home Screen\"", "অনুমোদন ব্যর্থ হয়েছে। Firebase Rules ও সংযোগ পরীক্ষা করুন।": "Approval failed. Check Firebase Rules and your connection.", "অনুমোদনের অনুমতি নেই বা সাবমিশন পাওয়া যায়নি": "No permission to approve, or submission not found", "অ্যাকাউন্ট থাকলে রিসেট লিংক ইমেইলে যাবে": "If the account exists, a reset link will be emailed", "অ্যাডমিন লগইন সফল!": "Admin login successful!", "অ্যাডমিন সাবমিশন লোড হয়নি। Firebase Rules পরীক্ষা করুন।": "Could not load admin submissions. Check Firebase Rules.", "অ্যাপ": "App", "অ্যাপ ডিলিট হয়েছে": "App deleted", "অ্যাপ স্টোরটি দেখতে ব্রাউজারে JavaScript চালু করুন।": "Turn on JavaScript to view the app store.", "অ্যাপটির ফিচার ও ব্যবহারবিধি লিখুন *": "Write the app's features and how to use it *", "অ্যাপের ক্যাশ পরিষ্কার হয়েছে!": "App cache cleared!", "অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।": "Could not load apps. Check your internet and Firebase Rules.", "অ্যাপের নাম ও ডেভেলপারের নাম পূরণ করুন": "Enter the app name and developer name", "অ্যাপের লিংক কপি হয়েছে!": "App link copied!", "আইকন URL (https://...) *": "Icon URL (https://...) *", "আইকন ও HD স্ক্রিনশট URL": "Icon and HD screenshot URLs", "আইকন ও ছবি": "Icon and images", "আগে ইমেইল লিখুন": "Enter your email first", "আপডেট ব্যর্থ হয়েছে—আবার চেষ্টা করুন": "Update failed, please try again", "আপনার GitHub রিপোজিটরিতে একটি Release তৈরি করে .apk ফাইল আপলোড করুন। এরপর ফাইলের ডাউনলোড লিংকটি কপি করে দিন—এটি সবচেয়ে দ্রুত ও স্থায়ী।": "Create a Release in your GitHub repository and upload the .apk file. Then copy its download link. This is the fastest and most durable option.", "আপনার অ্যাপের মূল ফিচার ও ব্যবহারবিধি লিখুন...": "Write your app's main features and how to use it...", "আপনার আইকন ও স্ক্রিনশট আপলোড করুন।": "Upload your icon and screenshots.", "আপনার আপলোড রেডিনেস চেকলিস্ট": "Your upload readiness checklist", "আপনার নাম *": "Your name *", "আপনার নাম লিখুন": "Enter your name", "আপনার পছন্দের শিরোনাম": "Your preferred title", "আপনার মোবাইল ব্যাংকিং অ্যাপ থেকে Send Money অপশনে গিয়ে ৳2,000 পাঠান (নিয়মিত ফি ৳5,000 থেকে ৬০% ছাড়)।": "In your mobile banking app, choose Send Money and send ৳2,000 (60% off the regular ৳5,000 fee).", "আপনার যদি APK হোস্টিং বা ইমেজ লিংক তৈরি করতে অসুবিধা হয়, তাহলে কোনো চিন্তা নেই—আপনি অ্যাডমিন সহায়তা মোড বেছে নিতে পারেন। আমাদের টিম আপনার হয়ে সবকিছু সাজিয়ে লাইভ করে দেবে।": "If APK hosting or image links are difficult for you, choose Admin Assistance mode. Our team will prepare everything and publish it for you.", "আপনার রিভিউ ও মতামত সফলভাবে পোস্ট হয়েছে!": "Your review was posted!", "আপনি ইতিমধ্যেই এই অ্যাপে রিভিউ দিয়েছেন!": "You have already reviewed this app!", "আপলোড করা অ্যাপ খুঁজুন...": "Search uploaded apps...", "আপলোড শেষে অবশ্যই Direct Link (যার শেষে .png বা .jpg থাকে) কপি করুন।": "After uploading, copy the Direct Link (ending in .png or .jpg).", "ইনস্টল বাতিল করা হয়েছে": "Installation cancelled", "ইমেইল বা পাসওয়ার্ড ভুল!": "Wrong email or password!", "উপর-নিচ (Y%)": "Vertical (Y%)", "উপরে যান": "Back to top", "এই Android WebView-তে Google Login ব্লক হতে পারে। আপাতত Chrome-এ মূল ওয়েবসাইট খুলে Login করুন। APK-এর ভেতরে Login চালাতে HopWeb-এর Native Google Sign-In/External Browser callback প্রয়োজন।": "Google Login may be blocked in this Android WebView. For now, open the main website in Chrome and log in. In-app login needs HopWeb's Native Google Sign-In or an external browser callback.", "এই TrxID টি ইতিমধ্যেই ব্যবহার করা হয়েছে!": "This TrxID has already been used!", "এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!": "This app is already installed!", "এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে! আনইনস্টল করলে ডিটেইলস থেকে রিসেট করুন।": "This app is already installed! If you uninstall it, reset it from Details.", "এই অ্যাপের ডাউনলোড লিংক নেই": "This app has no download link", "এই ব্যানার মুছুন": "Delete this banner", "এই ব্যানার সেভ করুন": "Save this banner", "এক মিনিট পর আবার রিপোর্ট করুন": "Please report again after a minute", "একাধিক স্ক্রিনশট দিতে প্রতিটি লিংকের মাঝে একটি কমা (,) ব্যবহার করুন।": "Separate multiple screenshot links with a comma (,).", "এখনই দেখুন": "View now", "কপি করা যায়নি": "Could not copy", "কপি নম্বর বাটনে চাপ দিয়ে নম্বরটি কপি করুন।": "Tap the Copy Number button to copy the number.", "কল করুন (01906684756)": "Call (01906684756)", "কিভাবে আপলোড করবেন? (বিস্তারিত গাইড)": "How to upload? (Detailed guide)", "কোনো অ্যাপ পাওয়া যায়নি।": "No apps found.", "গুরুত্বপূর্ণ: একই TrxID দ্বিতীয়বার ব্যবহার করা যাবে না। যে নম্বর থেকে টাকা পাঠিয়েছেন, ফর্মে ঠিক সেই নম্বরটিই লিখুন।": "Important: a TrxID cannot be used twice. Enter the exact number you sent money from.", "চমৎকার! আপনার সব ধাপ প্রস্তুত—এখন অ্যাপ সাবমিট করুন।": "Great! All steps are ready. Submit your app now.", "চাপলে যে পপআপটি আসে, সেখানে": "In the popup that appears,", "ছবি": "Image", "ছবি পরিবর্তন করুন": "Change photo", "ছবি প্রসেস করতে সমস্যা হয়েছে—অন্য ছবি চেষ্টা করুন": "Could not process the image, try another", "ছবির সাইজ ৫ MB-এর কম হতে হবে": "Image must be under 5 MB", "ছোট সাইজ সক্রিয়": "Small size enabled", "টুলস / গেমস / মিডিয়া / ইউটিলিটি / সোশ্যাল": "Tools / Games / Media / Utility / Social", "ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।": "Download link opened. Install the file after it downloads.", "ডাউনলোড শুরু করতে আবার ইনস্টল বাটনে চাপুন": "Tap Install again to start the download", "ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে": "Download history cleared", "ডিভাইস স্ট্যাটাস সিঙ্ক সম্পন্ন হয়েছে": "Device status synced", "ডিভাইস স্ট্যাটাস সিঙ্ক হয়েছে (ব্রাউজার স্যান্ডবক্সে ম্যানুয়াল রিসেটও সক্রিয়)": "Device status synced (manual reset is also available in the browser sandbox)", "ডিলিট ব্যর্থ": "Delete failed", "দয়া করে একটি সঠিক ছবি (JPG/PNG/WebP) সিলেক্ট করুন": "Please select a valid image (JPG/PNG/WebP)", "দয়া করে একটি সঠিক ব্যাকগ্রাউন্ড ছবি (JPG/PNG/WebP) সিলেক্ট করুন": "Please select a valid background image (JPG/PNG/WebP)", "দয়া করে ১ থেকে ৫ স্টার নির্বাচন করুন": "Please choose 1 to 5 stars", "নম্বর কপি করা যায়নি—আবার চেষ্টা করুন": "Could not copy the number, try again", "না": "No", "নামের জন্য সর্বোচ্চ ২০টি অক্ষর (স্পেসসহ) ব্যবহার করা যাবে": "Name can be at most 20 characters (including spaces)", "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন করার পর ডাউনলোড শুরু করতে পারবেন।": "Log in with Google (Gmail) first to enable safe APK download, version tracking and install permission. You can download after logging in.", "নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।": "Safe, fast, Play Store style download and install.", "নোট: এখানে সরাসরি .mp4 বা .webm ভিডিও ফাইলের URL দিন; YouTube watch/share link নয়।": "Note: enter a direct .mp4 or .webm file URL, not a YouTube watch/share link.", "পপআপ চালু রাখুন": "Keep popup enabled", "পপআপ বিবরণ (Subtitle)": "Popup description (Subtitle)", "পপআপ শিরোনাম (Title)": "Popup title", "পাবলিশ পেজের Step 01 থেকে বিকাশ, নগদ বা রকেট নির্বাচন করুন।": "Choose bKash, Nagad or Rocket in Step 01 of the publish page.", "পাসওয়ার্ড ভুলে গেছেন?": "Forgot password?", "পেমেন্ট ও লিংক": "Payment and links", "পেমেন্ট ও লিংক যাচাই": "Payment and link verification", "প্যাকেজ আইডি (ঐচ্ছিক, যেমন: com.example.app)": "Package ID (optional, e.g. com.example.app)", "প্রতিটি ধাপ ভালোভাবে পড়ে সম্পন্ন করে পাশে থাকা চেকবক্সে টিক দিন। সব ৬টি ধাপ প্রস্তুত হলেই সরাসরি ফর্ম পূরণ করে সাবমিট করুন।": "Read and complete each step, then tick its checkbox. When all 6 are ready, fill in the form and submit.", "প্রোফাইল এডিট করুন": "Edit profile", "প্রোফাইল থেকে Google একাউন্টে লগইন করুন": "Log in to your Google account from Profile", "প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন": "Change profile picture and background", "ফটো সাইজ / জুম (Custom Size)": "Photo size / zoom (Custom Size)", "ফরম্যাট: PNG বা JPG": "Format: PNG or JPG", "ফর্মটি নির্ভুলভাবে পূরণ করলে অ্যাডমিনের রিভিউ প্রক্রিয়া অনেক দ্রুত সম্পন্ন হয়। নিচের ফরম্যাট অনুসরণ করুন:": "An accurately filled form is reviewed much faster. Follow the format below:", "ফাইল আপলোড করার পর ডাইরেক্ট শেয়ার লিংক কপি করুন। পাসওয়ার্ড প্রটেক্টেড বা মেয়াদোত্তীর্ণ লিংক দিবেন না।": "After uploading, copy the direct share link. Do not use password-protected or expired links.", "ফিচার্ড ব্যানারে হাইলাইট করুন": "Highlight in featured banner", "বাকি তথ্য পূরণ করে \"পাবলিশ করুন\" চাপুন": "Fill in the remaining details and tap \"Publish\"", "বাটন দেখান": "Show button", "বাটনে ক্লিক করলে সরাসরি নিচের ডাইরেক্ট APK লিংকটি ডাউনলোড/ইনস্টল হবে। লিংক ফাঁকা থাকলে PWA ইনস্টল প্রম্পট চালু হবে।": "The button downloads or installs the direct APK link below. If empty, the PWA install prompt opens.", "বায়োর জন্য সর্বোচ্চ ১৫০টি অক্ষর ব্যবহার করা যাবে": "Bio can be at most 150 characters", "বিকাশ, নগদ বা রকেটে Send Money করে TrxID সংগ্রহ": "Send Money via bKash, Nagad or Rocket and get the TrxID", "বিবরণ": "Description", "বিবরণে অ্যাপটির মূল কাজ, বিশেষ ফিচার, প্রয়োজনীয় Android ভার্সন ও ব্যবহারের সহজ নিয়ম সংক্ষেপে পয়েন্ট আকারে লিখুন।": "Briefly list the app's purpose, key features, required Android version and basic usage.", "বের হতে চাইলে আবার ব্যাক চাপুন": "Press back again to exit", "ব্যবহারকারীরা যাতে কোনো ঝামেলা ছাড়াই দ্রুত আপনার অ্যাপটি ডাউনলোড করতে পারেন, সেজন্য নিচের যেকোনো একটি বিশ্বস্ত মাধ্যম ব্যবহার করুন:": "Use any of these trusted options so users can download your app easily:", "ব্যাকগ্রাউন্ড ছবি প্রসেস করতে সমস্যা হয়েছে": "Could not process the background image", "ব্যানার ভিডিও লোড হয়নি—Direct MP4/WebM URL পরীক্ষা করুন": "Banner video failed to load. Check the direct MP4/WebM URL", "ব্যানার মুছতে সমস্যা হয়েছে": "Could not delete the banner", "ব্যানার সেভ হয়নি—Firebase Rules ও ইন্টারনেট পরীক্ষা করুন": "Banner not saved. Check Firebase Rules and internet", "ব্যানার ১": "Banner 1", "ব্যানার ২": "Banner 2", "ব্যানার ৩": "Banner 3", "ব্যানার ৪": "Banner 4", "ব্যানার ৫": "Banner 5", "ব্যানারের বিবরণ লিখুন": "Write the banner description", "ব্রাউজারের মেনু (⋮) থেকে \"Install app\" বা \"Add to Home screen\" চাপুন": "Choose \"Install app\" or \"Add to Home screen\" from the browser menu (⋮)", "ভার্সন (Version)": "Version", "ভার্সন (v1.0)*": "Version (v1.0)*", "ভার্সন (ঐচ্ছিক)": "Version (optional)", "ভিডিও (MP4/WebM)": "Video (MP4/WebM)", "ভিডিও চালু হলে এই ভলিউম ব্যবহার হবে। দর্শক ব্যানারের 🔊 আইকন থেকে সাউন্ড বন্ধ/চালু করতে পারবেন। ব্রাউজারের autoplay নীতিতে সাউন্ড চালাতে প্রথমে ট্যাপ লাগতে পারে।": "This volume is used when the video plays. Viewers can mute or unmute with the 🔊 icon. Browser autoplay rules may require a tap first.", "ভিডিওর Direct URL (MP4/WebM)": "Direct video URL (MP4/WebM)", "ভিডিওর সাউন্ড / ভলিউম": "Video sound / volume", "ভিডিওর সাউন্ড চালু করুন": "Turn on video sound", "ভেরিফায়েড অ্যাকাউন্ট": "Verified account", "মতামত দিতে প্রথমে Google (Gmail) দিয়ে লগইন করুন": "Log in with Google (Gmail) first to leave a review", "মুছতে সমস্যা হয়েছে": "Could not delete", "যা কখনোই গ্রহণযোগ্য নয়:": "Never acceptable:", "যেমন: BL45X9K2PQ": "e.g. BL45X9K2PQ", "যেমন: SmartCalc Pro": "e.g. SmartCalc Pro", "যেমন: বিশেষ অফার": "e.g. Special offer", "যেমন: সোবুজ ইসলাম": "e.g. Sobuj Islam", "রিকোয়েস্ট বাতিল করা যায়নি। আবার চেষ্টা করুন।": "Could not cancel the request. Try again.", "রিকোয়েস্ট বাতিল করা হয়েছে": "Request cancelled", "রিপোর্ট পাঠাতে সমস্যা হয়েছে": "Could not send the report", "রিপোর্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করবেন।": "Report sent! An admin will check it.", "রিপোর্ট মুছে ফেলা হয়েছে": "Report deleted", "রিপোর্ট লোড হয়নি। Firebase Rules পরীক্ষা করুন।": "Could not load reports. Check Firebase Rules.", "রিভিউ পোস্ট করতে সমস্যা হয়েছে": "Could not post the review", "রিসেট লিংক পাঠানো যায়নি": "Could not send the reset link", "রেটিং ও মতামত দিতে আগে Gmail দিয়ে লগইন করুন": "Log in with Gmail first to rate and review", "লগআউট সম্পন্ন হয়েছে": "Logged out", "লগইন করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও কমেন্ট করতে পারবেন এবং আপনার তথ্য সুরক্ষিত থাকবে।": "Log in to get install permission, reviews and comments, with your information kept safe.", "লগইন সফল! ইনস্টল পারমিশন দেওয়া হয়েছে।": "Login successful! Install permission granted.", "লিংক কপি করা যায়নি": "Could not copy the link", "লোকাল ফাইল থেকে Google Login করা যাবে না। মূল ওয়েবসাইট Chrome-এ খুলুন।": "Google Login does not work from a local file. Open the main website in Chrome.", "শুধু অ্যাডমিন এটি পরিবর্তন করতে পারবেন": "Only an admin can change this", "শুধু অ্যাডমিন ব্যানার পরিবর্তন করতে পারবেন": "Only an admin can change banners", "শুধু অ্যাডমিন ব্যানার মুছতে পারবেন": "Only an admin can delete banners", "শুধু অ্যাডমিন রিকোয়েস্ট বাতিল করতে পারবেন": "Only an admin can reject requests", "শুধুমাত্র স্টোরের ওনার অ্যাপ আপলোড, এডিট ও অনুমোদন করতে পারবেন।": "Only the store owner can upload, edit and approve apps.", "সংখ্যা: ২–৫টি ক্লিয়ার ছবি": "Count: 2–5 clear images", "সঠিক Direct MP4/WebM ভিডিও URL দিন": "Enter a valid direct MP4/WebM video URL", "সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন": "Enter a valid HTTP/HTTPS download link", "সঠিক HTTP/HTTPS লিংক দিন": "Enter a valid HTTP/HTTPS link", "সঠিক TrxID লিখুন": "Enter a valid TrxID", "সঠিক ছবির HTTP/HTTPS URL দিন": "Enter a valid HTTP/HTTPS image URL", "সঠিক সাইজ ও Direct Image Link নেওয়ার নিয়ম": "How to get the right size and Direct Image Link", "সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (ইংরেজি সংখ্যায়)": "Enter a valid 11-digit mobile number (English digits)", "সব সেভড অ্যাপ মুছে ফেলা হয়েছে": "All saved apps removed", "সম্প্রতি দেখা অ্যাপ": "Recently viewed apps", "সম্প্রতি দেখা তালিকা মুছে ফেলা হয়েছে": "Recently viewed list cleared", "সরাসরি ইনস্টল অনুরোধ পাঠানো হয়েছে...": "Direct install request sent...", "সরাসরি ইনস্টল প্রক্রিয়া শুরু হয়েছে...": "Direct installation started...", "সরাসরি কল": "Direct call", "সর্বশেষ আপডেট সক্রিয়": "Sorted by latest update", "সর্বাধিক ডাউনলোড সক্রিয়": "Sorted by most downloads", "সর্বোচ্চ রেটিং সক্রিয়": "Sorted by highest rating", "সাইজ (15 MB)*": "Size (15 MB)*", "সাইজ: 512 × 512 px (বর্গাকার)": "Size: 512 × 512 px (square)", "সাউন্ড চালু / বন্ধ": "Sound on / off", "সাবমিট করা যায়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।": "Could not submit. Check internet and Firebase Rules.", "সাবমিশন সফল! অ্যাডমিন যাচাই করে লাইভ করবেন।": "Submitted! An admin will verify and publish it.", "সাবমিশন স্ট্যাটাস ট্র্যাকিং ও নতুন ভার্সন প্রকাশ": "Submission status tracking and new version releases", "সীমিত সময়ের ছাড়ে আপনি বাঁচাচ্ছেন": "With this limited offer you save", "সেভ ও আপডেট করুন": "Save and update", "সেভ করতে সমস্যা হয়েছে": "Could not save", "সোয়াইপ করে ছবি বদলান • ছবির ওপর ডাবল ট্যাপ করে জুম ইন/আউট করুন": "Swipe to change images • Double-tap to zoom", "স্ক্রিনশট (ঐচ্ছিক)": "Screenshots (optional)", "স্ক্রিনশট URL (কমা দিয়ে একাধিক লিংক)": "Screenshot URLs (comma separated)", "স্টোর অ্যাডমিন": "Store admin", "স্টোর অ্যাপ ও ইনস্টল পপআপ আপডেট হয়েছে!": "Store app and install popup updated!", "স্টোর অ্যাপ ও ইনস্টল পপআপ সেটিংস": "Store app and install popup settings", "স্টোর লিংক কপি হয়েছে!": "Store link copied!", "স্টোর সেটিংস লোড হয়নি। Firebase Rules পরীক্ষা করুন।": "Could not load store settings. Check Firebase Rules.", "স্পেশাল অফার • 60% ছাড়": "Special offer • 60% off", "স্মার্ট ফর্ম ও ভার্সন ফরম্যাট": "Smart form and version format", "স্লট নির্বাচন করে মিডিয়া, ক্রম, লেখা, লিংক ও ভিডিও ভলিউম নিয়ন্ত্রণ করুন। সব ব্যানার একই মাপে দেখাবে। ভিডিও চলার সময় শেষ না হওয়া পর্যন্ত স্লাইড বদলাবে না। সর্বোচ্চ ৫টি ব্যানার।": "Pick a slot to control media, order, text, link and video volume. All banners show at one size. A playing video finishes before the slide changes. Maximum 5 banners.", "০১–০৬ ধাপ": "Steps 01–06", "১. মূল তথ্য": "1. Basic info", "১১ সংখ্যার মোবাইল নম্বর দিন": "Enter an 11-digit mobile number", "২. লিংক ও মিডিয়া": "2. Links and media", "৩. বিস্তারিত বিবরণ": "3. Full description", "৳2,000": "৳2,000", "৳3,000": "৳3,000", "৳5,000": "৳5,000", "✓ ইনস্টল পারমিশন": "✓ Install permission", "✓ ডাউনলোড হিস্ট্রি": "✓ Download history", "✓ ফাস্ট ডাউনলোড": "✓ Fast download", "✓ ভেরিফায়েড APK": "✓ Verified APK", "✓ রিভিউ ও রেটিং": "✓ Reviews and ratings", "✓ সেফ লগ": "✓ Safe log", "👑 অ্যাডমিন": "👑 Admin", "সমস্যা জানান": "Report a problem", "যেমন: লিংক কাজ করে না": "e.g. the link does not work", "পাঠান": "Send"});
+    Object.assign(FULL_BN_TO_EN, {"মুছুন": "Delete", "এই ব্যানারটি মুছে ফেলবেন?": "Delete this banner?", "ডাউনলোড হিস্ট্রি মুছে ফেলবেন?": "Clear download history?", "সম্প্রতি দেখা তালিকা মুছে ফেলবেন?": "Clear recently viewed?", "সব সেভড অ্যাপ মুছে ফেলবেন?": "Remove all saved apps?", "সার্চ মুছুন": "Clear search", "প্রোফাইল খুলুন": "Open profile"});
     const FULL_EN_TO_BN = {};
     Object.entries(FULL_BN_TO_EN).forEach(([bn, en]) => {
       if (bn && en && !FULL_EN_TO_BN[en]) {
@@ -7262,6 +7245,26 @@
       const map = targetLang === 'en' ? FULL_BN_TO_EN : FULL_EN_TO_BN;
       if (map[trimmed]) {
         return val.replace(trimmed, map[trimmed]);
+      }
+
+      if (targetLang === 'en') {
+        const exact = FULL_BN_TO_EN[trimmed.normalize('NFC')];
+        if (exact) return val.replace(trimmed, exact);
+        // Text built from data: translate only the fixed words, keep names and descriptions.
+        const word = w => (w === 'নতুন' ? 'New' : FULL_BN_TO_EN[w] || FULL_BN_TO_EN[w.normalize('NFC')] || w);
+        const rules = [
+          [/^(\S+) রিভিউ$/, m => `${m[1]} reviews`],
+          [/^ইনস্টল করুন \((.+)\)$/, m => `Install (${m[1]})`],
+          [/^আপডেট করুন \((.+)\)$/, m => `Update (${m[1]})`],
+          [/^(টুলস|গেমস|মিডিয়া|মিডিয়া|ইউটিলিটি|সোশ্যাল) • (.+)$/, m => `${word(m[1])} • ${m[2]}`],
+          [/^(নতুন|[\d.]+ ★) • ([\d.KM]+) ডাউনলোড • (.*)$/, m => `${word(m[1])} • ${m[2]} downloads • ${m[3]}`],
+          [/^(bKash|Nagad|Rocket) .*\(Send Money • (.+)\)$/, m => `${m[1]} Personal (Send Money • ${m[2]})`],
+          [/^কল করুন \((.+)\)$/, m => `Call (${m[1]})`],
+          [/^স্ক্রিনশট গ্যালারি \((\d+)\)$/, m => `Screenshot Gallery (${m[1]})`],
+          [/^(\d+)টি অ্যাপের আপডেট আছে$/, m => `${m[1]} app update(s) available`],
+          [/^নতুন অ্যাপ এসেছে: (.+)$/, m => `New app: ${m[1]}`]
+        ];
+        for (const [re, build] of rules) { const m = trimmed.match(re); if (m) return val.replace(trimmed, build(m)); }
       }
 
       // Only do exact/safe dynamic pattern matching for counters like "5 টি" -> "5 items"
@@ -7391,7 +7394,7 @@
         }
       }
       // Ignore pure download progress ticks so text never flickers during install.
-      if (!needsRefresh || Object.keys(dlStates).length > 0) return;
+      if (!needsRefresh) return;
       clearTimeout(window._i18nObsTimer);
       window._i18nObsTimer = setTimeout(() => applyLanguageToDOM(currentLang), 16);
     });
@@ -7434,812 +7437,54 @@
 </script>
 
 
-<script id="bd-strict-lang-engine">
-(function() {
-  if (window.__BD_STRICT_LANG_INSTALLED__) return;
-  window.__BD_STRICT_LANG_INSTALLED__ = true;
-
-  const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-  const EN_DIGITS = ['0','1','2','3','4','5','6','7','8','9'];
-
-  const PHRASE_PAIRS = [
-    ["* আবশ্যক", "* Required"],
-    ["0 / 150 অক্ষর", "0 / 150 chars"],
-    ["0 / 20 অক্ষর", "0 / 20 chars"],
-    ["0 টি", "0 items"],
-    ["APK ফাইলটি আপলোড করে Share অপশনে যান এবং General Access অবশ্যই \"Anyone with the link (Viewer)\" করে লিংক কপি করুন।", "Upload the APK file, go to Share, and set General Access to \"Anyone with the link (Viewer)\" before copying the link."],
-    ["APK হোস্টিং, আইকন/স্ক্রিনশট, TrxID ও অ্যাডমিন সহায়তা—সব একসাথে", "APK hosting, icon/screenshots, TrxID, and admin support—all in one place"],
-    ["BD App Store সম্পর্কে", "About BD App Store"],
-    ["BD App Store • নিরাপদ ও ভেরিফায়েড অ্যান্ড্রয়েড APK প্ল্যাটফর্ম", "BD App Store • Safe & Verified Android APK Platform"],
-    ["Contain (সম্পূর্ণ ছবি)", "Contain (Fit Full Image)"],
-    ["Cover (ভরে দেখান)", "Cover (Fill Frame)"],
-    ["GitHub Releases (সবচেয়ে সেরা)", "GitHub Releases (Best Choice)"],
-    ["GitHub, Google Drive বা MediaFire থেকে সঠিক লিংক তৈরি", "Create valid links from GitHub, Google Drive, or MediaFire"],
-    ["HD স্ক্রিনশট ভিউ •", "HD Screenshot View •"],
-    ["ImgBB (imgbb.com) বা Postimages (postimages.org) সাইটে যান।", "Visit ImgBB (imgbb.com) or Postimages (postimages.org)."],
-    ["JPG, PNG বা WebP (সর্বোচ্চ 5MB) • লিংক ছাড়াই সরাসরি গ্যালারি থেকে", "JPG, PNG, or WebP (max 5MB) • Directly from gallery without links"],
-    ["TrxID ও ফর্ম", "TrxID & Form"],
-    ["bKash পার্সোনাল (Send Money • ৳2,000)", "bKash Personal (Send Money • ৳2,000)"],
-    ["অনুপাত: 9:16 পোর্ট্রেট", "Aspect: 9:16 Portrait"],
-    ["অন্যের কপিরাইট করা অ্যাপ বা অনুমতিহীন ক্লোন অ্যাপ।", "Copyrighted apps or unauthorized clone apps."],
-    ["অ্যাডমিন কন্ট্রোল সেন্টারে যান →", "Go to Admin Control Center →"],
-    ["অ্যাডমিন পেমেন্ট ও APK লিংক যাচাই করার পর আপনার অ্যাপটি BD App Store-এ সবার জন্য লাইভ হয়ে যাবে।", "After the admin verifies payment and the APK link, your app goes live for everyone on BD App Store."],
-    ["অ্যাডমিন সহায়তা ও নিরাপত্তা নিয়ম", "Admin Support & Safety Rules"],
-    ["অ্যাডমিন সহায়তা মোডে যান →", "Switch to Admin Assisted Mode →"],
-    ["অ্যাপ আইকন", "App Icon"],
-    ["অ্যাপ আইকন URL", "App Icon URL"],
-    ["অ্যাপ ওপেন হলে বা", "When the app opens or"],
-    ["অ্যাপ প্রিভিউ গ্যালারি", "App Preview Gallery"],
-    ["অ্যাপটিকে স্টোরে প্রফেশনাল ও আকর্ষণীয় দেখাতে পরিষ্কার আইকন ও স্ক্রিনশট ব্যবহার করা খুবই জরুরি।", "Clean icons and screenshots are essential to make your app look professional and appealing in the store."],
-    ["অ্যাপের নাম *", "App Name *"],
-    ["অ্যাপের নাম, ভার্সন, সাইজ ও বিবরণ লেখার সঠিক নিয়ম", "Rules for writing app name, version, size, and description"],
-    ["অ্যাপের সাইজ (Size)", "App Size"],
-    ["অ্যাপের বিস্তারিত বিবরণ ও ফিচার *", "App Description & Features *"],
-    ["অ্যাপটির মূল কাজ, বিশেষ ফিচার, প্রয়োজনীয় Android ভার্সন ও ব্যবহারের সহজ নিয়ম সংক্ষেপে পয়েন্ট আকারে লিখুন।", "Briefly list the app's core purpose, key features, required Android version, and usage instructions."],
-    ["অটো আপডেট চেক", "Auto Update Check"],
-    ["অটো-রিজিউম", "Auto-Resume"],
-    ["অনুমোদিত ✓", "Approved ✓"],
-    ["অনুমোদন করুন", "Approve"],
-    ["আগের স্লাইড", "Previous Slide"],
-    ["আংশিক গোপন", "Partially Hidden"],
-    ["ইনস্টল (PWA)", "Install (PWA)"],
-    ["ইনস্টল পারমিশন", "Install Permission"],
-    ["ইনস্টল পারমিশন আটকে আছে", "Install Permission Pending"],
-    ["ইনস্টল রি-সিঙ্ক", "Re-sync Installs"],
-    ["ইনস্টলকৃত", "Installed"],
-    ["ইমেইল দিয়ে লগইন করুন", "Sign in with Email"],
-    ["উপরে (Top)", "Top"],
-    ["ঐচ্ছিক অ্যাডভান্সড সেটিংস (Package ID, Screenshots, Featured)", "Optional Advanced Settings (Package ID, Screenshots, Featured)"],
-    ["ক্যাশ ক্লিয়ার", "Clear Cache"],
-    ["ক্যাটাগরি (Category)", "Category"],
-    ["কুইক টুলস", "Quick Tools"],
-    ["ক্রপ (Cover)", "Crop (Cover)"],
-    ["গড় রেটিং", "Avg. Rating"],
-    ["ঘোরানো প্রোগ্রেস ডাউনলোড", "Circular Progress Download"],
-    ["চালু (ON)", "ON"],
-    ["ছবির Direct URL", "Image Direct URL"],
-    ["ছবির ফিট", "Image Fit"],
-    ["জুম ইন", "Zoom In"],
-    ["ডাইরেক্ট APK ডাউনলোড লিংক *", "Direct APK Download Link *"],
-    ["ডাইরেক্ট APK হোস্টিং লিংক", "Direct APK Hosting Link"],
-    ["ডাইরেক্ট ইমেজ লিংক কীভাবে পাবেন?", "How to get a direct image link?"],
-    ["ডাটা, সিঙ্ক ও শর্টকাট", "Data, Sync & Shortcuts"],
-    ["ডাউনলোড", "Downloads"],
-    ["ডাউনলোড হিস্ট্রি মুছুন", "Clear Download History"],
-    ["ডিভাইস থেকে ছবি সিলেক্ট করুন", "Choose Photo from Device"],
-    ["ডিভাইস থেকে ব্যাকগ্রাউন্ড সিলেক্ট করুন", "Choose Background from Device"],
-    ["ডেভেলপার / আপনার নাম *", "Developer / Your Name *"],
-    ["তথ্য দিন", "Enter Details"],
-    ["নতুন অ্যাপ অ্যালার্ট", "New App Alerts"],
-    ["নতুন আপডেট", "New Updates"],
-    ["নমুনা APK লিংক", "Sample APK Link"],
-    ["নমুনা Transaction ID", "Sample Transaction ID"],
-    ["নিজেই আপলোড", "Self Upload"],
-    ["নিজেই আপলোড ফর্ম", "Self Upload Form"],
-    ["নিজের অ্যাপ পাবলিশ", "Publish Your App"],
-    ["নিচে (Bottom)", "Bottom"],
-    ["পাবলিশ করুন", "Publish"],
-    ["পাবলিশিং ফি", "Publishing Fee"],
-    ["পাবলিক অ্যাপ অনুমোদন", "Public App Approval"],
-    ["পেন্ডিং", "Pending"],
-    ["পেন্ডিং রিকোয়েস্ট", "Pending Requests"],
-    ["পেমেন্ট", "Payment"],
-    ["পেমেন্ট ও TrxID যাচাই", "Payment & TrxID Verification"],
-    ["পেমেন্ট ও অ্যাপের তথ্য", "Payment & App Details"],
-    ["পেমেন্ট পাঠানো নম্বর *", "Payment Sender Number *"],
-    ["পেমেন্ট সফল হলে কনফার্মেশন SMS থেকে Transaction ID (TrxID) কপি করে রাখুন।", "Once payment succeeds, copy the Transaction ID (TrxID) from the confirmation SMS."],
-    ["পোস্ট হচ্ছে...", "Posting..."],
-    ["প্রিভিউ বন্ধ করুন", "Close Preview"],
-    ["প্রো সেটিংস ও কন্ট্রোল সেন্টার", "Pro Settings & Control Center"],
-    ["প্রোফাইল এডিট", "Edit Profile"],
-    ["প্রোফাইল ও ব্যাকগ্রাউন্ড আপডেট করুন", "Update Profile & Background"],
-    ["প্রোফাইল ও সেটিংস", "Profile & Settings"],
-    ["প্রোফাইল পেজে যান", "Go to Profile Page"],
-    ["ফাইল আপলোড করার পর ডাইরেক্ট শেয়ার লিংক কপি করুন। Do not use password-protected or expired links.", "After uploading the file, copy the direct share link. Do not use password-protected or expired links."],
-    ["ফাস্ট ডাউনলোড", "Fast Download"],
-    ["বন্ধ করুন", "Close"],
-    ["ব্যানার কন্ট্রোল", "Banner Control"],
-    ["ব্যানার চালু রাখুন", "Keep Banner Active"],
-    ["ব্যানার বন্ধ করুন", "Dismiss Banner"],
-    ["ব্যানার স্লট", "Banner Slot"],
-    ["বাম-ডান (X%)", "Horizontal (X%)"],
-    ["বায়ো (Bio)", "Bio"],
-    ["বাটনের / ব্যানারের লিংক", "Button / Banner Link"],
-    ["বাটনের লেখা", "Button Text"],
-    ["বিকাশ", "bKash"],
-    ["বিস্তারিত দেখুন", "View Details"],
-    ["বিস্তারিত দেখুন →", "View Details →"],
-    ["ভবিষ্যতে অ্যাপের নতুন ভার্সন আনলে পূর্বের ইনস্টলকৃত ব্যবহারকারীরা স্টোরে স্বয়ংক্রিয়ভাবে আপডেট বাটন দেখতে পাবেন।", "When you release a new version, existing users will automatically see the Update button in the store."],
-    ["ভেরিফায়েড APK", "Verified APK"],
-    ["ভাইরাস, ম্যালওয়্যার, স্পাইওয়্যার বা ক্ষতিকর কোডযুক্ত APK।", "APKs containing viruses, malware, spyware, or malicious code."],
-    ["ভুয়া পেমেন্ট তথ্য বা ডুপ্লিকেট TrxID।", "Fake payment details or duplicate TrxID."],
-    ["মাস্টার সেটিংস ও কন্ট্রোল", "Master Settings & Control"],
-    ["মিডিয়ার URL দিলে এখানে প্রিভিউ দেখা যাবে", "Preview will appear here once a media URL is entered"],
-    ["মিডিয়ার ধরন", "Media Type"],
-    ["মুছুন", "Clear"],
-    ["মোট অ্যাপ", "Total Apps"],
-    ["মোট ডাউনলোড", "Total Downloads"],
-    ["যাচাই চলছে", "Under Review"],
-    ["যাচাইকৃত পেমেন্ট ও দ্রুত অ্যাডমিন রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ স্টোরে লাইভ করুন।", "Go live on the store with verified payment and fast admin review."],
-    ["রকেট", "Rocket"],
-    ["রিসেট", "Reset"],
-    ["রিভিউ ও রেটিং", "Reviews & Ratings"],
-    ["রিভিউ পোস্ট করুন", "Post Review"],
-    ["লগআউট", "Logout"],
-    ["লিংক হোস্টিং ঝামেলা হলে করণীয় ও স্টোর পলিসি", "What to do on hosting issues & store policy"],
-    ["লাইভ", "Live"],
-    ["লাইভ পাবলিশ ও পরবর্তী আপডেট", "Live Publish & Future Updates"],
-    ["লাইভ প্রিভিউ", "Live Preview"],
-    ["লেখা দেখান", "Show Text"],
-    ["শিরোনাম", "Title"],
-    ["শেয়ার", "Share"],
-    ["সব (৬)", "All (6)"],
-    ["সব অ্যাপ দেখুন", "Show All Apps"],
-    ["সব অ্যাপস", "All Apps"],
-    ["সব ধাপ টিক দিয়ে প্রস্তুতি নিশ্চিত করুন", "Check every step to confirm readiness"],
-    ["সব ৬টি ধাপ প্রস্তুত হলেই সরাসরি ফর্ম পূরণ করে সাবমিট করুন।", "Once all 6 steps are ready, fill out and submit the form."],
-    ["সহজ ধাপসমূহ:", "Simple steps:"],
-    ["সক্রিয় অ্যাকাউন্ট", "Active Account"],
-    ["সর্বশেষ আপডেট: ডিসেম্বর ২০২৬", "Last updated: December 2026"],
-    ["সর্বশেষ ১০টি", "Latest 10"],
-    ["সর্বোচ্চ রেটিং", "Top Rated"],
-    ["সহায়তা ও নিয়ম", "Support & Rules"],
-    ["সাবমিট করার পর পাবলিশ পেজের নিচে আমার সাবমিশনের স্ট্যাটাস সেকশনে আপনার রিকোয়েস্টের অবস্থা দেখতে পারবেন।", "After submitting, track your request status under My Submissions on the Publish tab."],
-    ["সাম্প্রতিক ডাউনলোড", "Recent Downloads"],
-    ["সার্চ ও ফিল্টার পরিবর্তন করুন।", "Try changing your search or filter."],
-    ["স্লাইডের ক্রম", "Slide Order"],
-    ["স্বয়ংক্রিয়ভাবে আপডেট বাটন দেখতে পাবেন।", "will automatically see the Update button."],
-    ["হোম স্ক্রিনে অ্যাপ হিসেবে যোগ করুন", "Add to home screen as an app"],
-    ["হোমপেজ ব্যানার কন্ট্রোল", "Homepage Banner Control"],
-    ["এখনই ফর্ম পূরণ করুন →", "Fill Form Now →"],
-    ["এডিট", "Edit"],
-    ["একাউন্ট লগইন না করা থাকলে অ্যাপ ইন্সটল পারমিশন দিবে না", "App install permission is blocked without signing in"],
-    ["একই ক্যাটাগরির অন্যান্য অ্যাপস", "More Apps in This Category"],
-    ["ওয়েব ডোমেইন", "Web Domain"],
-    ["কাস্টম (Custom)", "Custom"],
-    ["কপি নম্বর", "Copy Number"],
-    ["কপি", "Copy"],
-    ["ক্লিক করুন", "Click"],
-    ["খুলুন", "Open"],
-    ["খুলুন →", "Open →"],
-    ["গাইড বন্ধ করুন", "Close Guide"],
-    ["গুরুত্বপূর্ণ:", "Important:"],
-    ["চ্যানেল", "Channel"],
-    ["ছোট সাইজ", "Smallest Size"],
-    ["জনপ্রিয়", "Popular"],
-    ["জনপ্রিয় অ্যাপস", "Popular Apps"],
-    ["ঠিক আছে", "OK"],
-    ["তালিকা", "List"],
-    ["তারিখ", "Date"],
-    ["থিম", "Theme"],
-    ["দয়া করে", "Please"],
-    ["নগদ", "Nagad"],
-    ["নিরাপদ", "Secure"],
-    ["নিরাপদ APK", "Safe APK"],
-    ["নতুন", "New"],
-    ["নতুন অ্যাপ আপলোড করুন", "Upload New App"],
-    ["পরের স্লাইড", "Next Slide"],
-    ["পরিবর্তন", "Change"],
-    ["পারমিশন", "Permission"],
-    ["পুনরায়", "Retry"],
-    ["প্রস্তুত", "Ready"],
-    ["প্রায়", "About"],
-    ["বাতিল", "Cancel"],
-    ["বাতিল করুন", "Cancel"],
-    ["ব্যাজ / ছোট লেখা", "Badge / Short Label"],
-    ["ব্যবহার", "Use"],
-    ["ভেরিফায়েড", "Verified"],
-    ["মাঝে (Center)", "Center"],
-    ["মতামত", "Review"],
-    ["মিনিট", "min"],
-    ["মূল", "Core"],
-    ["যেকোনো", "Any"],
-    ["রিসেট ইনস্টল", "Reset Install"],
-    ["লিংক", "Link"],
-    ["লিংক দিন", "Enter Link"],
-    ["শুরু করুন", "Start"],
-    ["সম্পূর্ণ (Fit)", "Fit (Contain)"],
-    ["সফল", "Success"],
-    ["সাবমিট", "Submit"],
-    ["সাবমিট করুন", "Submit"],
-    ["সুপারিশকৃত", "Recommended"],
-    ["সেভ করুন", "Save"],
-    ["সেভড অ্যাপ", "Saved Apps"],
-    ["সেভড অ্যাপস", "Saved Apps"],
-    ["সেভড রিসেট", "Reset Saved"],
-    ["সোশ্যাল ও যোগাযোগ", "Social & Contact"],
-    ["হ্যাঁ, আছে ✓", "Yes, Installed ✓"],
-    ["হ্যাঁ, ডিলিট", "Yes, Delete"],
-    ["হ্যাঁ, লগআউট", "Yes, Logout"],
-    ["BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড", "BD App Store — Free & Safe Android APK Apps and Games Download"],
-    ["BD App Store-এ Android অ্যাপ, গেমস ও টুলস খুঁজুন। বিস্তারিত, রেটিং, স্ক্রিনশট ও ভার্সন তথ্য দেখে APK ডাউনলোড করুন।", "Find Android apps, games, and tools on BD App Store. Download APKs with details, ratings, screenshots, and version info."],
-    ["বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।", "Discover apps, games, and tools from Bangladesh, check ratings, and download APKs."],
-    ["BD App Store হলো বাংলাদেশের একটি নিরাপদ ও ফ্রি অ্যান্ড্রয়েড APK ডাউনলোড প্ল্যাটফর্ম।", "BD App Store is a safe and free Android APK download platform in Bangladesh."],
-    ["BD App Store ইনস্টল করুন", "Install BD App Store"],
-    ["আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।", "Install it as an app on your phone so you can use it directly and fast without a browser."],
-    ["আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি দ্রুত ব্যবহার করতে পারবেন।", "Install it as an app on your phone for direct, fast access without a browser."],
-    ["একাউন্ট লগইন না করা থাকলে অ্যাপ ইন্সটল পারমিশন দিবে না", "App install permission is blocked without account login"],
-    ["নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন হলেই অ্যাপটি স্বয়ংক্রিয়ভাবে ইনস্টল শুরু হবে।", "Sign in with your Google (Gmail) account first to enable safe APK downloads, version tracking, and install permissions. Installation starts automatically after login."],
-    ["ইনস্টল পারমিশন আটকে আছে", "Install permission pending"],
-    ["পারমিশন দিয়ে এখনই শুরু করুন", "Grant permission and start now"],
-    ["Google দিয়ে লগইন ও ইনস্টল", "Sign in with Google & Install"],
-    ["Google দিয়ে লগইন করুন", "Sign in with Google"],
-    ["Google অ্যাকাউন্টে লগইন করুন", "Sign in to your Google account"],
-    ["সুরক্ষিত ও দ্রুত • ১ ক্লিকে সাইন-ইন", "Safe & fast • One-click sign-in"],
-    ["প্রোফাইল ও সেটিংস", "Profile & Settings"],
-    ["অ্যাকাউন্ট, ডাউনলোড এবং অ্যাপ প্রিফারেন্স", "Account, downloads, and app preferences"],
-    ["সক্রিয় অ্যাকাউন্ট", "Active Account"],
-    ["প্রোফাইল এডিট", "Edit Profile"],
-    ["প্রোফাইল ও ব্যাকগ্রাউন্ড আপডেট করুন", "Update Profile & Background"],
-    ["ডিভাইস থেকে ছবি সিলেক্ট করুন", "Select Photo from Device"],
-    ["ডিভাইস থেকে ব্যাকগ্রাউন্ড সিলেক্ট করুন", "Select Background from Device"],
-    ["ব্যাকগ্রাউন্ড ফটো", "Background Photo"],
-    ["আপনার নাম", "Your Name"],
-    ["আপনার পূর্ণ নাম লিখুন (সর্বোচ্চ ২০ অক্ষর)", "Enter your full name (max 20 characters)"],
-    ["বায়ো (Bio)", "Bio"],
-    ["আপনার সম্পর্কে সংক্ষেপে লিখুন (সর্বোচ্চ ১৫০ অক্ষর)...", "Write a short bio about yourself (max 150 characters)..."],
-    ["সেভ করুন", "Save"],
-    ["বাতিল", "Cancel"],
-    ["বাতিল করুন", "Cancel"],
-    ["লগআউট", "Logout"],
-    ["আপনি কি লগআউট করতে চান?", "Do you want to logout?"],
-    ["লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।", "After logging out, you will need to sign in again for install permissions, reviews, and admin tools."],
-    ["না, বাতিল", "No, Cancel"],
-    ["হ্যাঁ, লগআউট", "Yes, Logout"],
-    ["অ্যাপটি ডিলিট করবেন?", "Delete this app?"],
-    ["হ্যাঁ, ডিলিট", "Yes, Delete"],
-    ["মাস্টার সেটিংস ও কন্ট্রোল", "Master Settings & Control"],
-    ["সর্টিং, থিম, অটো-আপডেট, ক্যাশ ও ডাটা এক জায়গায়", "Sorting, theme, auto-update, cache, and data in one place"],
-    ["প্রো সেটিংস ও কন্ট্রোল সেন্টার", "Pro Settings & Control Center"],
-    ["স্টোর সর্টিং ও ডিসপ্লে", "Store Sorting & Display"],
-    ["সর্বাধিক ডাউনলোড", "Most Downloaded"],
-    ["সর্বোচ্চ রেটিং", "Highest Rated"],
-    ["সর্বশেষ আপডেট", "Latest Update"],
-    ["ছোট সাইজ", "Smallest Size"],
-    ["অটোমেশন ও থিম", "Automation & Theme"],
-    ["ডার্ক / লাইট থিম", "Dark / Light Theme"],
-    ["লাইট মোড", "Light Mode"],
-    ["ডার্ক মোড", "Dark Mode"],
-    ["পরিবর্তন", "Switch"],
-    ["নতুন অ্যাপ অ্যালার্ট", "New App Alerts"],
-    ["অটো আপডেট চেক", "Auto Update Check"],
-    ["চালু (ON)", "Enabled (ON)"],
-    ["বন্ধ (OFF)", "Disabled (OFF)"],
-    ["ডাটা, সিঙ্ক ও শর্টকাট", "Data, Sync & Shortcuts"],
-    ["ইনস্টল রি-সিঙ্ক", "Re-sync Installs"],
-    ["ক্যাশ ক্লিয়ার", "Clear Cache"],
-    ["ডাউনলোড হিস্ট্রি মুছুন", "Clear Download History"],
-    ["সেভড রিসেট", "Reset Saved"],
-    ["অ্যাপ ইনস্টল (PWA)", "Install App (PWA)"],
-    ["হোম স্ক্রিনে অ্যাপ হিসেবে যোগ করুন", "Add to home screen as an app"],
-    ["ইনস্টল", "Install"],
-    ["ইন্সটল করুন", "Install"],
-    ["পরে করবো", "Later"],
-    ["স্টোর শেয়ার করুন", "Share Store"],
-    ["বন্ধুদের সাথে লিংক শেয়ার করুন", "Share link with friends"],
-    ["শেয়ার", "Share"],
-    ["নিজের অ্যাপ পাবলিশ", "Publish Your App"],
-    ["ডেভেলপার পোর্টালে অ্যাপ সাবমিট করুন", "Submit an app in the developer portal"],
-    ["খুলুন", "Open"],
-    ["ভার্সন ও স্ট্যাটাস", "Version & Status"],
-    ["সাম্প্রতিক ডাউনলোড", "Recent Downloads"],
-    ["মুছুন", "Clear"],
-    ["সেভড অ্যাপ", "Saved Apps"],
-    ["সেভড অ্যাপস", "Saved Apps"],
-    ["ডাউনলোড", "Downloads"],
-    ["ইনস্টলকৃত", "Installed"],
-    ["সোশ্যাল ও যোগাযোগ", "Social & Contact"],
-    ["সরাসরি অফিসিয়াল চ্যানেল ও সাপোর্ট", "Official channels and direct support"],
-    ["অ্যাপ পাবলিশ করুন", "Publish an App"],
-    ["যাচাইকৃত পেমেন্ট ও দ্রুত অ্যাডমিন রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ স্টোরে লাইভ করুন।", "Launch your Android app on the store with verified payment and fast admin review."],
-    ["পাবলিশিং ফি", "Publishing Fee"],
-    ["পেমেন্ট", "Payment"],
-    ["তথ্য দিন", "Details"],
-    ["লাইভ", "Live"],
-    ["অ্যাডমিন যাচাই", "Admin Review"],
-    ["কিভাবে আপলোড করবেন?", "How to Upload?"],
-    ["পেমেন্ট মেথড ও সুরক্ষিত নম্বর", "Payment Method & Secure Number"],
-    ["নিরাপদ", "Secure"],
-    ["বিকাশ", "bKash"],
-    ["নগদ", "Nagad"],
-    ["রকেট", "Rocket"],
-    ["কপি নম্বর", "Copy Number"],
-    ["পেমেন্ট ও অ্যাপের তথ্য", "Payment & App Details"],
-    ["আবশ্যক", "Required"],
-    ["নিজেই আপলোড", "Self Upload"],
-    ["অ্যাডমিন সহায়তা", "Admin Assisted"],
-    ["ডেভেলপার / আপনার নাম", "Developer / Your Name"],
-    ["পেমেন্ট পাঠানো নম্বর", "Payment Sender Number"],
-    ["অ্যাপের নাম", "App Name"],
-    ["ক্যাটাগরি", "Category"],
-    ["ভার্সন", "Version"],
-    ["সাইজ", "Size"],
-    ["আইকন URL", "Icon URL"],
-    ["ডাইরেক্ট APK ডাউনলোড লিংক", "Direct APK Download Link"],
-    ["স্ক্রিনশট URL (কমা দিয়ে, ঐচ্ছিক)", "Screenshot URLs (comma-separated, optional)"],
-    ["অ্যাপের বিস্তারিত বিবরণ ও ফিচার", "App Description & Features"],
-    ["পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন", "Submit Payment & App"],
-    ["আমার সাবমিশনের স্ট্যাটাস", "My Submission Status"],
-    ["সর্বশেষ ১০টি", "Latest 10"],
-    ["জনপ্রিয় অ্যাপস", "Popular Apps"],
-    ["সর্বাধিক ডাউনলোড", "Most Downloaded"],
-    ["সম্প্রতি দেখা", "Recently Viewed"],
-    ["সব অ্যাপস", "All Apps"],
-    ["জনপ্রিয়", "Popular"],
-    ["সেরা রেটিং", "Top Rated"],
-    ["নতুন আপডেট", "New Update"],
-    ["কম সাইজ", "Small Size"],
-    ["এখনো কোনো অ্যাপ প্রকাশ করা হয়নি।", "No apps have been published yet."],
-    ["অ্যাডমিন প্যানেল থেকে আপনার প্রথম অ্যাপ যোগ করুন।", "Add your first app from the admin panel."],
-    ["অ্যাডমিন লগইন", "Admin Login"],
-    ["অ্যাডমিন কন্ট্রোল সেন্টার", "Admin Control Center"],
-    ["পেন্ডিং", "Pending"],
-    ["আপলোড", "Upload"],
-    ["সব অ্যাপস", "All Apps"],
-    ["স্টোর অ্যাপ", "Store App"],
-    ["ব্যানার", "Banner"],
-    ["অ্যাডমিন রিপোর্ট ইনবক্স", "Admin Report Inbox"],
-    ["অ্যাডমিন অ্যাক্সেস নেই", "No Admin Access"],
-    ["অ্যাপস স্টোরে ফিরে যান", "Back to App Store"],
-    ["বিস্তারিত দেখুন →", "View Details →"],
-    ["অ্যাপ খুলুন →", "Open App →"],
-    ["ইনস্টল করুন", "Install"],
-    ["আপডেট করুন", "Update"],
-    ["ইনস্টল্ড ✓", "Installed ✓"],
-    ["ডাউনলোড হচ্ছে...", "Downloading..."],
-    ["ইনস্টলিং...", "Installing..."],
-    ["রিভিউ পোস্ট করুন", "Post Review"],
-    ["রিভিউ ও মতামত", "Reviews & Feedback"],
-    ["অ্যাপ সম্পর্কে", "About App"],
-    ["অ্যাপের লিংক শেয়ার করুন", "Share App Link"],
-    ["রিপোর্ট করুন (লিংক নষ্ট / সমস্যা)", "Report (Broken Link / Issue)"],
-    ["ঠিক আছে", "OK"],
-    ["নীতিমালা", "Policy"],
-    ["অ্যাপ, গেম বা টুলস খুঁজুন...", "Search apps, games, or tools..."],
-    ["পেজ লোড হচ্ছে", "Loading page"],
-    ["নতুন", "New"],
-    ["ডাউনলোড", "Downloads"],
-    ["টি", "items"]
-  ];
-
-  const WORD_BN_TO_EN = [
-    ["অ্যাপস", "Apps"], ["অ্যাপ", "App"], ["গেমস", "Games"], ["গেম", "Game"],
-    ["টুলস", "Tools"], ["মিডিয়া", "Media"], ["ইউটিলিটি", "Utility"], ["সোশ্যাল", "Social"],
-    ["সব", "All"], ["ক্যাটাগরি", "Category"], ["ভার্সন", "Version"], ["সাইজ", "Size"],
-    ["রেটিং", "Rating"], ["রিভিউ", "Review"], ["ডাউনলোড", "Download"], ["ইনস্টল", "Install"],
-    ["আপডেট", "Update"], ["সেভড", "Saved"], ["পাবলিশ", "Publish"], ["প্রোফাইল", "Profile"],
-    ["সেটিংস", "Settings"], ["অ্যাডমিন", "Admin"], ["লগইন", "Login"], ["লগআউট", "Logout"],
-    ["সাবমিট", "Submit"], ["বাতিল", "Cancel"], ["মুছুন", "Delete"], ["শেয়ার", "Share"],
-    ["খুঁজুন", "Search"], ["ব্যানার", "Banner"], ["রিপোর্ট", "Report"], ["সফল", "Success"],
-    ["ব্যর্থ", "Failed"], ["ত্রুটি", "Error"], ["নতুন", "New"], ["নিরাপদ", "Safe"]
-  ];
-
-  const EN_TO_BN_MAP = new Map();
-  const BN_TO_EN_MAP = new Map();
-
-  for (const [bn, en] of PHRASE_PAIRS) {
-    BN_TO_EN_MAP.set(bn, en);
-    EN_TO_BN_MAP.set(en.toLowerCase(), bn);
-  }
-  for (const [bn, en] of WORD_BN_TO_EN) {
-    if (!BN_TO_EN_MAP.has(bn)) BN_TO_EN_MAP.set(bn, en);
-    if (!EN_TO_BN_MAP.has(en.toLowerCase())) EN_TO_BN_MAP.set(en.toLowerCase(), bn);
-  }
-
-  function convertDigits(str, toLang) {
-    if (toLang === 'en') {
-      return str.replace(/[০-৯]/g, d => EN_DIGITS[BN_DIGITS.indexOf(d)] ?? d);
-    }
-    return str.replace(/[0-9]/g, d => BN_DIGITS[EN_DIGITS.indexOf(d)] ?? d);
-  }
-
-  function hasBengali(str) {
-    return /[\u0980-\u09FF]/.test(str);
-  }
-
-  function hasLatin(str) {
-    return /[A-Za-z]/.test(str);
-  }
-
-  function translateStrict(text, targetLang) {
-    if (typeof text !== 'string') return text;
-    const raw = text;
-    const trimmed = raw.trim();
-    if (!trimmed) return raw;
-
-    // Preserve pure emails, URLs, and pure TrxID codes
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return raw;
-    if (/^https?:\/\//i.test(trimmed)) return raw;
-
-    let out = raw;
-
-    if (targetLang === 'en') {
-      // Exact phrase match first
-      if (BN_TO_EN_MAP.has(trimmed)) {
-        out = raw.replace(trimmed, BN_TO_EN_MAP.get(trimmed));
-      } else {
-        // Sort by length descending for longest-match replacement
-        const entries = [...BN_TO_EN_MAP.entries()].sort((a, b) => b[0].length - a[0].length);
-        for (const [bn, en] of entries) {
-          if (out.includes(bn)) out = out.split(bn).join(en);
-        }
-      }
-      out = convertDigits(out, 'en');
-      // Strip any remaining stray Bengali characters so zero Bengali remains
-      if (hasBengali(out)) {
-        out = out.replace(/[\u0980-\u09FF]+/g, '').replace(/\s{2,}/g, ' ').trim();
-      }
-    } else {
-      // Target Bengali: translate known English phrases/words first
-      const entries = [...EN_TO_BN_MAP.entries()].sort((a, b) => b[0].length - a[0].length);
-      for (const [en, bn] of entries) {
-        const re = new RegExp('\\b' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
-        out = out.replace(re, bn);
-      }
-      out = convertDigits(out, 'bn');
-      // Strip stray Latin letters except technical identifiers like URLs/emails/codes
-      if (hasLatin(out) && !/[@.]/.test(out)) {
-        out = out.replace(/[A-Za-z]+/g, '').replace(/\s{2,}/g, ' ').trim();
-      }
-    }
-
-    return out;
-  }
-
-  function applyStrictDOM(lang) {
-    const target = lang === 'en' ? 'en' : 'bn';
-    document.documentElement.lang = target;
-    document.documentElement.dir = 'ltr';
-
-    if (document.title) {
-      document.title = translateStrict(document.title, target);
-    }
-
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        const p = node.parentElement;
-        if (!p) return NodeFilter.FILTER_REJECT;
-        const tag = p.tagName;
-        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'CODE' || tag === 'PRE') {
-          return NodeFilter.FILTER_REJECT;
-        }
-        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-
-    const textNodes = [];
-    while (walker.nextNode()) textNodes.push(walker.currentNode);
-    for (const node of textNodes) {
-      const next = translateStrict(node.nodeValue, target);
-      if (next !== node.nodeValue) node.nodeValue = next;
-    }
-
-    const attrTargets = document.querySelectorAll('[placeholder],[title],[aria-label]');
-    for (const el of attrTargets) {
-      for (const attr of ['placeholder', 'title', 'aria-label']) {
-        const val = el.getAttribute(attr);
-        if (val) {
-          const next = translateStrict(val, target);
-          if (next !== val) el.setAttribute(attr, next);
-        }
-      }
-    }
-
-    const badge = document.getElementById('proModalLangBadge');
-    if (badge) badge.textContent = target === 'en' ? 'EN' : 'BN';
-    const btnBn = document.getElementById('langBtnBn');
-    const btnEn = document.getElementById('langBtnEn');
-    if (btnBn && btnEn) {
-      btnBn.classList.toggle('mode-seg-active', target === 'bn');
-      btnEn.classList.toggle('mode-seg-active', target === 'en');
-    }
-  }
-
-  const origSetAppLanguage = window.setAppLanguage;
-  window.setAppLanguage = function(lang) {
-    const target = lang === 'en' ? 'en' : 'bn';
-    try { localStorage.setItem('bd_lang', target); } catch {}
-    if (typeof origSetAppLanguage === 'function') {
-      try { origSetAppLanguage(target); } catch {}
-    }
-    applyStrictDOM(target);
-  };
-
-  window.translateTextValue = function(text, lang) {
-    return translateStrict(text, lang || localStorage.getItem('bd_lang') || 'bn');
-  };
-
-  window.applyLanguageToDOM = function(lang) {
-    applyStrictDOM(lang || localStorage.getItem('bd_lang') || 'bn');
-  };
-
-  let debounceTimer = null;
-  const observer = new MutationObserver(() => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-      const lang = localStorage.getItem('bd_lang') || 'bn';
-      applyStrictDOM(lang);
-    }, 60);
+<style>
+  :focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  #bdTopBtn { position: fixed; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #2563EB; color: #fff; font-size: 20px; box-shadow: 0 8px 20px rgba(37,99,235,.4); }
+  #bdTopBtn[hidden], html.modal-open #bdTopBtn { display: none; }
+</style>
+<button id="bdTopBtn" type="button" aria-label="উপরে যান" hidden>↑</button>
+<noscript><p style="padding:24px;text-align:center">অ্যাপ স্টোরটি দেখতে ব্রাউজারে JavaScript চালু করুন।</p></noscript>
+<script id="bd-extras">
+(function () {
+  var top = document.getElementById('bdTopBtn');
+  window.addEventListener('scroll', function () { top.hidden = window.scrollY < 500; }, { passive: true });
+  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.addEventListener('keydown', function (e) {
+    var box = document.getElementById('searchInput');
+    if (e.key !== '/' || !box || !box.offsetParent || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.documentElement.classList.contains('modal-open')) return;
+    e.preventDefault(); box.focus();
   });
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const lang = localStorage.getItem('bd_lang') || 'bn';
-    applyStrictDOM(lang);
-    if (document.body) {
-      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-    }
-  });
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function (err) { console.warn('SW:', err); }); });
+  }
 })();
 </script>
 
-
-<script id="bd-strict-lang-engine">
-(function() {
-  const BN_TO_EN = {
-    'BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড': 'BD App Store — Free & Safe Android APK Apps and Games Download',
-    'BD App Store-এ Android অ্যাপ, গেমস ও টুলস খুঁজুন। বিস্তারিত, রেটিং, স্ক্রিনশট ও ভার্সন তথ্য দেখে APK ডাউনলোড করুন।': 'Find Android apps, games, and tools on BD App Store. Download APKs with details, ratings, screenshots, and version info.',
-    'বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।': 'Discover apps, games, and tools from Bangladesh, view ratings, and download APKs.',
-    'অ্যাপ, গেম বা টুলস খুঁজুন...': 'Search apps, games, or tools...',
-    'সব অ্যাপস': 'All Apps',
-    'সব': 'All',
-    'টুলস': 'Tools',
-    'গেমস': 'Games',
-    'মিডিয়া': 'Media',
-    'ইউটিলিটি': 'Utility',
-    'সোশ্যাল': 'Social',
-    'জনপ্রিয় অ্যাপস': 'Popular Apps',
-    'সর্বাধিক ডাউনলোড': 'Most Downloaded',
-    'সম্প্রতি দেখা': 'Recently Viewed',
-    'মুছুন': 'Clear',
-    'জনপ্রিয়': 'Popular',
-    'সেরা রেটিং': 'Top Rated',
-    'নতুন আপডেট': 'New Update',
-    'কম সাইজ': 'Smallest Size',
-    'BD App Store সম্পর্কে': 'About BD App Store',
-    'BD App Store হলো বাংলাদেশের একটি নিরাপদ ও ফ্রি অ্যান্ড্রয়েড APK ডাউনলোড প্ল্যাটফর্ম।': 'BD App Store is a safe and free Android APK download platform in Bangladesh.',
-    'সেভড অ্যাপস': 'Saved Apps',
-    'কোনো অ্যাপ সেভ করা নেই': 'No saved apps',
-    'যেকোনো অ্যাপের বিস্তারিত পেজ থেকে বুকমার্ক করে রাখতে পারেন।': 'You can bookmark any app from its details page.',
-    'অ্যাপ পাবলিশ করুন': 'Publish App',
-    'যাচাইকৃত পেমেন্ট ও দ্রুত অ্যাডমিন রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ স্টোরে লাইভ করুন।': 'Publish your Android app live on the store with verified payment and fast admin review.',
-    'পাবলিশিং ফি': 'Publishing Fee',
-    'পেমেন্ট': 'Payment',
-    'তথ্য দিন': 'Details',
-    'লাইভ': 'Live',
-    'অ্যাডমিন যাচাই': 'Admin Review',
-    'কিভাবে আপলোড করবেন?': 'How to upload?',
-    'স্মার্ট গাইড': 'Smart Guide',
-    'পেমেন্ট মেথড ও সুরক্ষিত নম্বর': 'Payment Method & Secure Number',
-    'নিরাপদ': 'Safe',
-    'বিকাশ': 'bKash',
-    'নগদ': 'Nagad',
-    'রকেট': 'Rocket',
-    'কপি নম্বর': 'Copy Number',
-    'পেমেন্ট ও অ্যাপের তথ্য': 'Payment & App Info',
-    'নিজেই আপলোড': 'Self Upload',
-    'অ্যাডমিন সহায়তা': 'Admin Assisted',
-    'ডেভেলপার / আপনার নাম *': 'Developer / Your Name *',
-    'পেমেন্ট পাঠানো নম্বর *': 'Payment Sender Number *',
-    'অ্যাপের নাম *': 'App Name *',
-    'ক্যাটাগরি *': 'Category *',
-    'ভার্সন *': 'Version *',
-    'সাইজ *': 'Size *',
-    'আইকন URL *': 'Icon URL *',
-    'ডাইরেক্ট APK ডাউনলোড লিংক *': 'Direct APK Download Link *',
-    'স্ক্রিনশট URL (কমা দিয়ে, ঐচ্ছিক)': 'Screenshot URLs (comma-separated, optional)',
-    'অ্যাপের বিস্তারিত বিবরণ ও ফিচার *': 'App Description & Features *',
-    'পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন': 'Submit Payment Info & App',
-    'আমার সাবমিশনের স্ট্যাটাস': 'My Submission Status',
-    'সর্বশেষ ১০টি': 'Latest 10',
-    'প্রোফাইল ও সেটিংস': 'Profile & Settings',
-    'অ্যাকাউন্ট, ডাউনলোড এবং অ্যাপ প্রিফারেন্স': 'Account, downloads, and app preferences',
-    'সুরক্ষিত অ্যাকাউন্ট': 'Protected Account',
-    'Google অ্যাকাউন্টে লগইন করুন': 'Sign in with Google Account',
-    'Google দিয়ে লগইন করুন': 'Sign in with Google',
-    'সক্রিয় অ্যাকাউন্ট': 'Active Account',
-    'এডিট': 'Edit',
-    'প্রোফাইল এডিট': 'Edit Profile',
-    'লগআউট': 'Logout',
-    'সেভড অ্যাপ': 'Saved Apps',
-    'ডাউনলোড': 'Downloads',
-    'ইনস্টলকৃত': 'Installed',
-    'সাম্প্রতিক ডাউনলোড': 'Recent Downloads',
-    'কুইক টুলস': 'Quick Tools',
-    'অ্যাপ ইনস্টল (PWA)': 'Install App (PWA)',
-    'হোম স্ক্রিনে অ্যাপ হিসেবে যোগ করুন': 'Add to home screen as an app',
-    'ইনস্টল': 'Install',
-    'স্টোর শেয়ার করুন': 'Share Store',
-    'বন্ধুদের সাথে লিংক শেয়ার করুন': 'Share link with friends',
-    'শেয়ার': 'Share',
-    'সাপোর্ট ও তথ্য': 'Support & Info',
-    'নিজের অ্যাপ পাবলিশ': 'Publish Your App',
-    'ডেভেলপার পোর্টালে অ্যাপ সাবমিট করুন': 'Submit your app in the developer portal',
-    'খুলুন': 'Open',
-    'ভার্সন ও স্ট্যাটাস': 'Version & Status',
-    'মাস্টার সেটিংস ও কন্ট্রোল': 'Master Settings & Control',
-    'সর্টিং, থিম, অটো-আপডেট, ক্যাশ ও ডাটা এক জায়গায়': 'Sorting, theme, auto-update, cache, and data in one place',
-    'সোশ্যাল ও যোগাযোগ': 'Social & Contact',
-    'সরাসরি অফিসিয়াল চ্যানেল ও সাপোর্ট': 'Direct official channels and support',
-    'অ্যাডমিন লগইন': 'Admin Login',
-    'ইমেইল দিয়ে লগইন করুন': 'Sign in with Email',
-    'ইনস্টল করুন': 'Install',
-    'ইনস্টল্ড ✓': 'Installed ✓',
-    'আপডেট করুন': 'Update',
-    'ডাউনলোড হচ্ছে...': 'Downloading...',
-    'ইনস্টলিং...': 'Installing...',
-    'ডাউনলোড': 'Downloads',
-    'নতুন': 'New',
-    'টি': ' items',
-    'ভাষা / Language': 'Language / ভাষা',
-    'সম্পূর্ণ পেজ বাংলা বা ইংরেজিতে পরিবর্তন করুন': 'Switch the entire page between Bengali and English',
-    'বাংলা': 'Bengali',
-    'English': 'English',
-    'ডার্ক / লাইট থিম': 'Dark / Light Theme',
-    'লাইট মোড': 'Light Mode',
-    'ডার্ক মোড': 'Dark Mode',
-    'পরিবর্তন': 'Switch',
-    'নতুন অ্যাপ অ্যালার্ট': 'New App Alerts',
-    'অটো আপডেট চেক': 'Auto Update Check',
-    'চালু (ON)': 'ON',
-    'বন্ধ (OFF)': 'OFF',
-    'ডাটা, সিঙ্ক ও শর্টকাট': 'Data, Sync & Shortcuts',
-    'ইনস্টল রি-সিঙ্ক': 'Re-sync Installs',
-    'ক্যাশ ক্লিয়ার': 'Clear Cache',
-    'ডাউনলোড হিস্ট্রি মুছুন': 'Clear Downloads',
-    'সেভড রিসেট': 'Reset Saved',
-    'ঠিক আছে': 'OK',
-    'বন্ধ করুন': 'Close'
-  };
-
-  // Build reverse dictionary for English -> Bengali restoration
-  const EN_TO_BN = {};
-  Object.entries(BN_TO_EN).forEach(([bn, en]) => {
-    if (!EN_TO_BN[en]) EN_TO_BN[en] = bn;
-  });
-
-  // Sort BN keys by length descending for phrase replacement
-  const BN_KEYS = Object.keys(BN_TO_EN).sort((a, b) => b.length - a.length);
-  const EN_KEYS = Object.keys(EN_TO_BN).sort((a, b) => b.length - a.length);
-
-  // Basic Bengali character/cluster fallback transliterator so 0 Bengali letters remain in EN mode
-  const BN_CHAR_MAP = {
-    'অ':'o','আ':'a','ই':'i','ঈ':'ee','উ':'u','ঊ':'oo','ঋ':'ri','এ':'e','ঐ':'oi','ও':'o','ঔ':'ou',
-    'ক':'k','খ':'kh','গ':'g','ঘ':'gh','ঙ':'ng',
-    'চ':'ch','ছ':'chh','জ':'j','ঝ':'jh','ঞ':'n',
-    'ট':'t','ঠ':'th','ড':'d','ঢ':'dh','ণ':'n',
-    'ত':'t','থ':'th','দ':'d','ধ':'dh','ন':'n',
-    'প':'p','ফ':'f','ব':'b','ভ':'bh','ম':'m',
-    'য':'j','র':'r','ল':'l','শ':'sh','ষ':'sh','স':'s','হ':'h',
-    'ড়':'r','ঢ়':'rh','য়':'y','ৎ':'t','ং':'ng','ঃ':'h','ঁ':'',
-    'া':'a','ি':'i','ী':'ee','ু':'u','ূ':'oo','ৃ':'ri','ে':'e','ৈ':'oi','ো':'o','ৌ':'ou','্':'',
-    '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'
-  };
-
-  function transliterateRemainingBn(str) {
-    return str.replace(/[ঀ-৿]/g, ch => BN_CHAR_MAP[ch] || '');
+<style>
+  /* light mode: keep white text on dark overlays and deep blue buttons */
+  html.light [class*="bg-black/"].text-white, html.light [class*="bg-black/"] .text-white,
+  html.light .from-blue-700.text-white, html.light .from-blue-700 .text-white { color: #FFFFFF !important; }
+</style>
+<script id="bd-form-draft">
+// Keep the paid-submission form filled if the user leaves to open a payment app
+(function () {
+  var form = document.getElementById('publicSubmitForm'), KEY = 'bd_submit_draft';
+  if (!form) return;
+  var fields = function () { return form.querySelectorAll('input[id], textarea[id], select[id]'); };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    fields().forEach(function (f) { if (f.type !== 'file' && typeof saved[f.id] === 'string') f.value = saved[f.id]; });
+    if (saved.sMode) window.addEventListener('load', function () { if (window.toggleSubmitMode) window.toggleSubmitMode(saved.sMode); });
+  } catch (e) {}
+  function save() {
+    var d = {};
+    fields().forEach(function (f) { if (f.type !== 'file') d[f.id] = f.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
   }
-
-  function toEnglishStrict(text) {
-    if (!text) return text;
-    let out = String(text);
-    for (const k of BN_KEYS) {
-      if (out.includes(k)) out = out.split(k).join(BN_TO_EN[k]);
-    }
-    if (/[ঀ-৿]/.test(out)) {
-      out = transliterateRemainingBn(out);
-    }
-    return out;
-  }
-
-  function toBengaliStrict(text) {
-    if (!text) return text;
-    let out = String(text);
-    for (const k of EN_KEYS) {
-      if (out.includes(k)) out = out.split(k).join(EN_TO_BN[k]);
-    }
-    return out;
-  }
-
-  const origTextMap = new WeakMap();
-  const origAttrMap = new WeakMap();
-
-  function applyLangToNode(node, lang) {
-    if (!node) return;
-    if (node.nodeType === Node.TEXT_NODE) {
-      const parent = node.parentElement;
-      if (!parent || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE'].includes(parent.tagName)) return;
-      if (!origTextMap.has(node)) origTextMap.set(node, node.nodeValue);
-      const base = origTextMap.get(node);
-      if (lang === 'en') {
-        const converted = toEnglishStrict(base);
-        if (node.nodeValue !== converted) node.nodeValue = converted;
-      } else {
-        const restored = /[ঀ-৿]/.test(base) ? base : toBengaliStrict(base);
-        if (node.nodeValue !== restored) node.nodeValue = restored;
-      }
-      return;
-    }
-
-    if (node.nodeType === Node.ELEMENT_NODE) {
-      const el = node;
-      if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(el.tagName)) return;
-      if (!origAttrMap.has(el)) origAttrMap.set(el, {});
-      const attrs = origAttrMap.get(el);
-      ['placeholder', 'title', 'aria-label'].forEach(attr => {
-        if (!el.hasAttribute(attr)) return;
-        if (!(attr in attrs)) attrs[attr] = el.getAttribute(attr);
-        const base = attrs[attr];
-        const next = lang === 'en' ? toEnglishStrict(base) : (/[ঀ-৿]/.test(base) ? base : toBengaliStrict(base));
-        if (el.getAttribute(attr) !== next) el.setAttribute(attr, next);
-      });
-      for (let child = el.firstChild; child; child = child.nextSibling) {
-        applyLangToNode(child, lang);
-      }
-    }
-  }
-
-  let applying = false;
-  function runStrictLanguage(lang) {
-    if (applying) return;
-    applying = true;
-    try {
-      const target = lang === 'en' ? 'en' : 'bn';
-      document.documentElement.lang = target;
-      document.title = target === 'en' ? toEnglishStrict(document.title) : toBengaliStrict(document.title);
-      applyLangToNode(document.body, target);
-
-      const badge = document.getElementById('proModalLangBadge');
-      if (badge) badge.textContent = target === 'en' ? 'EN' : 'BN';
-      const btnBn = document.getElementById('langBtnBn');
-      const btnEn = document.getElementById('langBtnEn');
-      if (btnBn && btnEn) {
-        btnBn.className = `py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition ${target === 'bn' ? 'mode-seg-active' : 'border-white/10 bg-slate-900/70 text-slate-300'}`;
-        btnEn.className = `py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition ${target === 'en' ? 'mode-seg-active' : 'border-white/10 bg-slate-900/70 text-slate-300'}`;
-      }
-    } finally {
-      applying = false;
-    }
-  }
-
-  const prevSetAppLanguage = window.setAppLanguage;
-  window.setAppLanguage = function(lang) {
-    const target = lang === 'en' ? 'en' : 'bn';
-    try { localStorage.setItem('bd_lang', target); } catch {}
-    if (typeof prevSetAppLanguage === 'function') {
-      try { prevSetAppLanguage(target); } catch {}
-    }
-    runStrictLanguage(target);
-    if (typeof window.showToast === 'function') {
-      window.showToast(target === 'en' ? 'Language switched to English' : 'ভাষা বাংলায় পরিবর্তন করা হয়েছে', 'info');
-    }
-  };
-
-  window.translateTextValue = function(text, lang) {
-    const target = lang || localStorage.getItem('bd_lang') || 'bn';
-    return target === 'en' ? toEnglishStrict(text) : toBengaliStrict(text);
-  };
-
-  const observer = new MutationObserver((mutations) => {
-    if (applying) return;
-    const lang = localStorage.getItem('bd_lang') || 'bn';
-    for (const m of mutations) {
-      if (m.type === 'characterData') applyLangToNode(m.target, lang);
-      else if (m.type === 'childList') m.addedNodes.forEach(n => applyLangToNode(n, lang));
-    }
-  });
-
-  function boot() {
-    const lang = localStorage.getItem('bd_lang') || 'bn';
-    runStrictLanguage(lang);
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
+  form.addEventListener('input', save);
+  form.addEventListener('change', save);
+  form.addEventListener('reset', function () { try { localStorage.removeItem(KEY); } catch (e) {} });
 })();
 </script>
 
