@@ -835,15 +835,70 @@
       100% { transform: translateX(100%); }
     }
 
-    #categoryChipsBar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #categoryChipsBar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      align-items: center;
+      justify-items: center;
+      gap: 0;
+      width: 100%;
+    }
     .category-icon-btn {
-      width: clamp(42px, 12vw, 50px);
-      height: clamp(42px, 12vw, 50px);
-      min-width: 0;
-      min-height: 0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, .07);
+      width: clamp(44px, 12.5vw, 54px);
+      height: clamp(44px, 12.5vw, 54px);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 9999px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(148, 163, 184, .24);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, .075);
+      transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .18s ease, border-color .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .category-icon-btn svg { width: 23px; height: 23px; }
+    .category-icon-btn.is-active {
+      color: #1D4ED8 !important;
+      background: #E8F0FF !important;
+      border-color: rgba(59, 130, 246, .28) !important;
+      box-shadow: 0 5px 16px rgba(59, 130, 246, .16), inset 0 0 0 1px rgba(255,255,255,.75);
+    }
+    html:not(.light) .category-icon-btn.is-active {
+      color: #BFDBFE !important;
+      background: rgba(37, 99, 235, .22) !important;
+      border-color: rgba(96, 165, 250, .42) !important;
+      box-shadow: 0 5px 16px rgba(37, 99, 235, .2), inset 0 0 0 1px rgba(255,255,255,.05);
     }
     .category-icon-btn:active { transform: scale(.94); }
+    .category-icon-btn:focus-visible { outline: 2px solid #3B82F6; outline-offset: 3px; }
+
+    /* Circular store mark and round profile portrait */
+    header button[aria-label="BD App Store Home"] > div {
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 9999px !important;
+      border: 1.5px solid rgba(59, 130, 246, .30);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .10);
+      background: #fff;
+    }
+    header img[alt="BD App Store Icon"] {
+      border-radius: 9999px !important;
+      object-fit: cover !important;
+    }
+    #profilePhoto {
+      border-radius: 9999px !important;
+      aspect-ratio: 1 / 1;
+    }
+    .pro-avatar-ring:has(#profilePhoto) {
+      border-radius: 9999px !important;
+      padding: 3px;
+    }
+    .pro-avatar-ring:has(#profilePhoto) #profilePhoto {
+      width: 76px;
+      height: 76px;
+      border-radius: 9999px !important;
+    }
     .nav-btn svg { width: 25px; height: 25px; flex: 0 0 auto; }
     .nav-btn { min-width: 0; }
     #bottomNavGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -4295,7 +4350,7 @@
       document.getElementById('categoryChipsBar').innerHTML = CATEGORIES.map((cat, idx) => {
         const active = selectedCategory === cat;
         const icon = categoryIcons[cat] || categoryIcons['সব'];
-        return `<button type="button" onclick="selectCategoryByIndex(${idx})" aria-label="${escapeHTML(cat)}" title="${escapeHTML(cat)}" class="category-icon-btn w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center transition ${active ? 'bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md ring-2 ring-blue-400/25' : 'bg-white/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10'}"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span class="sr-only">${escapeHTML(cat)}</span></button>`;
+        return `<button type="button" onclick="selectCategoryByIndex(${idx})" aria-label="${escapeHTML(cat)}" title="${escapeHTML(cat)}" aria-pressed="${active ? 'true' : 'false'}" class="category-icon-btn ${active ? 'is-active' : 'bg-white/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span class="sr-only">${escapeHTML(cat)}</span></button>`;
       }).join('');
     }
 
