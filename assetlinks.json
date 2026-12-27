@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "bd.apps.store",
-        "sha256_cert_fingerprints": ["21:89:3F:AD:C9:35:EA:66:CC:9B:3B:08:24:4A:F0:A7:2E:98:1C:BC:9F:CE:D5:56:AE:25:13:63:71:AD:BE:BD"]
+        "sha256_cert_fingerprints": ["90:C4:C9:3D:49:62:B6:08:C5:65:A9:F7:D3:A7:CC:3C:6E:F0:EF:F6:37:82:31:84:F5:13:FC:C1:0D:DC:18:1E"]
       }
     }]
