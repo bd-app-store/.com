@@ -1723,95 +1723,33 @@
 </style>
 
 
-
-<style id="bd-app-store-v10-realpage-loader">
-  /* V10: reveal the real page underneath instead of showing a fake skeleton screen. */
-  #pageLoadingOverlay {
-    background: #0b1220 !important;
-    color: inherit !important;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    align-items: center;
-    justify-content: center;
-    padding: max(18px, env(safe-area-inset-top)) 16px;
-    overflow: hidden;
-  }
-  html.light #pageLoadingOverlay { background: #f8fafc !important; }
-  #pageLoadingOverlay .page-loading-inner,
-  #pageLoadingOverlay .page-skeleton-bottom { display: none !important; }
-  #pageLoadingOverlay .bd-v10-loader {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-    padding: 22px 28px 19px;
-    min-width: 154px;
-    border-radius: 24px;
-    background: rgba(15,23,42,.78);
-    border: 1px solid rgba(255,255,255,.16);
-    box-shadow: 0 16px 48px rgba(2,6,23,.22);
-    color: #fff;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-  html.light #pageLoadingOverlay .bd-v10-loader {
-    background: rgba(255,255,255,.86);
-    border-color: rgba(148,163,184,.24);
-    color: #0f172a;
-    box-shadow: 0 16px 48px rgba(15,23,42,.13);
-  }
-  #pageLoadingOverlay .bd-v10-logo-ring {
-    width: 76px; height: 76px; border-radius: 50%;
-    padding: 4px; position: relative;
-    display: grid; place-items: center;
-    background: conic-gradient(from 0deg, #38bdf8, #6366f1, #a78bfa, #38bdf8);
-    animation: bdV10Spin 1.35s linear infinite;
-    box-shadow: 0 0 25px rgba(59,130,246,.24);
-  }
-  #pageLoadingOverlay .bd-v10-logo {
-    width: 100%; height: 100%; border-radius: 50%;
-    object-fit: cover; display: block;
-    background: #fff; border: 3px solid rgba(255,255,255,.94);
-  }
-  #pageLoadingOverlay .bd-v10-loader-title {
-    font-size: 13px; font-weight: 800; letter-spacing: .15px;
-  }
-  #pageLoadingOverlay .bd-v10-loader-subtitle {
-    margin-top: -8px; font-size: 10px; opacity: .68;
-  }
-  #pageLoadingOverlay .bd-v10-dots { display:flex; gap:5px; align-items:center; }
-  #pageLoadingOverlay .bd-v10-dots i {
-    width:5px; height:5px; border-radius:50%; background:#60a5fa;
-    animation: bdV10Pulse .9s ease-in-out infinite;
-  }
-  #pageLoadingOverlay .bd-v10-dots i:nth-child(2) { animation-delay:.14s; }
-  #pageLoadingOverlay .bd-v10-dots i:nth-child(3) { animation-delay:.28s; }
-  @keyframes bdV10Spin { to { transform:rotate(360deg); } }
-  @keyframes bdV10Pulse { 0%,80%,100% { opacity:.35; transform:scale(.78); } 40% { opacity:1; transform:scale(1.18); } }
-  /* Keep the actual site brand mark perfectly circular in every refresh state. */
-  header .store-brand-mark,
-  header .store-brand-mark img {
-    border-radius: 50% !important;
-    overflow: hidden;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #pageLoadingOverlay .bd-v10-logo-ring,
-    #pageLoadingOverlay .bd-v10-dots i { animation: none !important; }
-  }
-</style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
-  <!-- OPAQUE INITIAL LOADING SCREEN: only the circular logo loader is visible -->
+  <!-- FULL PAGE INITIAL LOADING SKELETON -->
   <div id="pageLoadingOverlay" class="page-loading-overlay" role="status" aria-live="polite" aria-label="পেজ লোড হচ্ছে">
-    <div class="bd-v10-loader">
-      <div class="bd-v10-logo-ring">
-        <img class="bd-v10-logo" src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" alt="BD App Store">
+    <div class="page-loading-inner">
+      <div class="page-skeleton-top">
+        <div class="page-skel-logo overflow-hidden flex items-center justify-center rounded-full">
+          <img src="bd apps icon.png" onerror="this.onerror=null;this.style.display='none';" alt="" class="w-full h-full object-cover rounded-full">
+        </div>
+        <div class="skeleton-box page-skel-search"></div>
+        <div class="skeleton-box page-skel-avatar"></div>
       </div>
-      <div class="bd-v10-loader-title">BD App Store</div>
-      <div class="bd-v10-loader-subtitle">লোড হচ্ছে, একটু অপেক্ষা করুন</div>
-      <div class="bd-v10-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="page-skeleton-categories">
+        <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
+      </div>
+      <div class="skeleton-box page-skel-hero"></div>
+      <div class="page-skeleton-heading"><span class="skeleton-box"></span><span class="skeleton-box"></span></div>
+      <div class="page-skeleton-list">
+        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+      </div>
+    </div>
+    <div class="page-skeleton-bottom">
+      <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
     </div>
   </div>
 
