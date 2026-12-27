@@ -1332,6 +1332,40 @@
       .page-skel-action { width:clamp(76px,20vw,108px); height:62px; }
     }
 
+    /* BD App Store header/search/category polish */
+    .store-brand-mark { border-radius: 9999px !important; flex: 0 0 auto; }
+    .store-brand-mark img { width: 100%; height: 100%; object-fit: cover !important; border-radius: 9999px !important; display: block; }
+    #searchInput { min-width: 0; height: 44px; border-radius: 9999px !important; }
+    #searchSubmitBtn { -webkit-tap-highlight-color: transparent; }
+    #searchSubmitBtn:focus-visible { outline: 2px solid #3B82F6; outline-offset: 2px; }
+    #categoryChipsBar { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; justify-items: center; }
+    #categoryChipsBar .category-icon-btn {
+      width: clamp(46px, 12.8vw, 56px);
+      height: clamp(46px, 12.8vw, 56px);
+      min-width: 44px; min-height: 44px;
+      border-radius: 9999px !important;
+      transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .16s ease;
+    }
+    #categoryChipsBar .category-icon-btn.is-active {
+      color: #1D4ED8 !important;
+      background: #E8F0FF !important;
+      border: 1px solid rgba(59,130,246,.35) !important;
+      box-shadow: 0 5px 16px rgba(37,99,235,.18), inset 0 0 0 1px rgba(255,255,255,.8) !important;
+    }
+    #categoryChipsBar .category-icon-btn:active { transform: scale(.94); }
+    #profilePhoto, #adminProfileAvatar, #editProfPhotoPreview {
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      aspect-ratio: 1 / 1;
+    }
+    .pro-avatar-ring:has(#profilePhoto) { border-radius: 50% !important; }
+    .pro-avatar-ring:has(#profilePhoto) #profilePhoto { border-radius: 50% !important; }
+    @media (max-width: 380px) {
+      .store-brand-mark { width: 36px !important; height: 36px !important; }
+      #searchInput { height: 42px; font-size: 13px; }
+      #categoryChipsBar .category-icon-btn { width: 44px; height: 44px; }
+    }
+
 </style>
   <script>
     (function() {
@@ -1464,21 +1498,23 @@
     <div class="max-w-lg mx-auto px-4 pt-3 pb-2.5">
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="switchTab('store')" class="flex items-center gap-2 shrink-0 focus:outline-none group" aria-label="BD App Store Home">
-          <div class="w-9 h-9 rounded-xl bg-transparent flex items-center justify-center overflow-hidden">
-            <img src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" class="w-full h-full object-contain rounded-xl" alt="BD App Store Icon">
+          <div class="store-brand-mark w-10 h-10 rounded-full bg-white flex items-center justify-center overflow-hidden border border-blue-200/70 shadow-sm">
+            <img src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" class="w-full h-full object-cover rounded-full" alt="BD App Store Icon">
           </div>
         </button>
 
         <div class="relative flex-1">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <button type="button" id="searchSubmitBtn" onclick="submitStoreSearch()" aria-label="Search apps" title="Search" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-blue-600 hover:bg-blue-50 active:scale-95 transition">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+          </button>
           <input
             type="text"
             id="searchInput"
             placeholder="অ্যাপ, গেম বা টুলস খুঁজুন..."
             onfocus="handleSearchFocus()"
             oninput="handleSearch(this.value)"
-            onkeydown="if(event.key==='Enter'){this.blur();handleSearch(this.value);}"
-            class="w-full bg-slate-900/80 border border-white/10 rounded-full py-2 pl-10 pr-9 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/80 transition"
+            onkeydown="if(event.key==='Enter'){this.blur();submitStoreSearch();}"
+            class="w-full bg-slate-900/80 border border-white/10 rounded-full py-2 pl-11 pr-9 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500/80 transition"
           >
           <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 p-1">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -4851,6 +4887,12 @@
       if (input && input.value.trim()) {
         window.handleSearch(input.value);
       }
+    };
+    window.submitStoreSearch = () => {
+      const input = document.getElementById('searchInput');
+      if (!input) return;
+      window.handleSearch(input.value);
+      input.blur();
     };
     window.handleSearch = (v) => {
       searchQuery = (v || '').trim();
