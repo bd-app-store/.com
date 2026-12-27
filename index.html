@@ -2,13 +2,18 @@
 <html lang="bn" class="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
   <title>BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড</title>
-  <meta name="description" content="BD App Store থেকে সরাসরি ফ্রি, দ্রুত এবং নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ, গেমস ও টুলস ডাউনলোড করুন।">
+  <meta name="description" content="BD App Store-এ Android অ্যাপ, গেমস ও টুলস খুঁজুন। বিস্তারিত, রেটিং, স্ক্রিনশট ও ভার্সন তথ্য দেখে APK ডাউনলোড করুন।">
   <meta name="keywords" content="BD App Store, bd app store live, Android APK Download Bangladesh, Bengali App Store, Free Android Apps, Free Games APK, Safe APK Download, Mobile Tools APK, Utility Apps, অ্যাপ ডাউনলোড, বাংলা অ্যাপ স্টোর">
   <meta name="author" content="BD App Store">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BD App Store — Android Apps & Games">
+  <meta property="og:description" content="বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।">
+  <meta property="og:site_name" content="BD App Store">
+  <meta name="twitter:card" content="summary">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#F1F5F9">
   <link rel="canonical" href="https://bdappstore.netlify.app/">
@@ -1452,6 +1457,31 @@
       }
     })();
   </script>
+
+  <style id="bd-store-pro-polish">
+    :root { color-scheme: light dark; }
+    html { scroll-behavior: smooth; }
+    body { text-rendering: optimizeLegibility; }
+    button, input, select, textarea { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(59,130,246,.55) !important; outline-offset: 2px;
+    }
+    .glass-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    @media (hover:hover) { .glass-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(15,23,42,.10); } }
+    .category-icon-btn { transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .16s ease; }
+    html.dark .category-icon-btn.is-active, html:not(.light) .category-icon-btn.is-active {
+      background: linear-gradient(145deg,#2563eb,#4f46e5) !important; color:#fff !important;
+      border:1px solid rgba(147,197,253,.7) !important; box-shadow:0 0 0 3px rgba(59,130,246,.18),0 8px 22px rgba(37,99,235,.32) !important;
+    }
+    html.light .category-icon-btn.is-active { background:linear-gradient(145deg,#2563eb,#4f46e5) !important;color:#fff !important;box-shadow:0 6px 18px rgba(37,99,235,.24) !important; }
+    #searchInput { min-width:0; }
+    #recentlyViewedContainer > button { min-height:104px; }
+    #emptyStateResetBtn { transition: transform .16s ease, box-shadow .16s ease; }
+    #emptyStateResetBtn:active { transform:scale(.97); }
+    img { max-width:100%; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+  </style>
+
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -1663,6 +1693,14 @@
         <div id="trendingContainer" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
+      <section id="recentlyViewedSection" class="hidden space-y-2.5" aria-label="সম্প্রতি দেখা অ্যাপ">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-violet-500"></span>সম্প্রতি দেখা</h2>
+          <button type="button" onclick="clearRecentlyViewed()" class="text-[11px] font-semibold text-blue-500 hover:underline">মুছুন</button>
+        </div>
+        <div id="recentlyViewedContainer" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
       <div class="flex items-center justify-between pt-1">
         <h1 id="storeHeading" class="store-heading-icon" aria-label="সব অ্যাপস" title="সব অ্যাপস">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1713,7 +1751,7 @@
       <div id="appsContainer" class="space-y-3"></div>
 
       <div id="emptyState" class="hidden glass-card rounded-3xl py-14 px-6 text-center space-y-3">
-        <p id="emptyStateTitle" class="text-sm font-semibold">এখনো কোনো অ্যাপ আপলোড করা হয়নি।</p>
+        <p id="emptyStateTitle" class="text-sm font-semibold">এখনো কোনো অ্যাপ প্রকাশ করা হয়নি।</p>
         <p id="emptyStateSub" class="text-xs text-slate-400">অ্যাডমিন প্যানেল থেকে আপনার প্রথম অ্যাপ যোগ করুন।</p>
       </div>
 
@@ -2218,7 +2256,7 @@
                 <p class="text-[11px] text-slate-400">BD App Store • Firebase Live</p>
               </div>
             </div>
-            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v6.2 Pro</span>
+            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v6.3 Pro Marketplace</span>
           </div>
         </div>
       </div>
@@ -3382,6 +3420,8 @@
     let installedIds = [];
     let installedVersions = {};
     let downloadHistory = [];
+    let recentlyViewedIds = [];
+    try { recentlyViewedIds = JSON.parse(localStorage.getItem('bd_recently_viewed') || '[]').filter(x => typeof x === 'string').slice(0, 12); } catch { recentlyViewedIds = []; }
     let mySubmissions = [];
     let userPrefs = { notif: true, autoUpdate: true };
     let bridgeInstalledPackages = new Set();
@@ -4432,7 +4472,7 @@
       const updateBadgeHTML = status === 'update_available' ? `<span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded-md text-[9px] font-bold">নতুন আপডেট</span>` : '';
       return `
         <article onclick="openAppModal('${safeId}')" class="glass-card rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer">
-          <img src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10 shrink-0" alt="">
+          <img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10 shrink-0" alt="">
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-1.5"><h3 class="text-sm font-bold truncate">${escapeHTML(a.name)}</h3>${updateBadgeHTML}</div>
             <div class="flex items-center flex-wrap gap-x-2 gap-y-1 mt-1 text-[11px] text-slate-400">
@@ -4478,7 +4518,7 @@
       if (!searchQuery && selectedCategory === 'সব' && allApps.length >= 2) {
         const top = [...allApps].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 6);
         trendingSec.classList.remove('hidden');
-        trendingBox.innerHTML = top.map(a => `<div onclick="openAppModal('${encodeURIComponent(a.id)}')" class="glass-card rounded-2xl p-3 w-32 shrink-0 cursor-pointer flex flex-col items-center text-center gap-2"><img src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10" alt=""><div class="w-full min-w-0"><h4 class="text-xs font-bold truncate">${escapeHTML(a.name)}</h4><p class="text-[10px] text-slate-400 truncate">${escapeHTML(a.size)}</p></div></div>`).join('');
+        trendingBox.innerHTML = top.map(a => `<div onclick="openAppModal('${encodeURIComponent(a.id)}')" class="glass-card rounded-2xl p-3 w-32 shrink-0 cursor-pointer flex flex-col items-center text-center gap-2"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10" alt=""><div class="w-full min-w-0"><h4 class="text-xs font-bold truncate">${escapeHTML(a.name)}</h4><p class="text-[10px] text-slate-400 truncate">${escapeHTML(a.size)}</p></div></div>`).join('');
       } else trendingSec.classList.add('hidden');
 
       const filtered = allApps
@@ -4490,10 +4530,36 @@
           return (Number(b.downloads || 0) - Number(a.downloads || 0));
         });
       badge.textContent = `${filtered.length} টি`;
-      if (!filtered.length) { container.innerHTML = ''; emptyState.classList.remove('hidden'); }
-      else { emptyState.classList.add('hidden'); container.innerHTML = filtered.map(createAppCard).join(''); }
+      if (!filtered.length) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        const title = document.getElementById('emptyStateTitle');
+        const sub = document.getElementById('emptyStateSub');
+        const hasAnyApps = allApps.length > 0;
+        if (title) title.textContent = hasAnyApps ? 'এই ক্যাটাগরিতে কোনো অ্যাপ পাওয়া যায়নি' : 'এখনো কোনো অ্যাপ প্রকাশ করা হয়নি';
+        if (sub) sub.textContent = hasAnyApps ? 'অন্য ক্যাটাগরি দেখুন অথবা সার্চ ও ফিল্টার পরিবর্তন করুন।' : 'নতুন অ্যাপ প্রকাশ হলে এখানে দেখা যাবে।';
+        let resetBtn = document.getElementById('emptyStateResetBtn');
+        if (hasAnyApps) {
+          if (!resetBtn) { resetBtn = document.createElement('button'); resetBtn.id = 'emptyStateResetBtn'; resetBtn.type = 'button'; resetBtn.className = 'mt-2 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-blue-600 text-white text-xs font-bold shadow-md'; resetBtn.textContent = 'সব অ্যাপ দেখুন'; resetBtn.onclick = () => { selectedCategory = 'সব'; searchQuery = ''; const si = document.getElementById('searchInput'); if (si) si.value = ''; renderCategoryChips(); renderStore(true); }; emptyState.appendChild(resetBtn); }
+          resetBtn.classList.remove('hidden');
+        } else if (resetBtn) resetBtn.classList.add('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        container.innerHTML = filtered.map(createAppCard).join('');
+      }
+      renderRecentlyViewed();
       if (currentOpenModalId && !document.getElementById('appDetailModal').classList.contains('hidden')) window.openAppModal(currentOpenModalId, true);
     }
+
+    function renderRecentlyViewed() {
+      const section = document.getElementById('recentlyViewedSection');
+      const box = document.getElementById('recentlyViewedContainer');
+      if (!section || !box) return;
+      const list = recentlyViewedIds.map(id => allApps.find(a => a.id === id)).filter(Boolean).slice(0, 8);
+      section.classList.toggle('hidden', list.length === 0 || activeTab !== 'store');
+      box.innerHTML = list.map(a => `<button type="button" onclick="openAppModal('${encodeURIComponent(a.id)}')" class="glass-card rounded-2xl p-3 w-28 shrink-0 flex flex-col items-center gap-2 text-center"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-12 h-12 rounded-2xl object-cover" alt=""><span class="text-[11px] font-bold truncate w-full">${escapeHTML(a.name)}</span></button>`).join('');
+    }
+    window.clearRecentlyViewed = () => { recentlyViewedIds = []; localStorage.removeItem('bd_recently_viewed'); renderRecentlyViewed(); showToast('সম্প্রতি দেখা তালিকা মুছে ফেলা হয়েছে', 'success'); };
 
     function renderSaved() {
       const box = document.getElementById('savedContainer');
@@ -4685,7 +4751,12 @@
       const a = allApps.find(x => x.id === id);
       if (!a) return;
       const isNewOpen = currentOpenModalId !== id;
-      if (isNewOpen) { isDescriptionExpanded = false; selectedReviewStars = 0; pushNavState({ modal: 'appDetail', appId: id }); }
+      if (isNewOpen) {
+        isDescriptionExpanded = false; selectedReviewStars = 0;
+        recentlyViewedIds = [id, ...recentlyViewedIds.filter(x => x !== id)].slice(0, 12);
+        try { localStorage.setItem('bd_recently_viewed', JSON.stringify(recentlyViewedIds)); } catch {}
+        pushNavState({ modal: 'appDetail', appId: id });
+      }
       currentOpenModalId = id;
       const safeId = encodeURIComponent(a.id), isSaved = savedIds.includes(a.id), rInfo = getAverageRating(a), st = dlStates[a.id], status = getAppInstallStatus(a);
 
@@ -4719,7 +4790,7 @@
 
       document.getElementById('modalContent').innerHTML = `
         <div class="flex items-start gap-3">
-          <img src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-20 h-20 rounded-2xl object-cover border border-white/10 shrink-0" alt="">
+          <img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-20 h-20 rounded-2xl object-cover border border-white/10 shrink-0" alt="">
           <div class="flex-1 min-w-0"><h2 class="text-xl font-bold truncate">${escapeHTML(a.name)}</h2><p class="text-[11px] font-mono text-slate-400 truncate">${escapeHTML(a.packageId || 'com.bdappstore.' + slugify(a.name))}</p><span class="inline-block text-[11px] font-semibold bg-blue-500/15 text-blue-400 px-2 py-0.5 rounded-md mt-2">${escapeHTML(a.category)}</span></div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="toggleSave('${safeId}')" class="p-2.5 rounded-xl border border-white/10 bg-slate-800/80 ${isSaved ? 'text-blue-400' : 'text-slate-300'}"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
