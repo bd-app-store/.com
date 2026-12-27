@@ -1552,31 +1552,266 @@
     }
   </style>
 
+
+<style id="bd-app-store-v11-loading-nav">
+  /* V9: top category shortcuts remain available from every bottom tab. */
+  #categoryChipsBar { visibility: visible; }
+  header { transition: box-shadow .22s ease, background .22s ease; }
+  #categoryChipsBar .category-icon-btn { cursor: pointer; touch-action: manipulation; }
+  #categoryChipsBar .category-icon-btn:active { transform: scale(.92); }
+
+  /* App-like loading preview: branded surface, hero panel and realistic app cards. */
+  .page-loading-overlay {
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(59,130,246,.14), transparent 42%),
+      radial-gradient(ellipse at 100% 32%, rgba(99,102,241,.10), transparent 38%),
+      #f5f7fb !important;
+  }
+  html:not(.light) .page-loading-overlay {
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(37,99,235,.20), transparent 42%),
+      radial-gradient(ellipse at 100% 32%, rgba(99,102,241,.14), transparent 38%),
+      #080e1b !important;
+  }
+  .page-loading-inner { max-width: 520px; padding-top: 2px; }
+  .page-skeleton-top { gap: 10px; margin-bottom: 15px; }
+  .page-skel-logo {
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(37,99,235,.30), rgba(99,102,241,.20));
+    box-shadow: 0 7px 20px rgba(37,99,235,.12);
+  }
+  .page-skel-search { height: 44px; border-radius: 999px; }
+  .page-skel-avatar { width: 38px; height: 38px; }
+  .page-skeleton-categories { gap: 0; justify-content: space-between; margin-bottom: 18px; }
+  .page-skeleton-categories span,
+  .page-skeleton-categories span:first-child {
+    min-width: 34px; width: 34px; height: 34px; border-radius: 50%;
+  }
+  .page-skel-hero {
+    height: 220px; min-height: 220px; margin-bottom: 22px;
+    border-radius: 25px;
+    background: linear-gradient(125deg, rgba(37,99,235,.22), rgba(79,70,229,.18), rgba(15,23,42,.10));
+  }
+  .page-skeleton-heading { margin-bottom: 12px; }
+  .page-skeleton-card {
+    min-height: 104px; padding: 12px; gap: 12px; border-radius: 20px;
+    border: 1px solid rgba(148,163,184,.13);
+    box-shadow: 0 8px 24px rgba(15,23,42,.045);
+  }
+  .page-skel-icon { width: 66px; height: 66px; border-radius: 17px; }
+  .page-skel-lines { gap: 9px; }
+  .page-skel-lines span { height: 10px; border-radius: 999px; }
+  .page-skel-action { width: 62px; height: 36px; border-radius: 12px; }
+  .page-skeleton-bottom {
+    max-width: 520px; left: 12px; right: 12px; bottom: max(8px, env(safe-area-inset-bottom));
+    margin: 0 auto; border: 1px solid rgba(148,163,184,.16);
+    border-radius: 20px; padding: 12px 18px;
+    box-shadow: 0 12px 36px rgba(2,6,23,.12);
+  }
+  .skeleton-box {
+    position: relative; overflow: hidden;
+    background: linear-gradient(100deg, rgba(148,163,184,.13) 20%, rgba(148,163,184,.27) 38%, rgba(148,163,184,.13) 56%);
+    background-size: 220% 100%;
+    animation: bdStoreSkeletonShimmer 1.45s ease-in-out infinite;
+  }
+  html:not(.light) .skeleton-box {
+    background: linear-gradient(100deg, rgba(100,116,139,.14) 20%, rgba(148,163,184,.25) 38%, rgba(100,116,139,.14) 56%);
+    background-size: 220% 100%;
+  }
+  @keyframes bdStoreSkeletonShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -120% 0; }
+  }
+  @media (max-width: 380px) {
+    .page-skel-hero { height: 195px; min-height: 195px; }
+    .page-skeleton-card { min-height: 94px; padding: 10px; }
+    .page-skel-icon { width: 58px; height: 58px; }
+    .page-skel-action { width: 52px; height: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton-box { animation: none !important; }
+  }
+</style>
+
+
+<style id="bd-app-store-v9-loading-nav">
+  /* V9: top category shortcuts remain available from every bottom tab. */
+  #categoryChipsBar { visibility: visible; }
+  header { transition: box-shadow .22s ease, background .22s ease; }
+  #categoryChipsBar .category-icon-btn { cursor: pointer; touch-action: manipulation; }
+  #categoryChipsBar .category-icon-btn:active { transform: scale(.92); }
+
+  /* App-like loading preview: branded surface, hero panel and realistic app cards. */
+  .page-loading-overlay {
+    background: rgba(8, 13, 25, .12) !important;
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+  }
+  html.light .page-loading-overlay {
+    background: rgba(248, 250, 252, .12) !important;
+  }
+  .page-loading-inner { max-width: 520px; padding-top: 2px; }
+  .page-skeleton-top { gap: 10px; margin-bottom: 15px; }
+  .page-skel-logo {
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(37,99,235,.30), rgba(99,102,241,.20));
+    box-shadow: 0 7px 20px rgba(37,99,235,.12);
+  }
+  .page-skel-search { height: 44px; border-radius: 999px; }
+  .page-skel-avatar { width: 38px; height: 38px; }
+  .page-skeleton-categories { gap: 0; justify-content: space-between; margin-bottom: 18px; }
+  .page-skeleton-categories span,
+  .page-skeleton-categories span:first-child {
+    min-width: 34px; width: 34px; height: 34px; border-radius: 50%;
+  }
+  .page-skel-hero {
+    height: 220px; min-height: 220px; margin-bottom: 22px;
+    border-radius: 25px;
+    background: linear-gradient(125deg, rgba(37,99,235,.22), rgba(79,70,229,.18), rgba(15,23,42,.10));
+  }
+  .page-skeleton-heading { margin-bottom: 12px; }
+  .page-skeleton-card {
+    min-height: 104px; padding: 12px; gap: 12px; border-radius: 20px;
+    border: 1px solid rgba(148,163,184,.13);
+    box-shadow: 0 8px 24px rgba(15,23,42,.045);
+  }
+  .page-skel-icon { width: 66px; height: 66px; border-radius: 17px; }
+  .page-skel-lines { gap: 9px; }
+  .page-skel-lines span { height: 10px; border-radius: 999px; }
+  .page-skel-action { width: 62px; height: 36px; border-radius: 12px; }
+  .page-skeleton-bottom {
+    max-width: 520px; left: 12px; right: 12px; bottom: max(8px, env(safe-area-inset-bottom));
+    margin: 0 auto; border: 1px solid rgba(148,163,184,.16);
+    border-radius: 20px; padding: 12px 18px;
+    box-shadow: 0 12px 36px rgba(2,6,23,.12);
+  }
+  .skeleton-box {
+    position: relative; overflow: hidden;
+    background: linear-gradient(100deg, rgba(148,163,184,.13) 20%, rgba(148,163,184,.27) 38%, rgba(148,163,184,.13) 56%);
+    background-size: 220% 100%;
+    animation: bdStoreSkeletonShimmer 1.45s ease-in-out infinite;
+  }
+  html:not(.light) .skeleton-box {
+    background: linear-gradient(100deg, rgba(100,116,139,.14) 20%, rgba(148,163,184,.25) 38%, rgba(100,116,139,.14) 56%);
+    background-size: 220% 100%;
+  }
+  @keyframes bdStoreSkeletonShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -120% 0; }
+  }
+  @media (max-width: 380px) {
+    .page-skel-hero { height: 195px; min-height: 195px; }
+    .page-skeleton-card { min-height: 94px; padding: 10px; }
+    .page-skel-icon { width: 58px; height: 58px; }
+    .page-skel-action { width: 52px; height: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton-box { animation: none !important; }
+  }
+</style>
+<style id="bd-app-store-v11-circular-brand">
+  header .store-brand-mark,
+  header .store-brand-mark img {
+    border-radius: 50% !important;
+    overflow: hidden;
+  }
+  #pageLoadingOverlay .page-skel-logo,
+  #pageLoadingOverlay .page-skel-logo img {
+    border-radius: 50% !important;
+    overflow: hidden;
+  }
+</style>
+
+
+
+<style id="bd-app-store-v10-realpage-loader">
+  /* V10: reveal the real page underneath instead of showing a fake skeleton screen. */
+  #pageLoadingOverlay {
+    background: #0b1220 !important;
+    color: inherit !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    align-items: center;
+    justify-content: center;
+    padding: max(18px, env(safe-area-inset-top)) 16px;
+    overflow: hidden;
+  }
+  html.light #pageLoadingOverlay { background: #f8fafc !important; }
+  #pageLoadingOverlay .page-loading-inner,
+  #pageLoadingOverlay .page-skeleton-bottom { display: none !important; }
+  #pageLoadingOverlay .bd-v10-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 22px 28px 19px;
+    min-width: 154px;
+    border-radius: 24px;
+    background: rgba(15,23,42,.78);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 16px 48px rgba(2,6,23,.22);
+    color: #fff;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  html.light #pageLoadingOverlay .bd-v10-loader {
+    background: rgba(255,255,255,.86);
+    border-color: rgba(148,163,184,.24);
+    color: #0f172a;
+    box-shadow: 0 16px 48px rgba(15,23,42,.13);
+  }
+  #pageLoadingOverlay .bd-v10-logo-ring {
+    width: 76px; height: 76px; border-radius: 50%;
+    padding: 4px; position: relative;
+    display: grid; place-items: center;
+    background: conic-gradient(from 0deg, #38bdf8, #6366f1, #a78bfa, #38bdf8);
+    animation: bdV10Spin 1.35s linear infinite;
+    box-shadow: 0 0 25px rgba(59,130,246,.24);
+  }
+  #pageLoadingOverlay .bd-v10-logo {
+    width: 100%; height: 100%; border-radius: 50%;
+    object-fit: cover; display: block;
+    background: #fff; border: 3px solid rgba(255,255,255,.94);
+  }
+  #pageLoadingOverlay .bd-v10-loader-title {
+    font-size: 13px; font-weight: 800; letter-spacing: .15px;
+  }
+  #pageLoadingOverlay .bd-v10-loader-subtitle {
+    margin-top: -8px; font-size: 10px; opacity: .68;
+  }
+  #pageLoadingOverlay .bd-v10-dots { display:flex; gap:5px; align-items:center; }
+  #pageLoadingOverlay .bd-v10-dots i {
+    width:5px; height:5px; border-radius:50%; background:#60a5fa;
+    animation: bdV10Pulse .9s ease-in-out infinite;
+  }
+  #pageLoadingOverlay .bd-v10-dots i:nth-child(2) { animation-delay:.14s; }
+  #pageLoadingOverlay .bd-v10-dots i:nth-child(3) { animation-delay:.28s; }
+  @keyframes bdV10Spin { to { transform:rotate(360deg); } }
+  @keyframes bdV10Pulse { 0%,80%,100% { opacity:.35; transform:scale(.78); } 40% { opacity:1; transform:scale(1.18); } }
+  /* Keep the actual site brand mark perfectly circular in every refresh state. */
+  header .store-brand-mark,
+  header .store-brand-mark img {
+    border-radius: 50% !important;
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pageLoadingOverlay .bd-v10-logo-ring,
+    #pageLoadingOverlay .bd-v10-dots i { animation: none !important; }
+  }
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
-  <!-- FULL PAGE INITIAL LOADING SKELETON -->
+  <!-- OPAQUE INITIAL LOADING SCREEN: only the circular logo loader is visible -->
   <div id="pageLoadingOverlay" class="page-loading-overlay" role="status" aria-live="polite" aria-label="পেজ লোড হচ্ছে">
-    <div class="page-loading-inner">
-      <div class="page-skeleton-top">
-        <div class="skeleton-box page-skel-logo"></div>
-        <div class="skeleton-box page-skel-search"></div>
-        <div class="skeleton-box page-skel-avatar"></div>
+    <div class="bd-v10-loader">
+      <div class="bd-v10-logo-ring">
+        <img class="bd-v10-logo" src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" alt="BD App Store">
       </div>
-      <div class="page-skeleton-categories">
-        <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
-      </div>
-      <div class="skeleton-box page-skel-hero"></div>
-      <div class="page-skeleton-heading"><span class="skeleton-box"></span><span class="skeleton-box"></span></div>
-      <div class="page-skeleton-list">
-        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
-        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
-        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
-        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
-      </div>
-    </div>
-    <div class="page-skeleton-bottom">
-      <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
+      <div class="bd-v10-loader-title">BD App Store</div>
+      <div class="bd-v10-loader-subtitle">লোড হচ্ছে, একটু অপেক্ষা করুন</div>
+      <div class="bd-v10-dots" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
   </div>
 
@@ -5087,7 +5322,7 @@
       const changed = tab !== activeTab; activeTab = tab;
       ['store','saved','submit','profile','admin'].forEach(t => document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.toggle('text-blue-500', btn.dataset.tab === tab); btn.classList.toggle('text-slate-400', btn.dataset.tab !== tab); });
-      document.getElementById('categoryChipsBar').classList.toggle('hidden', tab !== 'store');
+      document.getElementById('categoryChipsBar').classList.remove('hidden');
       document.querySelector('main').classList.toggle('pt-[140px]', tab === 'store'); document.querySelector('main').classList.toggle('pt-[86px]', tab !== 'store');
       if (tab === 'saved') renderSaved(); if (tab === 'profile') renderProfile(); if (tab === 'submit') { renderMySubmissions(); refreshMySubmissionsStatus(); } if (tab === 'admin') renderAdminDashboard();
       if (changed && !fromPopState) pushNavState({ tab });
@@ -5115,7 +5350,7 @@
       applyTheme(next);
       showToast(next === 'light' ? 'লাইট মোড চালু হয়েছে' : 'ডার্ক মোড চালু হয়েছে', 'info');
     };
-    window.selectCategoryByIndex = (i) => { selectedCategory = CATEGORIES[i] || 'সব'; renderCategoryChips(); renderStore(true); };
+    window.selectCategoryByIndex = (i) => { if (activeTab !== 'store') window.switchTab('store'); selectedCategory = CATEGORIES[i] || 'সব'; renderCategoryChips(); renderStore(true); window.scrollTo({ top: 0, behavior: 'smooth' }); };
     window.handleSearchFocus = () => {
       if (typeof activeTab !== 'undefined' && activeTab !== 'store') {
         window.switchTab('store');
