@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "bd.store.apps",
-        "sha256_cert_fingerprints": ["2E:3B:E7:57:99:85:83:F5:C5:6D:97:C8:29:44:CC:06:B9:9E:32:A7:3A:72:46:1D:28:CA:31:67:1B:86:07:B9"]
+        "package_name": "bd.apps.store",
+        "sha256_cert_fingerprints": ["A6:26:A0:98:A3:90:63:CA:3D:9A:E4:A1:9E:6D:32:6C:FF:81:D5:46:9E:93:29:64:DF:8C:79:4D:AD:C5:ED:9D"]
       }
     }]
