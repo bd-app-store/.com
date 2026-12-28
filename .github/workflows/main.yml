@@ -1,23 +1,195 @@
 
-name: GitHub Actions Workflow
+name: BD App Store Push Notifications
 
 on:
-  push:
-    branches:
-      - main
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: bd-app-store-notifications
+  cancel-in-progress: false
+
 jobs:
-  build:
-    name: Validate Project
+  notify:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check project files
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Firebase Admin
+        run: npm install firebase-admin
+
+      - name: Check apps and send notifications
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
-          echo "Checking project files..."
-          test -f index.html
-          echo "Project files checked successfully."
+          cat > notify.js <<'EOF'
+          const admin = require('firebase-admin');
+
+          async function main() {
+            const serviceAccount = JSON.parse(
+              process.env.FIREBASE_SERVICE_ACCOUNT
+            );
+
+            admin.initializeApp({
+              credential: admin.credential.cert(serviceAccount)
+            });
+
+            const db = admin.firestore();
+            const messaging = admin.messaging();
+
+            const appsSnapshot = await db.collection('apps').get();
+            const metaRef = db.collection('notification_state').doc('_meta');
+            const metaSnapshot = await metaRef.get();
+
+            // প্রথমবার: পুরোনো অ্যাপগুলোর তথ্য সংরক্ষণ, কোনো নোটিফিকেশন নয়।
+            if (!metaSnapshot.exists) {
+              const batch = db.batch();
+
+              appsSnapshot.forEach((appDoc) => {
+                const app = appDoc.data();
+                batch.set(
+                  db.collection('notification_state').doc(appDoc.id),
+                  {
+                    version: String(app.version || ''),
+                    initialized: true
+                  }
+                );
+              });
+
+              batch.set(metaRef, {
+                initialized: true,
+                createdAt: admin.firestore.FieldValue.serverTimestamp()
+              });
+
+              await batch.commit();
+              console.log('Initial app records saved. No old notifications sent.');
+              return;
+            }
+
+            const tokenSnapshot = await db.collection('push_tokens')
+              .where('enabled', '==', true)
+              .get();
+
+            const tokens = tokenSnapshot.docs
+              .map(doc => ({
+                id: doc.id,
+                token: doc.data().token
+              }))
+              .filter(item => typeof item.token === 'string' && item.token.length > 0);
+
+            const stateCollection = db.collection('notification_state');
+
+            for (const appDoc of appsSnapshot.docs) {
+              const app = appDoc.data();
+              const appId = appDoc.id;
+              const appName = String(
+                app.name || app.title || app.appName || 'নতুন অ্যাপ'
+              );
+              const version = String(app.version || '');
+
+              const stateRef = stateCollection.doc(appId);
+              const stateSnapshot = await stateRef.get();
+
+              let title;
+              let body;
+
+              if (!stateSnapshot.exists) {
+                title = 'নতুন অ্যাপ এসেছে: ' + appName;
+                body = 'BD App Store-এ নতুন অ্যাপ যুক্ত হয়েছে।';
+              } else {
+                const oldVersion = String(
+                  stateSnapshot.data().version || ''
+                );
+
+                if (oldVersion === version) {
+                  continue;
+                }
+
+                title = 'নতুন আপডেট: ' + appName;
+                body = 'অ্যাপটির নতুন ভার্সন ' + version + ' পাওয়া যাচ্ছে।';
+              }
+
+              if (tokens.length > 0) {
+                for (let i = 0; i < tokens.length; i += 500) {
+                  const chunk = tokens.slice(i, i + 500);
+
+                  const response = await messaging.sendEachForMulticast({
+                    tokens: chunk.map(item => item.token),
+                    notification: {
+                      title,
+                      body
+                    },
+                    data: {
+                      title,
+                      body,
+                      link: 'https://bd-app-store.github.io/.com/',
+                      tag: 'bd-app-' + appId + '-' + version
+                    },
+                    webpush: {
+                      notification: {
+                        icon: 'https://bd-app-store.github.io/.com/192.png',
+                        badge: 'https://bd-app-store.github.io/.com/192.png',
+                        tag: 'bd-app-' + appId + '-' + version,
+                        renotify: true
+                      }
+                    }
+                  });
+
+                  const invalidTokens = [];
+
+                  response.responses.forEach((result, index) => {
+                    if (
+                      !result.success &&
+                      result.error &&
+                      [
+                        'messaging/registration-token-not-registered',
+                        'messaging/invalid-registration-token'
+                      ].includes(result.error.code)
+                    ) {
+                      invalidTokens.push(chunk[index].id);
+                    }
+                  });
+
+                  for (const tokenId of invalidTokens) {
+                    await db.collection('push_tokens').doc(tokenId).delete();
+                  }
+
+                  console.log(
+                    'Sent:', title,
+                    'Success:', response.successCount,
+                    'Failed:', response.failureCount
+                  );
+                }
+              } else {
+                console.log('No active notification tokens:', appName);
+              }
+
+              await stateRef.set({
+                version,
+                initialized: true,
+                updatedAt: admin.firestore.FieldValue.serverTimestamp()
+              });
+            }
+
+            console.log('Notification check completed.');
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          EOF
+
+          node notify.js
+          
