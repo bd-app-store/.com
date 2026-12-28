@@ -13,20 +13,40 @@
   <meta property="og:title" content="BD App Store — Android Apps & Games">
   <meta property="og:description" content="বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।">
   <meta property="og:site_name" content="BD App Store">
-  <meta property="og:image" content="https://bd-app-store.github.io/.com/bd%20apps%20icon.png">
+  <meta property="og:url" content="https://bd-app-store.github.io/">
+  <meta property="og:image" content="https://bd-app-store.github.io/bd%20apps%20icon.png">
+  <meta property="og:image:alt" content="BD App Store app icon">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="BD App Store — Android Apps & Games">
+  <meta name="twitter:description" content="বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।">
+  <meta name="twitter:image" content="https://bd-app-store.github.io/bd%20apps%20icon.png">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#F1F5F9">
-  <link rel="canonical" href="">
-  <script>(function () {
-      var canonical = document.querySelector('link[rel="canonical"]');
-      if (canonical) canonical.href = location.origin + location.pathname;
-    })();</script>
+  <link rel="canonical" href="https://bd-app-store.github.io/">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./bd%20apps%20icon.png">
   <link rel="apple-touch-icon" href="./bd%20apps%20icon.png">
 
-  <script id="dynamic-jsonld" type="application/ld+json">{}</script>
+  <script id="dynamic-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "BD App Store",
+        "url": "https://bd-app-store.github.io/",
+        "logo": "https://bd-app-store.github.io/bd%20apps%20icon.png"
+      },
+      {
+        "@type": "WebSite",
+        "name": "BD App Store",
+        "url": "https://bd-app-store.github.io/",
+        "inLanguage": ["bn", "en"],
+        "description": "বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।"
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2428,6 +2448,15 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           <p id="bdlAsk">অ্যাকাউন্ট নেই?</p>
           <button type="button" id="bdlModeBtn" class="bdl-btn bdl-line" onclick="bdlToggleMode()">সাইন আপ করুন</button>
         </div>
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+          <div class="bdl-or">অ্যাডমিন লগইন</div>
+          <label for="loginEmail">অ্যাডমিন ইমেইল</label>
+          <div class="bdl-field"><input id="loginEmail" type="email" autocomplete="username" placeholder="ইমেইল লিখুন" required></div>
+          <label for="loginPassword">পাসওয়ার্ড</label>
+          <div class="bdl-field"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন" required></div>
+          <button type="submit" class="bdl-btn bdl-main">অ্যাডমিন লগইন</button>
+          <button type="button" onclick="resetAdminPassword()" style="background:none;border:0;color:#047857;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;align-self:center">পাসওয়ার্ড ভুলে গেছেন?</button>
+        </form>
       </div>
 
       <!-- Logged-in Profile Card -->
