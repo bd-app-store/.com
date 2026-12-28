@@ -3823,6 +3823,41 @@
       }
     }
 
+    // Build a Google Drive download URL using the currently authenticated
+    // Firebase user's email as Drive's account hint. This helps avoid the
+    // account picker when the same Google account has access to the file.
+    // The Drive file must still be shared as "Anyone with the link" for
+    // downloads that should not require a separate Google sign-in.
+    function resolveDownloadUrl(rawUrl, user = auth.currentUser || currentUser || null) {
+      const clean = sanitizeHttpUrl(rawUrl || '');
+      if (!clean) return '';
+      try {
+        const parsed = new URL(clean);
+        const isGoogleDrive = /(^|\.)drive\.google\.com$/i.test(parsed.hostname)
+          || /(^|\.)drive\.usercontent\.google\.com$/i.test(parsed.hostname);
+        if (!isGoogleDrive) return clean;
+
+        let fileId = '';
+        const pathParts = parsed.pathname.split('/').filter(Boolean);
+        const fileIndex = pathParts.indexOf('file');
+        if (fileIndex >= 0 && pathParts[fileIndex + 1] === 'd') {
+          fileId = pathParts[fileIndex + 2] || '';
+        }
+        if (!fileId) fileId = parsed.searchParams.get('id') || '';
+        if (!fileId) return clean;
+
+        const params = new URLSearchParams({
+          export: 'download',
+          id: fileId
+        });
+        const email = String(user?.email || '').trim();
+        if (email) params.set('authuser', email);
+        return `https://drive.usercontent.google.com/download?${params.toString()}`;
+      } catch {
+        return clean;
+      }
+    }
+
     function normalizeImageUrl(url = '') {
       const clean = sanitizeHttpUrl(url);
       if (!clean) return '';
@@ -4696,11 +4731,7 @@
     window.triggerPwaInstall = async () => {
       const rawDirectUrl = sanitizeHttpUrl(storeAppConfig.downloadUrl || '');
       if (rawDirectUrl) {
-        let finalUrl = rawDirectUrl;
-        const driveMatch = finalUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-        if (driveMatch && driveMatch[1]) {
-          finalUrl = `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
-        }
+        const finalUrl = resolveDownloadUrl(rawDirectUrl, auth.currentUser || currentUser);
         try {
           const link = document.createElement('a');
           link.href = finalUrl;
@@ -5273,10 +5304,8 @@
       if (!currentUser) { openInstallLoginModal(a); return; }
       if (getAppInstallStatus(a) === 'installed_latest') return showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info');
 
-      let url = sanitizeHttpUrl(a.downloadUrl);
+      let url = resolveDownloadUrl(a.downloadUrl, auth.currentUser || currentUser);
       if (!url) return showToast('এই অ্যাপের ডাউনলোড লিংক নেই', 'error');
-      const drive = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (drive) url = `https://drive.google.com/uc?export=download&id=${drive[1]}`;
       // Browsers block new tabs without a fresh tap (e.g. right after the login popup).
       if (navigator.userActivation && !navigator.userActivation.isActive) return showToast('ডাউনলোড শুরু করতে আবার ইনস্টল বাটনে চাপুন', 'info');
 
