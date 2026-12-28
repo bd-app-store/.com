@@ -4403,6 +4403,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         videoLayer.ontouchstart = (e) => e.stopPropagation();
         videoLayer.onended = null;
         videoLayer.onerror = null;
+        videoLayer.onloadeddata = null;
         delete videoLayer.dataset.failed;
         videoLayer.pause();
         videoLayer.muted = true;
@@ -4486,9 +4487,10 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         videoLayer.onvolumechange = syncSoundIcon;
         syncSoundIcon();
         videoLayer.onended = () => { if (heroSlideIndex === slides.indexOf(s)) restartHeroCarousel(); };
+        videoLayer.onloadeddata = () => syncHeroBannerPlayback();
         videoLayer.onerror = () => { console.error('Hero banner video could not be loaded:', s.videoUrl); videoLayer.dataset.failed='1'; showToast('ব্যানার ভিডিও লোড হয়নি—Direct MP4/WebM URL পরীক্ষা করুন','error'); restartHeroCarousel(); };
         // Playback and sound are controlled by banner visibility + active tab.
-        heroBannerManualMute = false;
+        heroBannerManualMute = true; // Always start silent; sound only after an explicit tap.
         clearInterval(heroCarouselTimer);
         requestAnimationFrame(() => syncHeroBannerPlayback());
       }
@@ -4532,9 +4534,20 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       }
       video.muted = heroBannerManualMute;
       video.play().catch(() => {
-        // Autoplay with sound may be blocked by the browser; the sound button remains available.
-        if (!video.muted) video.muted = true;
+        // Browser blocked playback: fall back to silent and retry once.
+        video.muted = true;
+        heroBannerManualMute = true;
+        video.play().catch(() => {});
       });
+    }
+
+    // Fully stop the banner video (no playback, no sound, no media notification).
+    function stopHeroBannerVideo() {
+      const video = document.getElementById('heroSlideVideo');
+      if (!video) return;
+      video.muted = true;
+      video.pause();
+      clearHeroMediaSession();
     }
 
     function initHeroBannerVisibility() {
@@ -4551,11 +4564,11 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         syncHeroBannerPlayback();
       }, { threshold: [0, 0.15, 0.35, 0.55, 0.75, 1] });
       heroBannerObserver.observe(wrapper);
-      document.addEventListener('visibilitychange', syncHeroBannerPlayback);
-      window.addEventListener('pagehide', () => {
-        const video = document.getElementById('heroSlideVideo');
-        if (video) { video.muted = true; video.pause(); }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopHeroBannerVideo();
+        else syncHeroBannerPlayback();
       });
+      window.addEventListener('pagehide', stopHeroBannerVideo);
     }
 
     function initHeroSwipe() {
