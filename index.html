@@ -2528,6 +2528,21 @@
         <div id="downloadHistoryList" class="space-y-2 text-xs text-slate-400"></div>
       </div>
 
+      <!-- Push Notification Controls -->
+      <div class="glass-card rounded-2xl p-4 border border-blue-500/20 space-y-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold">নতুন অ্যাপ ও আপডেটের নোটিফিকেশন</p>
+            <p class="text-[11px] text-slate-400">নতুন অ্যাপ প্রকাশ বা ভার্সন আপডেট হলে ফোনে খবর পাবেন।</p>
+          </div>
+        </div>
+        <button type="button" id="bdPushEnableBtn" onclick="toggleBDPushNotifications()" class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 px-4 transition disabled:opacity-60">নোটিফিকেশন চালু করুন</button>
+        <p class="text-[10px] text-slate-400 text-center">চালু করতে Google লগইন ও ফোনের Notification permission প্রয়োজন।</p>
+      </div>
+
       <!-- Quick Tools -->
       <div class="space-y-2">
         <p class="section-label text-slate-400 px-1">কুইক টুলস</p>
@@ -3629,6 +3644,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, where, getDocs, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBPdpyMW6j04oNk2ZMooZxpq9RsLxM8MII",
@@ -3643,8 +3659,108 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    // ==================== BD APP STORE PUSH NOTIFICATIONS ====================
+    // Public Web Push VAPID key supplied from this Firebase project's Cloud Messaging settings.
+    const BD_PUSH_VAPID_KEY = "BMj6G-C6XwaVhF5h6FN4ggqCJ1d0MabkMBC4Jx4F5HWAuivMJlBzQNIQ1bxEuWlVi95UvCFTRNtQQMMXhi2qiWc";
+    let bdPushMessaging = null;
+    let bdPushSwRegistration = null;
+    let bdPushForegroundBound = false;
+
+    function bdPushDeviceId() {
+      let id = localStorage.getItem('bd_push_device_id');
+      if (!id) {
+        id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ('d' + Date.now().toString(36) + Math.random().toString(36).slice(2));
+        localStorage.setItem('bd_push_device_id', id);
+      }
+      return id;
+    }
+
+    async function bdGetPushMessaging() {
+      if (!('serviceWorker' in navigator) || !('Notification' in window)) {
+        throw new Error('এই ব্রাউজারে Push Notification সমর্থিত নয়।');
+      }
+      if (!window.isSecureContext) throw new Error('নোটিফিকেশনের জন্য HTTPS ওয়েবসাইট প্রয়োজন।');
+      if (!await isSupported()) throw new Error('এই ব্রাউজার Firebase Push Notification সমর্থন করে না।');
+      if (!bdPushMessaging) bdPushMessaging = getMessaging(app);
+      if (!bdPushSwRegistration) {
+        bdPushSwRegistration = await navigator.serviceWorker.register('./sw.js');
+        await navigator.serviceWorker.ready;
+      }
+      if (!bdPushForegroundBound) {
+        bdPushForegroundBound = true;
+        onMessage(bdPushMessaging, (payload) => {
+          const title = payload?.notification?.title || payload?.data?.title || 'BD App Store';
+          const body = payload?.notification?.body || payload?.data?.body || 'স্টোরে নতুন আপডেট এসেছে।';
+          showToast(`${title}: ${body}`, 'info');
+        });
+      }
+      return bdPushMessaging;
+    }
+
+    window.enableBDPushNotifications = async function () {
+      const btn = document.getElementById('bdPushEnableBtn');
+      if (!auth.currentUser) {
+        showToast('নোটিফিকেশন চালু করতে আগে Google দিয়ে লগইন করুন।', 'info');
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'চালু হচ্ছে...'; }
+      try {
+        const messaging = await bdGetPushMessaging();
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') throw new Error(permission === 'denied' ? 'আপনি নোটিফিকেশনের অনুমতি বন্ধ রেখেছেন। ফোনের Site settings থেকে অনুমতি দিন।' : 'নোটিফিকেশনের অনুমতি দেওয়া হয়নি।');
+        const token = await getToken(messaging, { vapidKey: BD_PUSH_VAPID_KEY, serviceWorkerRegistration: bdPushSwRegistration });
+        if (!token) throw new Error('FCM টোকেন তৈরি হয়নি। আবার চেষ্টা করুন।');
+        const deviceId = bdPushDeviceId();
+        const tokenDocId = `${auth.currentUser.uid}_${deviceId}`.replace(/[^a-zA-Z0-9_-]/g, '_');
+        await setDoc(doc(db, 'push_tokens', tokenDocId), {
+          uid: auth.currentUser.uid,
+          token,
+          platform: /Android/i.test(navigator.userAgent) ? 'android' : 'web',
+          enabled: true,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        localStorage.setItem('bd_push_enabled', '1');
+        if (btn) { btn.textContent = '✓ নোটিফিকেশন চালু আছে'; btn.classList.add('opacity-80'); }
+        showToast('নোটিফিকেশন সফলভাবে চালু হয়েছে!', 'success');
+      } catch (err) {
+        console.error('BD Push enable error:', err);
+        showToast(err?.message || 'নোটিফিকেশন চালু করা যায়নি।', 'error');
+        if (btn) btn.textContent = 'নোটিফিকেশন চালু করুন';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    };
+
+    window.disableBDPushNotifications = async function () {
+      const btn = document.getElementById('bdPushEnableBtn');
+      try {
+        if (auth.currentUser) {
+          const deviceId = bdPushDeviceId();
+          const tokenDocId = `${auth.currentUser.uid}_${deviceId}`.replace(/[^a-zA-Z0-9_-]/g, '_');
+          await deleteDoc(doc(db, 'push_tokens', tokenDocId));
+        }
+        localStorage.removeItem('bd_push_enabled');
+        if (btn) btn.textContent = 'নোটিফিকেশন চালু করুন';
+        showToast('এই ডিভাইসে নোটিফিকেশন বন্ধ করা হয়েছে।', 'success');
+      } catch (err) {
+        console.error('BD Push disable error:', err);
+        showToast('নোটিফিকেশন বন্ধ করতে সমস্যা হয়েছে।', 'error');
+      }
+    };
+
+    window.toggleBDPushNotifications = async function () {
+      if (localStorage.getItem('bd_push_enabled') === '1') return window.disableBDPushNotifications();
+      return window.enableBDPushNotifications();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('bdPushEnableBtn');
+      if (btn && localStorage.getItem('bd_push_enabled') === '1') btn.textContent = '✓ নোটিফিকেশন চালু আছে';
+    });
 
     // Wait for persistence before starting or resolving any OAuth operation.
     // This avoids racing getRedirectResult/sign-in against persistence setup.
