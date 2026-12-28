@@ -5069,11 +5069,11 @@
     }
 
     async function refreshMySubmissionsStatus() {
-      if (!mySubmissions.length) return;
+      if (!mySubmissions.length || !currentUser?.uid) return;
       try {
         const trxList = mySubmissions.map(s => s.trxId).filter(Boolean).slice(0, 10);
         if (!trxList.length) return;
-        const snap = await getDocs(query(collection(db, 'app_submissions'), where('trxId', 'in', trxList)));
+        const snap = await getDocs(query(collection(db, 'app_submissions'), where('ownerUid', '==', currentUser.uid)));
         const statusMap = {};
         snap.docs.forEach(d => { const data = d.data(); if (data.trxId) statusMap[String(data.trxId).toUpperCase()] = data.status || 'pending'; });
         let changed = false;
@@ -5669,16 +5669,18 @@
       const mode = document.getElementById('sMode').value;
       const btn = document.getElementById('submitPublicBtn');
       if (!btn) return;
+      if (!currentUser?.uid) return showToast('অ্যাপ সাবমিট করতে আগে লগইন করুন', 'info');
       btn.disabled = true; btn.textContent = 'সাবমিট হচ্ছে...';
       try {
         const trxId = document.getElementById('sTrxId').value.trim().toUpperCase();
-        if (!trxId || trxId.length < 5) { showToast('সঠিক TrxID লিখুন', 'error'); return; }
+        if (!/^[A-Z0-9]{5,40}$/.test(trxId)) { showToast('সঠিক TrxID লিখুন (শুধু ইংরেজি অক্ষর ও সংখ্যা)', 'error'); return; }
         if (!/^01[3-9]\d{8}$/.test(document.getElementById('sSender').value.trim())) { showToast('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (ইংরেজি সংখ্যায়)', 'error'); return; }
         const downloadUrl = mode === 'self' ? sanitizeHttpUrl(document.getElementById('sDownloadUrl').value.trim()) : '';
         if (mode === 'self' && !downloadUrl) { showToast('সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন', 'error'); return; }
         const name = mode === 'self' ? document.getElementById('sName').value.trim() : `অ্যাডমিন সহায়তা (${document.getElementById('sDevName').value.trim()})`;
         if (!name || !document.getElementById('sDevName').value.trim()) { showToast('অ্যাপের নাম ও ডেভেলপারের নাম পূরণ করুন', 'error'); return; }
         const submissionData = {
+          ownerUid: currentUser.uid,
           mode, devName: document.getElementById('sDevName').value.trim(), payMethod: selectedPayMethod, amount: PAYMENT_CONFIG.fee,
           sender: document.getElementById('sSender').value.trim(), trxId, name,
           category: mode === 'self' ? document.getElementById('sCategory').value : 'টুলস',
@@ -5689,24 +5691,26 @@
           screenshots: mode === 'self' ? document.getElementById('sScreenshots').value.split(',').map(s => sanitizeHttpUrl(s.trim())).filter(Boolean) : [],
           description: document.getElementById('sDesc').value.trim(), status: 'pending', createdAt: serverTimestamp()
         };
-        // Deterministic document ID + transaction prevents two simultaneous submissions
-        // with the same TrxID from creating separate records.
-        const trxDocId = 'trx_' + encodeURIComponent(trxId).replace(/%/g, '_');
-        const submissionRef = doc(db, 'app_submissions', trxDocId);
-        const legacyMatches = await getDocs(query(collection(db, 'app_submissions'), where('trxId', '==', trxId)));
-        if (!legacyMatches.empty) throw new Error('DUPLICATE_TRX');
-        await runTransaction(db, async (tx) => {
-          const ownDoc = await tx.get(submissionRef);
-          if (ownDoc.exists()) throw new Error('DUPLICATE_TRX');
-          tx.set(submissionRef, submissionData);
-        });
+        const d = submissionData;
+        if (d.devName.length > 200 || d.name.length > 300 || d.version.length > 50 || d.size.length > 50 || d.icon.length > 2000 || d.downloadUrl.length > 2000 || d.screenshots.length > 20 || d.description.length > 5000) {
+          showToast('কোনো ঘরে লেখা বা স্ক্রিনশট বেশি হয়ে গেছে। ছোট করে দিন।', 'error'); return;
+        }
+        // Document ID is based on TrxID: the rules allow only admins to overwrite an existing one.
+        const submissionRef = doc(db, 'app_submissions', 'trx_' + trxId);
+        if (isAdminUser(currentUser)) {
+          let exists = false;
+          try { exists = (await getDoc(submissionRef)).exists(); } catch {}
+          if (exists) throw new Error('DUPLICATE_TRX');
+        }
+        await setDoc(submissionRef, submissionData);
         mySubmissions = [{ name, trxId, status: 'pending', time: new Date().toLocaleDateString('bn-BD') }, ...mySubmissions].slice(0, 10);
         localStorage.setItem('bd_app_store_my_subs', JSON.stringify(mySubmissions)); renderMySubmissions();
         document.getElementById('publicSubmitForm').reset(); window.toggleSubmitMode('self');
         showToast('সাবমিশন সফল! অ্যাডমিন যাচাই করে লাইভ করবেন।', 'success');
       } catch (err) {
         if (err?.message === 'DUPLICATE_TRX') showToast('এই TrxID টি ইতিমধ্যেই ব্যবহার করা হয়েছে!', 'error');
-        else { console.error('Submission error:', err); showToast('সাবমিট করা যায়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); }
+        else if (err?.code === 'permission-denied') { console.error('Submission denied:', err); showToast('সাবমিট করা যায়নি। এই TrxID আগে ব্যবহার হয়ে থাকতে পারে।', 'error'); }
+        else { console.error('Submission error:', err); showToast('সাবমিট করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।', 'error'); }
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<span class="text-white/60 line-through text-xs font-mono">৳5,000</span><span class="text-sm font-extrabold font-mono">৳2,000</span><span class="text-xs sm:text-sm">পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন</span>`;
@@ -6684,14 +6688,15 @@
       const a = allApps.find(x => x.id === id);
       if (!a) return;
       if (Date.now() - lastReportTs < 60000) return showToast('এক মিনিট পর আবার রিপোর্ট করুন', 'info');
+      if (!currentUser?.email) return showToast('রিপোর্ট করতে আগে লগইন করুন', 'info');
       const reason = await askReportReason(a.name);
       if (!reason || !reason.trim()) return;
       try {
         await addDoc(collection(db, 'app_reports'), {
           appId: a.id,
-          appName: a.name || 'App',
+          appName: String(a.name || 'App').slice(0, 300),
           reason: reason.trim(),
-          reporter: currentUser?.email || 'Guest',
+          reporter: currentUser.email,
           createdAt: serverTimestamp()
         });
         lastReportTs = Date.now();
