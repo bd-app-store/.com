@@ -1828,6 +1828,92 @@
     }
   </style>
 
+  <style id="bd-profile-redesign">
+    #view-profile, #profileSheet, #profileHeaderBar { --pf-card:#111a2e; --pf-ink:#f1f5f9; --pf-sub:#94a3b8; --pf-line:rgba(255,255,255,.08); --pf-soft:#1a2540; --pf-accent:#93b4ff; }
+    html.light #view-profile, html.light #profileSheet, html.light #profileHeaderBar { --pf-card:#fff; --pf-ink:#0f172a; --pf-sub:#64748b; --pf-line:#e8edf5; --pf-soft:#eef3fd; --pf-accent:#1e3a9f; }
+    #view-profile:not(.hidden) { display:flex; flex-direction:column; gap:12px; }
+    #view-profile svg { width:18px; height:18px; flex:none; }
+    .pf-card { background:var(--pf-card); border:1px solid var(--pf-line); border-radius:18px; overflow:hidden; box-shadow:0 2px 10px rgba(15,23,42,.05); }
+    #view-profile .pf-cover { position:relative; height:112px; }
+    #view-profile .pf-cover-btn { position:absolute; top:10px; right:10px; display:flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; background:rgba(2,6,23,.75); color:#fff; font-size:11px; font-weight:700; }
+    #view-profile .pf-cover-btn svg { width:12px; height:12px; }
+    .pf-body { padding:0 14px 14px; }
+    .pf-head { display:flex; gap:12px; align-items:flex-start; }
+    #view-profile .pf-avatar { flex:none; width:88px; height:88px; margin-top:-22px; padding:3px; border-radius:50%; background:var(--pf-card); border:3px solid #2050c8; position:relative; z-index:2; }
+    #view-profile #profilePhoto { width:100%; height:100%; border-radius:50% !important; object-fit:cover; }
+    .pf-id { min-width:0; flex:1; padding-top:9px; }
+    .pf-id h3 { font-size:17px; font-weight:800; color:var(--pf-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pf-id p { font-size:11.5px; color:var(--pf-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #view-profile #profileRoleBadge:not(.hidden) { display:inline-block; margin-top:5px; padding:2px 9px; border-radius:999px; background:rgba(245,158,11,.14); color:#c2710c; font-size:10px; font-weight:700; }
+    #profileBio { margin-top:10px; font-size:12px; color:var(--pf-sub); white-space:pre-line; overflow-wrap:anywhere; }
+    .pf-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+    .pf-stats > * { display:flex; flex-direction:column; align-items:center; padding:10px 4px; border-radius:12px; background:var(--pf-soft); }
+    .pf-stats b { font-size:17px; font-weight:800; color:var(--pf-ink); line-height:1.3; }
+    .pf-stats small { font-size:10.5px; color:var(--pf-sub); font-weight:600; }
+    .pf-actions { display:flex; gap:10px; margin-top:14px; }
+    .pf-actions button { flex:1; padding:10px 6px; border-radius:11px; font-size:12px; font-weight:800; }
+    .pf-actions button.hidden { display:none; }
+    #view-profile .pf-btn-line { border:1px solid var(--pf-line); color:var(--pf-accent); }
+    #view-profile .pf-btn-solid { background:#1b3796; color:#fff; }
+    .pf-tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .pf-tiles button { display:flex; flex-direction:column; align-items:center; gap:7px; padding:12px 2px 9px; border-radius:15px; background:var(--pf-card); border:1px solid var(--pf-line); }
+    .pf-tiles small { font-size:10.5px; font-weight:700; color:var(--pf-ink); }
+    #view-profile .pf-ico { display:flex; flex:none; align-items:center; justify-content:center; width:38px; height:38px; border-radius:11px; color:#fff; }
+    .c-blue { background:#1750d6; } .c-green { background:#078655; } .c-purple { background:#6d22d9; } .c-pink { background:#c40f55; } .c-orange { background:#e8670a; } .c-teal { background:#0b7490; }
+    .c-orange:is(#downloadHistoryList *) { background:#c65309; }
+    .pf-update { display:flex; align-items:center; gap:11px; padding:13px; border-radius:17px; background:linear-gradient(105deg,#2458d8,#1c3fb4); }
+    #view-profile .pf-update-ico { display:flex; flex:none; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:#fff; color:#1c46bd; }
+    #view-profile .pf-update .pf-txt b { color:#fff; }
+    #view-profile .pf-update .pf-txt small { color:#dbe6ff; }
+    #view-profile .pf-update button { flex:none; padding:8px 13px; border-radius:10px; background:#fff; color:#1b3796; font-size:11.5px; font-weight:800; }
+    .pf-txt { display:flex; flex-direction:column; flex:1; min-width:0; text-align:left; }
+    .pf-txt b { font-size:13px; font-weight:800; color:var(--pf-ink); line-height:1.4; }
+    .pf-txt small { font-size:11px; color:var(--pf-sub); line-height:1.4; }
+    .pf-label { display:flex; justify-content:space-between; align-items:center; margin:4px 2px -4px; font-size:12px; font-weight:800; color:var(--pf-sub); }
+    .pf-label button { font-size:10.5px; color:var(--pf-sub); }
+    .pf-row { display:flex; width:100%; align-items:center; gap:12px; padding:11px 13px; }
+    .pf-list > * + * { border-top:1px solid var(--pf-line); }
+    .pf-chev { color:var(--pf-sub); opacity:.7; }
+    #view-profile .pf-chev svg { width:15px; height:15px; }
+    .pf-done { flex:none; font-size:10.5px; font-weight:700; color:#059669; }
+    .pf-seg { display:flex; flex:none; padding:3px; border-radius:11px; background:var(--pf-soft); }
+    #view-profile .pf-seg button { padding:5px 13px; border-radius:8px; font-size:11px; font-weight:800; color:var(--pf-sub); }
+    html:not(.light) #view-profile .pf-seg button[data-mode="dark"], html.light #view-profile .pf-seg button[data-mode="light"] { background:var(--pf-card); color:var(--pf-ink); box-shadow:0 1px 5px rgba(15,23,42,.18); }
+    #view-profile .pf-pill { flex:none; padding:7px 12px; border-radius:10px; border:1px solid var(--pf-line); background:var(--pf-soft); color:var(--pf-accent); font-size:11.5px; font-weight:800; }
+    #view-profile .pf-logout { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px; border-radius:13px; background:rgba(239,68,68,.13); border:1px solid rgba(239,68,68,.22); color:#dc2626; font-size:13px; font-weight:800; }
+    #view-profile .pf-logout.hidden, #view-profile .pf-admin-link.hidden { display:none; }
+    .pf-admin-link { font-size:11px; color:var(--pf-sub); text-decoration:underline; }
+    .pf-version { text-align:center; font-size:10px; color:var(--pf-sub); }
+    .pf-empty { padding:18px 12px; text-align:center; font-size:12px; color:var(--pf-sub); }
+    .pf-empty button { margin-top:5px; font-weight:800; color:var(--pf-accent); }
+
+    #profileHeaderBar { display:none; max-width:32rem; margin:0 auto; padding:11px 16px; align-items:center; gap:10px; }
+    body.tab-profile header > #profileHeaderBar { display:flex; }
+    body.tab-profile header > div:not(#profileHeaderBar) { display:none !important; }
+    .pf-logo, .pf-logo img { width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none; }
+    .pf-bell { position:relative; display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:12px; background:var(--pf-soft); color:var(--pf-accent); }
+    .pf-bell svg { width:19px; height:19px; }
+    .pf-bell i { position:absolute; top:8px; right:9px; width:7px; height:7px; border-radius:50%; background:#ef4444; }
+
+    /* Full-width bottom bar with labels */
+    body nav:has(> #bottomNavGrid) { left:0; right:0; bottom:0; }
+    body #bottomNavGrid#bottomNavGrid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; max-width:32rem; height:auto !important; border-radius:0; border-width:1px 0 0; padding:5px 6px calc(5px + env(safe-area-inset-bottom)) !important; }
+    body #bottomNavGrid#bottomNavGrid > button.nav-btn { flex-direction:column; gap:2px; height:52px !important; min-height:52px !important; }
+    body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg { width:21px !important; height:21px !important; min-width:21px !important; min-height:21px !important; flex:0 0 21px !important; }
+    body #bottomNavGrid#bottomNavGrid > button.nav-btn > span { display:block; font-size:10px; font-weight:700; line-height:1.3; }
+    body #bottomNavGrid#bottomNavGrid > #adminNavBtn { display:none !important; }
+    body #bottomNavGrid .nav-btn.text-blue-500 { background:rgba(59,130,246,.13); }
+    body #bottomNavGrid .nav-btn::after { display:none !important; }
+
+    #profileSheet { position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; }
+    #profileSheet.hidden { display:none; }
+    .pf-sheet-bg { position:absolute; inset:0; background:rgba(2,6,23,.65); }
+    .pf-sheet { position:relative; width:100%; max-width:32rem; max-height:80vh; overflow-y:auto; padding:16px 16px calc(20px + env(safe-area-inset-bottom)); border-radius:22px 22px 0 0; background:var(--pf-card); color:var(--pf-ink); }
+    .pf-sheet-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:800; }
+    .pf-sheet-head button { width:32px; height:32px; border-radius:10px; background:var(--pf-soft); }
+    .pf-sheet-item { display:block; width:100%; text-align:left; margin-top:8px; padding:12px; border-radius:12px; background:var(--pf-soft); font-size:13px; font-weight:700; overflow-wrap:anywhere; }
+    .pf-sheet-item p { margin-top:5px; font-size:12px; font-weight:500; color:var(--pf-sub); }
+  </style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -1944,6 +2030,11 @@
 
   <!-- TOP STICKY HEADER -->
   <header class="fixed top-0 left-0 right-0 z-40 glass border-b">
+    <div id="profileHeaderBar">
+      <button type="button" onclick="switchTab('store')" class="pf-logo" aria-label="BD App Store Home"><img src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" alt="BD App Store"></button>
+      <span class="pf-txt"><b>আমার অ্যাকাউন্ট</b><small>BD App Store</small></span>
+      <button type="button" class="pf-bell" onclick="toggleBDPushNotifications()" aria-label="নোটিফিকেশন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button>
+    </div>
     <div class="max-w-lg mx-auto px-4 pt-3 pb-2.5">
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="switchTab('store')" class="flex items-center gap-2 shrink-0 focus:outline-none group" aria-label="BD App Store Home">
@@ -2368,21 +2459,8 @@
     </section>
 
     <!-- TAB 4: PRO PROFILE & SETTINGS -->
-    <section id="view-profile" class="hidden space-y-4">
-      <!-- Top Section Header -->
-      <div class="flex items-center justify-between px-0.5">
-        <div>
-          <h2 class="text-base font-extrabold flex items-center gap-2">
-            <span class="w-1.5 h-4 bg-gradient-to-b from-blue-500 to-emerald-500 rounded-full inline-block"></span>
-            প্রোফাইল ও সেটিংস
-          </h2>
-          <p class="text-[11px] text-slate-400 pl-3.5">অ্যাকাউন্ট, ডাউনলোড এবং অ্যাপ প্রিফারেন্স</p>
-        </div>
-        <span id="networkStatusBadge" class="inline-flex items-center gap-1.5 text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 px-2.5 py-1 rounded-full transition-colors">
-          <span id="networkStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="networkStatusText">Online</span>
-        </span>
-      </div>
+    <section id="view-profile" class="hidden">
+      <div class="hidden"><span id="networkStatusBadge"><span id="networkStatusDot"></span><span id="networkStatusText">Online</span></span></div>
 
       <!-- Guest Login Card -->
       <div id="profileGuestCard" class="glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/15">
@@ -2427,240 +2505,104 @@
         </div>
       </div>
 
-      <!-- Logged-in Smart Pro Profile Card -->
-      <div id="profileUserCard" class="hidden glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/20">
-        <div id="profileCardBanner" class="h-24 bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 bg-cover bg-center relative overflow-hidden">
-          <div class="absolute -left-6 -bottom-10 w-32 h-32 rounded-full bg-emerald-400/20 blur-2xl"></div>
-          <div class="absolute right-12 -top-8 w-28 h-28 rounded-full bg-cyan-300/20 blur-2xl"></div>
-          <div class="profile-active-badge absolute left-4 top-3 inline-flex items-center gap-1.5 bg-slate-950/88 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-300/55 shadow-sm">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-            <span class="text-white">সক্রিয় অ্যাকাউন্ট</span>
+      <!-- Logged-in Profile Card -->
+      <div id="profileUserCard" class="hidden pf-card">
+        <div id="profileCardBanner" class="pf-cover bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 bg-cover bg-center">
+          <button type="button" onclick="openEditProfileModal()" class="pf-cover-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>এডিট কভার</span></button>
+        </div>
+        <div class="pf-body">
+          <div class="pf-head">
+            <button type="button" class="pf-avatar" onclick="openEditProfileModal()" aria-label="প্রোফাইল ছবি পরিবর্তন করুন"><img id="profilePhoto" src="" alt="Profile"></button>
+            <div class="pf-id">
+              <h3 id="profileName">User</h3>
+              <p id="profileEmail">email@example.com</p>
+              <span id="profileRoleBadge" class="hidden">👑 অ্যাডমিনিস্ট্রেটর</span>
+            </div>
           </div>
-          <button type="button" onclick="openEditProfileModal()" class="profile-edit-pill absolute right-3.5 top-3 px-3 py-1 rounded-full bg-slate-950/88 hover:bg-slate-900 text-white text-[10px] font-bold backdrop-blur-md border border-white/35 shadow-sm flex items-center gap-1.5 transition active:scale-95">
-            <svg class="w-3 h-3 stroke-current text-white" viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            <span class="text-white">এডিট</span>
+          <p id="profileBio" class="hidden"></p>
+          <div class="pf-stats">
+            <button type="button" onclick="switchTab('saved')"><b id="profileStatSaved">0</b><small>সেভড</small></button>
+            <div><b id="profileStatDl">0</b><small>ডাউনলোড</small></div>
+            <button type="button" onclick="syncInstalledAppsStatus(true)"><b id="profileStatInstalled">0</b><small>ইনস্টল</small></button>
+          </div>
+          <div class="pf-actions">
+            <button type="button" onclick="openEditProfileModal()" class="pf-btn-line">প্রোফাইল এডিট</button>
+            <button type="button" id="profileAdminQuickBtn" onclick="switchTab('admin')" class="hidden pf-btn-solid">অ্যাডমিন প্যানেল →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-tiles">
+        <button type="button" onclick="switchTab('saved')"><span class="pf-ico c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><small>সেভ অ্যাপ</small></button>
+        <button type="button" onclick="switchTab('submit')"><span class="pf-ico c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><small>অ্যাপ আপলোড</small></button>
+        <button type="button" onclick="shareStore()"><span class="pf-ico c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><small>শেয়ার করুন</small></button>
+        <button type="button" onclick="openPwaInstallPopup()"><span class="pf-ico c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span><small>ইনস্টল অ্যাপ</small></button>
+      </div>
+
+      <div class="pf-update">
+        <span class="pf-update-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></span>
+        <span class="pf-txt"><b>অ্যাপ আপডেট দেখুন</b><small>নতুন আপডেট আছে কিনা যাচাই করুন</small></span>
+        <button type="button" onclick="syncInstalledAppsStatus(true)">চেক করুন</button>
+      </div>
+
+      <div class="pf-label"><span>সাম্প্রতিক ডাউনলোড</span><button type="button" onclick="clearDownloadHistory()">মুছুন</button></div>
+      <div id="downloadHistoryList" class="pf-card pf-list"></div>
+
+      <div class="pf-label">আমার কার্যক্রম</div>
+      <div class="pf-card pf-list">
+          <button type="button" onclick="openMySubmissions()" class="pf-row">
+            <span class="pf-ico c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span class="pf-txt"><b>আমার সাবমিশন</b><small>আপলোড ও যাচাই স্ট্যাটাস</small></span>
+            <span class="pf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
-        </div>
-
-        <div class="px-5 pb-5 pt-3 space-y-4 relative z-10">
-          <div class="flex items-start gap-3.5">
-            <div class="relative shrink-0 pro-avatar-ring -mt-14">
-              <img id="profilePhoto" src="" class="w-[76px] h-[76px] rounded-[17px] object-cover border-2 border-white dark:border-[#0F172A] bg-slate-800 shadow-lg" alt="Profile">
-              <button type="button" onclick="openEditProfileModal()" title="ছবি পরিবর্তন করুন" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-blue-600 text-white border-2 border-white dark:border-[#0F172A] shadow-md flex items-center justify-center active:scale-90 transition">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              </button>
-            </div>
-            <div class="flex-1 min-w-0 pb-1">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="shrink-0 inline-flex items-center justify-center text-blue-500" title="ভেরিফায়েড অ্যাকাউন্ট" aria-label="ভেরিফায়েড">
-                  <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2l2.4 1.8 3-.2 1.2 2.8 2.8 1.2-.2 3L23 12l-1.8 2.4.2 3-2.8 1.2-1.2 2.8-3-.2L12 23l-2.4-1.8-3 .2-1.2-2.8-2.8-1.2.2-3L1 12l1.8-2.4-.2-3 2.8-1.2 1.2-2.8 3 .2L12 2zm-1.1 13.6l5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3z"/>
-                  </svg>
-                </span>
-                <h3 id="profileName" class="text-base sm:text-lg font-extrabold truncate leading-tight">User</h3>
-              </div>
-              <p id="profileEmail" class="text-xs text-slate-400 truncate mt-1">email@example.com</p>
-            </div>
-          </div>
-
-          <!-- Bio Row (Replaces "ভেরিফায়েড" text — populated from Edit Profile) -->
-          <div class="space-y-2 pt-1">
-            <p id="profileBio" class="hidden text-xs text-slate-300 leading-relaxed whitespace-pre-line break-words"></p>
-            <span id="profileRoleBadge" class="hidden inline-flex items-center gap-1 text-[10px] font-bold bg-amber-500/15 text-amber-500 border border-amber-500/25 px-2.5 py-1 rounded-full">👑 অ্যাডমিন</span>
-          </div>
-
-          <!-- Primary Profile Actions -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="openEditProfileModal()" class="py-2.5 rounded-xl bg-blue-500/15 text-blue-500 border border-blue-500/25 text-xs font-bold active:scale-[0.98] transition flex items-center justify-center gap-1.5">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              প্রোফাইল এডিট
-            </button>
-            <button type="button" id="profileLogoutBtn" onclick="openLogoutConfirmModal()" class="py-2.5 rounded-xl bg-red-500/15 text-red-500 border border-red-500/25 text-xs font-bold active:scale-[0.98] transition flex items-center justify-center gap-1.5">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-              লগআউট
-            </button>
-          </div>
-
-          <!-- Admin Quick Jump (Shown only for Admins) -->
-          <button type="button" id="profileAdminQuickBtn" onclick="switchTab('admin')" class="hidden w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            অ্যাডমিন কন্ট্রোল সেন্টারে যান →
+          <button type="button" onclick="openProfileSheet('reviews')" class="pf-row">
+            <span class="pf-ico c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+            <span class="pf-txt"><b>আমার রিভিউ</b><small>রিভিউ ও রেটিং দেখুন</small></span>
+            <span class="pf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
-        </div>
       </div>
 
-      <!-- Profile Quick Stats -->
-      <div class="grid grid-cols-3 gap-2.5">
-        <button type="button" onclick="switchTab('saved')" class="glass-card pro-stat-tile rounded-2xl p-3.5 text-center space-y-1.5 active:scale-95 transition">
-          <div class="w-9 h-9 mx-auto rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+      <div class="pf-label">পছন্দ ও সেটিংস</div>
+      <div class="pf-card pf-list">
+          <div class="pf-row">
+            <span class="pf-ico c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+            <span class="pf-txt"><b>থিম</b><small>লাইট বা ডার্ক থিম</small></span>
+            <span class="pf-seg"><button type="button" data-mode="light" onclick="setThemeMode('light')">লাইট</button><button type="button" data-mode="dark" onclick="setThemeMode('dark')">ডার্ক</button></span>
           </div>
-          <div id="profileStatSaved" class="text-lg font-extrabold leading-none">0</div>
-          <div class="text-[10px] font-semibold text-slate-400">সেভড অ্যাপ</div>
-        </button>
-        <div class="glass-card pro-stat-tile rounded-2xl p-3.5 text-center space-y-1.5">
-          <div class="w-9 h-9 mx-auto rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <div class="pf-row">
+            <span class="pf-ico c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
+            <span class="pf-txt"><b>নোটিফিকেশন</b><small>নতুন আপডেট ও খবর</small></span>
+            <button type="button" id="bdPushEnableBtn" onclick="toggleBDPushNotifications()" class="pf-pill">চালু করুন</button>
           </div>
-          <div id="profileStatDl" class="text-lg font-extrabold leading-none">0</div>
-          <div class="text-[10px] font-semibold text-slate-400">ডাউনলোড</div>
-        </div>
-        <button type="button" onclick="syncInstalledAppsStatus(true)" class="glass-card pro-stat-tile rounded-2xl p-3.5 text-center space-y-1.5 active:scale-95 transition">
-          <div class="w-9 h-9 mx-auto rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <div id="profileStatInstalled" class="text-lg font-extrabold leading-none">0</div>
-          <div class="text-[10px] font-semibold text-slate-400">ইনস্টলকৃত</div>
-        </button>
+          <button type="button" onclick="openProSettingsModal()" class="pf-row">
+            <span class="pf-ico c-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+            <span class="pf-txt"><b>মাস্টার সেটিংস</b><small>অটো-আপডেট ও কনফিগারেশন</small></span>
+            <span class="pf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
       </div>
 
-      <!-- Recent Downloads -->
-      <div class="glass-card rounded-3xl p-4 space-y-3 border border-white/10">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold flex items-center gap-2">
-            <span class="w-7 h-7 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            </span>
-            সাম্প্রতিক ডাউনলোড
-          </h3>
-          <button type="button" onclick="clearDownloadHistory()" class="text-[11px] font-semibold text-slate-400 hover:text-red-500 transition">মুছুন</button>
-        </div>
-        <div id="downloadHistoryList" class="space-y-2 text-xs text-slate-400"></div>
+      <div class="pf-label">সাহায্য ও তথ্য</div>
+      <div class="pf-card pf-list">
+          <button type="button" onclick="openProfileSheet('help')" class="pf-row">
+            <span class="pf-ico c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17.5h.01"/></svg></span>
+            <span class="pf-txt"><b>সাহায্য কেন্দ্র</b><small>সাধারণ প্রশ্ন ও গাইডলাইন</small></span>
+            <span class="pf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+          <button type="button" onclick="openProfileSheet('contact')" class="pf-row">
+            <span class="pf-ico c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <span class="pf-txt"><b>যোগাযোগ</b><small>WhatsApp, ইমেইল, ইত্যাদি</small></span>
+            <span class="pf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+          <button type="button" onclick="openProfileSheet('legal')" class="pf-row">
+            <span class="pf-ico c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span class="pf-txt"><b>প্রাইভেসি ও শর্তাবলী</b><small>Privacy, DMCA, Terms</small></span>
+            <span class="pf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
       </div>
 
-      <!-- Push Notification Controls -->
-      <div class="glass-card rounded-2xl p-4 border border-blue-500/20 space-y-2.5">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-sm font-bold">নতুন অ্যাপ ও আপডেটের নোটিফিকেশন</p>
-            <p class="text-[11px] text-slate-400">নতুন অ্যাপ প্রকাশ বা ভার্সন আপডেট হলে ফোনে খবর পাবেন।</p>
-          </div>
-        </div>
-        <button type="button" id="bdPushEnableBtn" onclick="toggleBDPushNotifications()" class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 px-4 transition disabled:opacity-60">নোটিফিকেশন চালু করুন</button>
-        <p class="text-[10px] text-slate-400 text-center">চালু করতে Google লগইন ও ফোনের Notification permission প্রয়োজন।</p>
-      </div>
-
-      <!-- Quick Tools -->
-      <div class="space-y-2">
-        <p class="section-label text-slate-400 px-1">কুইক টুলস</p>
-        <div class="glass-card rounded-3xl divide-y divide-white/10 overflow-hidden">
-          <div class="pro-menu-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">অ্যাপ ইনস্টল (PWA)</p>
-                <p class="text-[11px] text-slate-400">হোম স্ক্রিনে অ্যাপ হিসেবে যোগ করুন</p>
-              </div>
-            </div>
-            <button type="button" onclick="openPwaInstallPopup()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-500 text-xs font-bold border border-cyan-500/25 active:scale-95 transition">ইনস্টল</button>
-          </div>
-
-          <div class="pro-menu-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">স্টোর শেয়ার করুন</p>
-                <p class="text-[11px] text-slate-400">বন্ধুদের সাথে লিংক শেয়ার করুন</p>
-              </div>
-            </div>
-            <button type="button" onclick="shareStore()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-indigo-500/15 text-indigo-500 text-xs font-bold border border-indigo-500/25 active:scale-95 transition">শেয়ার</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Support & Info -->
-      <div class="space-y-2">
-        <p class="section-label text-slate-400 px-1">সাপোর্ট ও তথ্য</p>
-        <div class="glass-card rounded-3xl divide-y divide-white/10 overflow-hidden">
-          <div class="pro-menu-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">নিজের অ্যাপ পাবলিশ</p>
-                <p class="text-[11px] text-slate-400">ডেভেলপার পোর্টালে অ্যাপ সাবমিট করুন</p>
-              </div>
-            </div>
-            <button type="button" onclick="switchTab('submit')" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-violet-500/15 text-violet-500 text-xs font-bold border border-violet-500/25 active:scale-95 transition">খুলুন</button>
-          </div>
-
-          <div class="pro-menu-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">ভার্সন ও স্ট্যাটাস</p>
-                <p class="text-[11px] text-slate-400">BD App Store • Firebase Live</p>
-              </div>
-            </div>
-            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v6.3 Pro Marketplace</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Master Settings CTA -->
-      <button type="button" onclick="openProSettingsModal()" class="w-full glass-card pro-menu-row rounded-3xl p-4 flex items-center justify-between gap-3 text-left border border-blue-500/30 active:scale-[0.985] transition">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-lg">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </div>
-          <div class="min-w-0">
-            <h3 class="text-sm font-extrabold truncate">মাস্টার সেটিংস ও কন্ট্রোল</h3>
-            <p class="text-[11px] text-slate-400 truncate">সর্টিং, থিম, অটো-আপডেট, ক্যাশ ও ডাটা এক জায়গায়</p>
-          </div>
-        </div>
-        <span class="text-xs font-bold text-blue-400 shrink-0">খুলুন →</span>
-      </button>
-
-      <!-- Social & Contact -->
-      <div class="glass-card rounded-3xl p-4 space-y-3 border border-white/10">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-sm font-extrabold">সোশ্যাল ও যোগাযোগ</h3>
-            <p class="text-[10px] text-slate-400">সরাসরি অফিসিয়াল চ্যানেল ও সাপোর্ট</p>
-          </div>
-        </div>
-        <div class="flex items-center justify-start gap-2.5 py-1 flex-wrap">
-          <!-- facebook: নিচের লিংকে আপনার পেজের ঠিকানা বসিয়ে কমেন্ট সরিয়ে দিন
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #1877F2;">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg>
-          </a>
-          -->
-          <!-- instagram: নিচের লিংকে আপনার পেজের ঠিকানা বসিয়ে কমেন্ট সরিয়ে দিন
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          -->
-          <a href="https://wa.me/8801906684756" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (01906684756)" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #25D366;">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
-          </a>
-          <a href="mailto:sobuj.islam.ofc@gmail.com" aria-label="Email" title="Email Admin" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12);">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 6.5V17.5C22 18.6 21.1 19.5 20 19.5H18V9.2L12 13.7L6 9.2V19.5H4C2.9 19.5 2 18.6 2 17.5V6.5C2 5.4 2.9 4.5 4 4.5H4.5L12 10.1L19.5 4.5H20C21.1 4.5 22 5.4 22 6.5Z" fill="#EA4335"/><path d="M18 9.2V19.5H20C21.1 19.5 22 18.6 22 17.5V6.5L18 9.2Z" fill="#34A853"/><path d="M2 6.5V17.5C2 18.6 2.9 19.5 4 19.5H6V9.2L2 6.5Z" fill="#4285F4"/><path d="M19.5 4.5L12 10.1L4.5 4.5H19.5Z" fill="#FBBC05" fill-opacity="0.18"/><path d="M22 6.5L18 9.2V6.8L20.5 4.9C21.4 5.1 22 5.7 22 6.5Z" fill="#FBBC05"/><path d="M2 6.5L6 9.2V6.8L3.5 4.9C2.6 5.1 2 5.7 2 6.5Z" fill="#C5221F"/></svg>
-          </a>
-          <a href="tel:01906684756" aria-label="সরাসরি কল" title="কল করুন (01906684756)" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: linear-gradient(135deg, #2563EB, #1D4ED8);">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </a>
-        </div>
-        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
-          <div class="flex items-center gap-3">
-            <button type="button" onclick="openLegalDoc('privacy')" class="hover:underline">Privacy</button>
-            <button type="button" onclick="openLegalDoc('dmca')" class="hover:underline">DMCA</button>
-            <button type="button" onclick="openLegalDoc('terms')" class="hover:underline">Terms</button>
-            <button type="button" id="adminLoginLink" onclick="switchTab('admin')" class="hover:underline">অ্যাডমিন লগইন</button>
-          </div>
-        </div>
-      </div>
-
-      <p class="text-center text-[10px] text-slate-400 pt-1">BD App Store • নিরাপদ ও ভেরিফায়েড অ্যান্ড্রয়েড APK প্ল্যাটফর্ম</p>
+      <button type="button" id="profileLogoutBtn" onclick="openLogoutConfirmModal()" class="hidden pf-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9"/></svg><span>লগআউট</span></button>
+      <button type="button" id="adminLoginLink" onclick="switchTab('admin')" class="pf-admin-link">অ্যাডমিন লগইন</button>
+      <p class="pf-version">BD App Store • v6.3 Pro</p>
     </section>
 
     <!-- TAB 5: SMART ORGANIZED ADMIN PANEL -->
@@ -2976,22 +2918,32 @@
   <nav class="fixed bottom-3 left-3 right-3 z-40">
     <div id="bottomNavGrid" class="max-w-lg mx-auto glass border rounded-2xl grid grid-cols-4 h-[64px] px-1 shadow-2xl shadow-black/40">
       <button type="button" onclick="switchTab('store')" data-tab="store" aria-label="Apps" title="Apps" class="nav-btn flex items-center justify-center w-full h-full text-blue-500 transition">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg><span>হোম</span>
       </button>
       <button type="button" onclick="switchTab('saved')" data-tab="saved" aria-label="Saved" title="Saved" class="nav-btn flex items-center justify-center w-full h-full text-slate-400 transition">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span>সেভ</span>
       </button>
       <button type="button" onclick="switchTab('submit')" data-tab="submit" aria-label="Publish" title="Publish" class="nav-btn flex items-center justify-center w-full h-full text-slate-400 transition">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>আপলোড</span>
       </button>
       <button type="button" onclick="switchTab('profile')" data-tab="profile" aria-label="Profile" title="Profile" class="nav-btn flex items-center justify-center w-full h-full text-slate-400 transition">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>প্রোফাইল</span>
       </button>
+      <button type="button" onclick="openProSettingsModal()" aria-label="Settings" title="Settings" class="nav-btn flex items-center justify-center w-full h-full text-slate-400 transition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.1a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7.1 19.7l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 4.2l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1A2 2 0 1 1 19.8 7l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>সেটিংস</span></button>
       <button type="button" id="adminNavBtn" onclick="switchTab('admin')" data-tab="admin" aria-label="Admin" title="Admin" class="nav-btn hidden flex items-center justify-center w-full h-full text-slate-400 transition">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       </button>
     </div>
   </nav>
+
+  <!-- PROFILE INFO SHEET -->
+  <div id="profileSheet" class="hidden">
+    <div class="pf-sheet-bg" onclick="closeProfileSheet()"></div>
+    <div class="pf-sheet" role="dialog" aria-modal="true" aria-labelledby="profileSheetTitle">
+      <div class="pf-sheet-head"><h3 id="profileSheetTitle"></h3><button type="button" onclick="closeProfileSheet()" aria-label="বন্ধ করুন">✕</button></div>
+      <div id="profileSheetBody"></div>
+    </div>
+  </div>
 
   <!-- APP DETAILS MODAL -->
   <div id="appDetailModal" class="fixed inset-0 z-50 hidden">
@@ -3724,12 +3676,12 @@
           updatedAt: serverTimestamp()
         }, { merge: true });
         localStorage.setItem('bd_push_enabled', '1');
-        if (btn) { btn.textContent = '✓ নোটিফিকেশন চালু আছে'; btn.classList.add('opacity-80'); }
+        if (btn) { btn.textContent = '✓ চালু আছে'; btn.classList.add('opacity-80'); }
         showToast('নোটিফিকেশন সফলভাবে চালু হয়েছে!', 'success');
       } catch (err) {
         console.error('BD Push enable error:', err);
         showToast(err?.message || 'নোটিফিকেশন চালু করা যায়নি।', 'error');
-        if (btn) btn.textContent = 'নোটিফিকেশন চালু করুন';
+        if (btn) btn.textContent = 'চালু করুন';
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -3744,7 +3696,7 @@
           await deleteDoc(doc(db, 'push_tokens', tokenDocId));
         }
         localStorage.removeItem('bd_push_enabled');
-        if (btn) btn.textContent = 'নোটিফিকেশন চালু করুন';
+        if (btn) btn.textContent = 'চালু করুন';
         showToast('এই ডিভাইসে নোটিফিকেশন বন্ধ করা হয়েছে।', 'success');
       } catch (err) {
         console.error('BD Push disable error:', err);
@@ -3759,7 +3711,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const btn = document.getElementById('bdPushEnableBtn');
-      if (btn && localStorage.getItem('bd_push_enabled') === '1') btn.textContent = '✓ নোটিফিকেশন চালু আছে';
+      if (btn && localStorage.getItem('bd_push_enabled') === '1') btn.textContent = '✓ চালু আছে';
     });
 
     // Wait for persistence before starting or resolving any OAuth operation.
@@ -4029,6 +3981,7 @@
         'logoutConfirmModal',
         'pwaInstallBanner',
         'installLoginModal',
+        'profileSheet',
         'legalDocModal',
         'screenshotLightbox'
       ];
@@ -4063,6 +4016,7 @@
         case 'editProfileModal': return window.closeEditProfileModal(true);
         case 'proSettingsModal': return window.closeProSettingsModal(true);
         case 'legalDocModal': return window.closeLegalDocModal(true);
+        case 'profileSheet': return window.closeProfileSheet(true);
         case 'uploadGuideModal': return window.closeUploadGuideModal(true);
         case 'appDetailModal': return window.closeAppModal(true);
       }
@@ -4158,6 +4112,7 @@
             editProfile: 'editProfileModal',
             proSettings: 'proSettingsModal',
             legalDoc: 'legalDocModal',
+            profileSheet: 'profileSheet',
             uploadGuide: 'uploadGuideModal'
           };
           const modalDomId = modalMap[stateObj.modal];
@@ -4452,7 +4407,7 @@
     window.addEventListener('offline', () => updateNetworkStatus(true));
 
     function syncBodyScrollLock() {
-      const modalIds = ['appDetailModal', 'screenshotLightbox', 'installLoginModal', 'pwaInstallBanner', 'logoutConfirmModal', 'confirmModal', 'editProfileModal', 'uploadGuideModal', 'proSettingsModal', 'legalDocModal'];
+      const modalIds = ['appDetailModal', 'screenshotLightbox', 'installLoginModal', 'pwaInstallBanner', 'logoutConfirmModal', 'confirmModal', 'editProfileModal', 'uploadGuideModal', 'proSettingsModal', 'profileSheet', 'legalDocModal'];
       const anyOpen = modalIds.some(id => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
@@ -5050,8 +5005,14 @@
 
     function renderDownloadHistory() {
       const el = document.getElementById('downloadHistoryList');
-      if (!downloadHistory.length) { el.innerHTML = `<div class="py-5 text-center space-y-1.5 bg-slate-900/40 rounded-2xl border border-dashed border-white/10"><p class="text-xs font-semibold text-slate-400">এখনো কোনো অ্যাপ ডাউনলোড করা হয়নি</p><button type="button" onclick="switchTab('store')" class="text-[11px] font-bold text-blue-500 hover:underline">অ্যাপস স্টোর ঘুরে দেখুন →</button></div>`; return; }
-      el.innerHTML = downloadHistory.slice(0, 5).map(i => `<div class="flex items-center justify-between bg-slate-900/60 px-3 py-2.5 rounded-2xl border border-white/5"><div class="min-w-0"><p class="font-bold truncate">${escapeHTML(i.name)}</p><p class="text-[10px] text-slate-400">${escapeHTML(i.version)} • ${escapeHTML(i.time)}</p></div><span class="text-[10px] text-emerald-500 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full">ডাউনলোডকৃত</span></div>`).join('');
+      if (!downloadHistory.length) { el.innerHTML = `<div class="pf-empty">এখনো কোনো অ্যাপ ডাউনলোড করা হয়নি<br><button type="button" onclick="switchTab('store')">অ্যাপস স্টোর ঘুরে দেখুন →</button></div>`; return; }
+      const colors = ['c-orange', 'c-teal', 'c-blue'];
+      el.innerHTML = downloadHistory.slice(0, 3).map((i, n) => {
+        const app = allApps.find(x => x.id === i.id);
+        const version = String(i.version || '').replace(/^v/i, '');
+        const meta = [version ? 'V' + version : '', app?.size || i.time || ''].filter(Boolean).join(' • ');
+        return `<button type="button" class="pf-row" onclick="openAppModal('${encodeURIComponent(i.id || '')}')"><span class="pf-ico ${colors[n]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></span><span class="pf-txt"><b>${escapeHTML(i.name)}</b><small>${escapeHTML(meta)}</small></span><span class="pf-done">✓ ডাউনলোড হয়েছে</span></button>`;
+      }).join('');
     }
 
     function renderMySubmissions() {
@@ -5115,7 +5076,7 @@
       const _isAdm = isAdminUser(currentUser);
       const _profileLogout = document.getElementById('profileLogoutBtn');
       const _settingsLogout = document.getElementById('settingsLogoutBtn');
-      if (_profileLogout) _profileLogout.classList.toggle('hidden', !_isAdm);
+      if (_profileLogout) _profileLogout.classList.remove('hidden');
       if (_settingsLogout) _settingsLogout.classList.toggle('hidden', _isAdm);
       document.getElementById('profileRoleBadge').classList.toggle('hidden', !_isAdm);
       const _admQuick = document.getElementById('profileAdminQuickBtn');
@@ -5453,6 +5414,7 @@
       }
 
       const changed = tab !== activeTab; activeTab = tab;
+      document.body.classList.toggle('tab-profile', tab === 'profile');
       ['store','saved','submit','profile','admin'].forEach(t => document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.toggle('text-blue-500', btn.dataset.tab === tab); btn.classList.toggle('text-slate-400', btn.dataset.tab !== tab); });
       document.getElementById('categoryChipsBar').classList.remove('hidden');
@@ -6425,6 +6387,50 @@
       if (navigator.share) { try { await navigator.share({ title: a?.name || 'BD App Store', url }); return; } catch {} }
       try { await copyTextSafe(url); showToast('অ্যাপের লিংক কপি হয়েছে!', 'success'); }
       catch { showToast('লিংক কপি করা যায়নি', 'error'); }
+    };
+
+    window.setThemeMode = (mode) => { applyTheme(mode); };
+
+    window.openMySubmissions = () => {
+      window.switchTab('submit');
+      setTimeout(() => document.getElementById('mySubmissionsList')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+    };
+
+    window.openProfileSheet = async (type) => {
+      const sheet = document.getElementById('profileSheet'), body = document.getElementById('profileSheetBody');
+      const titles = { reviews: 'আমার রিভিউ', help: 'সাহায্য কেন্দ্র', contact: 'যোগাযোগ', legal: 'প্রাইভেসি ও শর্তাবলী' };
+      const link = (attrs, label) => `<a class="pf-sheet-item" ${attrs}>${label}</a>`;
+      const btn = (call, label) => `<button type="button" class="pf-sheet-item" onclick="${call}">${label}</button>`;
+      document.getElementById('profileSheetTitle').textContent = titles[type];
+      sheet.dataset.type = type;
+      if (type === 'contact') body.innerHTML = link('href="https://wa.me/8801906684756" target="_blank" rel="noopener noreferrer"', 'WhatsApp — 01906684756') + link('href="mailto:sobuj.islam.ofc@gmail.com"', 'ইমেইল — sobuj.islam.ofc@gmail.com') + link('href="tel:01906684756"', 'সরাসরি কল — 01906684756');
+      if (type === 'legal') body.innerHTML = btn("openLegalDoc('privacy')", 'Privacy Policy') + btn("openLegalDoc('dmca')", 'DMCA') + btn("openLegalDoc('terms')", 'Terms');
+      if (type === 'help') body.innerHTML = [
+        ['অ্যাপ কীভাবে ডাউনলোড করব?', 'Google দিয়ে লগইন করে অ্যাপের পেজ থেকে ইনস্টল বাটনে চাপুন।'],
+        ['ডাউনলোডের পর কী করব?', 'ডাউনলোড হওয়া APK ফাইলটি খুলে ইনস্টল করুন।'],
+        ['নিজের অ্যাপ কীভাবে প্রকাশ করব?', 'নিচের “আপলোড” বাটনে গিয়ে ফর্মটি পূরণ করুন।']
+      ].map(([q, a]) => `<details class="pf-sheet-item"><summary>${q}</summary><p>${a}</p></details>`).join('');
+      if (type === 'reviews') body.innerHTML = `<div class="pf-empty">লোড হচ্ছে...</div>`;
+      if (sheet.classList.contains('hidden')) { sheet.classList.remove('hidden'); syncBodyScrollLock(); pushNavState({ modal: 'profileSheet' }); }
+      if (type !== 'reviews') return;
+      if (!currentUser) { body.innerHTML = `<div class="pf-empty">রিভিউ দেখতে আগে লগইন করুন।</div>`; return; }
+      try {
+        const found = await Promise.all(allApps.filter(a => Number(a.ratingCount) > 0).map(async (a) => {
+          const snap = await getDoc(doc(db, 'apps', a.id, 'reviews', currentUser.uid));
+          return snap.exists() ? { app: a, review: snap.data() } : null;
+        }));
+        if (sheet.dataset.type !== 'reviews') return;
+        const mine = found.filter(Boolean);
+        body.innerHTML = mine.length
+          ? mine.map(({ app, review }) => `<div class="pf-sheet-item"><b>${escapeHTML(app.name || '')}</b> — ${Number(review.rating) || 0} ★<p>${escapeHTML(review.comment || '')}</p></div>`).join('')
+          : `<div class="pf-empty">আপনি এখনো কোনো রিভিউ দেননি।</div>`;
+      } catch { if (sheet.dataset.type === 'reviews') body.innerHTML = `<div class="pf-empty">রিভিউ লোড করা যায়নি।</div>`; }
+    };
+
+    window.closeProfileSheet = (fromPopState = false) => {
+      document.getElementById('profileSheet').classList.add('hidden');
+      syncBodyScrollLock();
+      if (!fromPopState) cleanupModalHistoryEntry('profileSheet');
     };
 
     window.openProSettingsModal = () => {
