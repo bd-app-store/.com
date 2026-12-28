@@ -1974,16 +1974,20 @@
     html[data-accent] #view-profile, html[data-accent] #profileHeaderBar { --pf-accent:var(--acc); }
   </style>
 <style id="pb-publish-style">
-body:has(#view-submit:not(.hidden)){background:#f3f5f7!important}
+/* Colours follow the app's theme (light, dark, AMOLED) and accent colour */
+html{--pb-bg:#f3f5f7;--pb-card:#fff;--pb-field:#fafbfc;--pb-line:#e3e8ee;--pb-line2:#d5dde6;--pb-ink:#0f1b2d;--pb-sub:#56657a;--pb-seg:#e4e9ef;--pb-tint:#eef7f3;--pb-dash:#9cc7b6;--pb-acc:var(--acc,#0b6b4f)}
+html:not(.light){--pb-bg:#0b1220;--pb-card:#131c2e;--pb-field:#0f1727;--pb-line:#26334a;--pb-line2:#33425c;--pb-ink:#eef3fa;--pb-sub:#9dabc2;--pb-seg:#1b263b;--pb-tint:#12322b;--pb-dash:#2f6655;--pb-acc:var(--acc,#12825f)}
+html.st-amoled:not(.light){--pb-bg:#000;--pb-card:#0c0f17;--pb-field:#05070c;--pb-seg:#141925}
+body:has(#view-submit:not(.hidden)){background:var(--pb-bg)!important}
 body:has(#view-submit:not(.hidden)) > header{display:none!important}
 body:has(#view-submit:not(.hidden)) main{padding-top:0!important}
-#view-submit{margin:0 -1rem;padding-bottom:110px;color:#0f1b2d}
+#view-submit{margin:0 -1rem;padding-bottom:110px;color:var(--pb-ink)}
 #view-submit *{box-sizing:border-box}
-#view-submit h2,#view-submit h3,#view-submit label,#view-submit b,#view-submit strong{color:#0f1b2d!important;margin:0}
-#view-submit .pb-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #e3e8ee}
+#view-submit h2,#view-submit h3,#view-submit label,#view-submit b,#view-submit strong{color:var(--pb-ink)!important;margin:0}
+#view-submit .pb-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--pb-card);border-bottom:1px solid var(--pb-line)}
 #view-submit .pb-head img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 #view-submit .pb-head h2{flex:1;font-size:19px;font-weight:800}
-#view-submit .pb-guide{height:44px;padding:0 16px;border-radius:22px;border:1px solid #cfe3db;background:#eef7f3;color:#0b6b4f!important;font-weight:700;font-size:14px}
+#view-submit .pb-guide{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--pb-dash);background:var(--pb-tint);color:var(--pb-acc)!important;font-weight:700;font-size:14px}
 #view-submit .pb-body{padding:16px;display:flex;flex-direction:column;gap:24px}
 #view-submit form,#view-submit #selfUploadFields{display:flex;flex-direction:column;gap:24px}
 #view-submit #selfUploadFields.hidden{display:none}
@@ -1995,41 +1999,43 @@ body:has(#view-submit:not(.hidden)) main{padding-top:0!important}
 #view-submit .pb-fee span{background:#f6c453;color:#2b1d00!important;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:800}
 #view-submit .pb-sec{display:flex;flex-direction:column;gap:12px}
 #view-submit h3{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800}
-#view-submit h3 i{width:26px;height:26px;border-radius:50%;background:#0b6b4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal}
+#view-submit h3 i{width:26px;height:26px;border-radius:50%;background:var(--pb-acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal}
 #view-submit .pb-pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#view-submit .pb-pay{height:72px;border-radius:16px;border:2px solid #e3e8ee!important;background:#fff!important;color:#0f1b2d!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:700}
-#view-submit .pb-pay.is-on{border-color:#0b6b4f!important;background:#eef7f3!important}
+#view-submit .pb-pay{height:72px;border-radius:16px;border:2px solid var(--pb-line)!important;background:var(--pb-card)!important;color:var(--pb-ink)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:700}
+#view-submit .pb-pay.is-on{border-color:var(--pb-acc)!important;background:var(--pb-tint)!important}
 #view-submit .pb-pay em{width:14px;height:14px;border-radius:50%}
-#view-submit .pb-num{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px dashed #9cc7b6;border-radius:16px;padding:14px 16px}
+#view-submit .pb-num{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--pb-card);border:1px dashed var(--pb-dash);border-radius:16px;padding:14px 16px}
 #view-submit .pb-num div{display:flex;flex-direction:column;min-width:0}
-#view-submit .pb-num small,#view-submit .pb-subhead small{color:#56657a!important;font-size:13px}
+#view-submit .pb-num small,#view-submit .pb-subhead small{color:var(--pb-sub)!important;font-size:13px}
 #view-submit .pb-num strong{font-size:23px;font-weight:800;letter-spacing:1px}
-#view-submit #copyPayBtn{flex:none;height:44px;padding:0 18px;border:0;border-radius:12px;background:#0b6b4f!important;color:#fff!important;font-weight:700;font-size:14px}
+#view-submit #copyPayBtn{flex:none;height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--pb-acc)!important;color:#fff!important;font-weight:700;font-size:14px}
 #view-submit #copyPayBtn *{color:#fff!important}
-#view-submit .pb-card{background:#fff;border:1px solid #e3e8ee;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px}
+#view-submit .pb-card{background:var(--pb-card);border:1px solid var(--pb-line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px}
 #view-submit .pb-f{display:flex;flex-direction:column;gap:6px;min-width:0}
 #view-submit .pb-f label{font-size:13px!important;font-weight:700!important}
-html #view-submit #publicSubmitForm .pb-in{width:100%;height:48px;padding:0 14px;border:1px solid #d5dde6!important;border-radius:12px;background-color:#fafbfc!important;color:#0f1b2d!important;font-size:16px;outline:0}
-html #view-submit #publicSubmitForm .pb-in::placeholder{text-transform:none;color:#66758a!important;opacity:1}
-html #view-submit #publicSubmitForm .pb-in:focus{border-color:#0b6b4f!important;box-shadow:0 0 0 2px rgba(11,107,79,.2)}
-html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16px;border-radius:18px;background-color:#fff!important;resize:none}
+html #view-submit #publicSubmitForm .pb-in{width:100%;height:48px;padding:0 14px;border:1px solid var(--pb-line2)!important;border-radius:12px;background-color:var(--pb-field)!important;color:var(--pb-ink)!important;font-size:16px;outline:0}
+html #view-submit #publicSubmitForm .pb-in::placeholder{text-transform:none;color:var(--pb-sub)!important;opacity:1}
+html #view-submit #publicSubmitForm .pb-in:focus{border-color:var(--pb-acc)!important;box-shadow:0 0 0 2px rgba(100,116,139,.35)}
+html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16px;border-radius:18px;background-color:var(--pb-card)!important;resize:none}
 #view-submit .pb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#view-submit .pb-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#e4e9ef}
-#view-submit .pb-seg button{height:44px;border:0;border-radius:11px;background:transparent!important;color:#47566b!important;font-weight:700;font-size:15px}
-#view-submit .pb-seg button.is-on{background:#fff!important;color:#0b6b4f!important}
+#view-submit .pb-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--pb-seg)}
+#view-submit .pb-seg button{height:44px;border:0;border-radius:11px;background:transparent!important;color:var(--pb-sub)!important;font-weight:700;font-size:15px}
+#view-submit .pb-seg button.is-on{background:var(--pb-card)!important;color:var(--pb-acc)!important}
 #view-submit .pb-row{display:flex;align-items:flex-end;gap:10px}
 #view-submit .pb-row .pb-f{flex:1}
-#view-submit .pb-thumb{flex:none;width:48px;height:48px;border:1px dashed #9cc7b6;border-radius:12px;background:#eef7f3;color:#0b6b4f;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+#view-submit .pb-thumb{flex:none;width:48px;height:48px;border:1px dashed var(--pb-dash);border-radius:12px;background:var(--pb-tint);color:var(--pb-acc);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
 #view-submit .pb-thumb svg{width:22px;height:22px}
 #view-submit .pb-thumb img{width:100%;height:100%;object-fit:cover}
 #view-submit #pbMoreShots{display:flex;flex-wrap:wrap;gap:8px}
 #view-submit #pbMoreShots:empty{display:none}
-#view-submit #submitPublicBtn{width:100%;min-height:58px;border:0;border-radius:16px;background:#0b6b4f!important;color:#fff!important;font-weight:800;font-size:17px;box-shadow:0 8px 20px rgba(11,107,79,.28)}
+#view-submit #submitPublicBtn{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--pb-acc)!important;color:#fff!important;font-weight:800;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 #view-submit #submitPublicBtn:disabled{opacity:.6}
 #view-submit .pb-subhead{display:flex;justify-content:space-between;align-items:center}
-#view-submit .pb-empty{background:#fff;border:1px solid #e3e8ee;border-radius:18px;padding:28px 16px;text-align:center;font-size:15px;color:#56657a}
-#view-submit #mySubmissionsList > .flex{background:#fff!important;border:1px solid #e3e8ee!important;margin-bottom:8px}
-#view-submit #mySubmissionsList > .flex p{color:#0f1b2d!important}
+#view-submit .pb-empty{background:var(--pb-card);border:1px solid var(--pb-line);border-radius:18px;padding:28px 16px;text-align:center;font-size:15px;color:var(--pb-sub)}
+#view-submit #mySubmissionsList > .flex{background:var(--pb-card)!important;border:1px solid var(--pb-line)!important;margin-bottom:8px}
+#view-submit #mySubmissionsList > .flex p{color:var(--pb-ink)!important}
+html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg button.is-on,html:not(.light) #view-submit .pb-thumb{color:color-mix(in srgb,var(--pb-acc) 45%,#fff)!important}
+#view-submit select.pb-in option{background:var(--pb-card);color:var(--pb-ink)}
 </style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
@@ -2282,87 +2288,86 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
     <section id="view-submit" class="hidden">
       <div class="pb-head">
         <img src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" alt="BD App Store">
-        <h2>Publish Your App</h2>
-        <button type="button" class="pb-guide" onclick="openUploadGuideModal()">Guide ?</button>
+        <h2>আপনার অ্যাপ পাবলিশ করুন</h2>
+        <button type="button" class="pb-guide" onclick="openUploadGuideModal()">গাইড ?</button>
       </div>
 
       <div class="pb-body">
         <div class="pb-fee">
-          <div><small>Publishing fee</small><b>৳2,000</b><s>৳5,000</s></div>
-          <span>Save ৳3,000</span>
+          <div><small>পাবলিশিং ফি</small><b>৳2,000</b><s>৳5,000</s></div>
+          <span>৳3,000 সাশ্রয়</span>
         </div>
 
         <div class="pb-sec">
-          <h3><i>1</i>Payment method</h3>
+          <h3><i>1</i>পেমেন্ট মাধ্যম</h3>
           <div class="pb-pays">
-            <button type="button" onclick="selectPayMethod('bKash')" data-pay="bKash" aria-pressed="true" class="pay-method-btn pb-pay is-on"><em style="background:#d91f6a"></em>bKash</button>
-            <button type="button" onclick="selectPayMethod('Nagad')" data-pay="Nagad" aria-pressed="false" class="pay-method-btn pb-pay"><em style="background:#e8690b"></em>Nagad</button>
-            <button type="button" onclick="selectPayMethod('Rocket')" data-pay="Rocket" aria-pressed="false" class="pay-method-btn pb-pay"><em style="background:#7c3aed"></em>Rocket</button>
+            <button type="button" onclick="selectPayMethod('bKash')" data-pay="bKash" aria-pressed="true" class="pay-method-btn pb-pay is-on"><em style="background:#d91f6a"></em>বিকাশ</button>
+            <button type="button" onclick="selectPayMethod('Nagad')" data-pay="Nagad" aria-pressed="false" class="pay-method-btn pb-pay"><em style="background:#e8690b"></em>নগদ</button>
+            <button type="button" onclick="selectPayMethod('Rocket')" data-pay="Rocket" aria-pressed="false" class="pay-method-btn pb-pay"><em style="background:#7c3aed"></em>রকেট</button>
           </div>
           <div class="pb-num">
-            <div><small id="payMethodLabel">Send Money ৳2,000 to (bKash)</small><strong id="payNumberDisplay">01906684756</strong></div>
-            <button type="button" id="copyPayBtn" onclick="copyPayNumber()"><span id="copyPayBtnLabel">Copy</span></button>
+            <div><small id="payMethodLabel">৳2,000 Send Money করুন (bKash)</small><strong id="payNumberDisplay">01906684756</strong></div>
+            <button type="button" id="copyPayBtn" onclick="copyPayNumber()"><span id="copyPayBtnLabel">কপি</span></button>
           </div>
         </div>
 
         <form id="publicSubmitForm" onsubmit="handlePublicSubmit(event)">
           <div class="pb-sec">
-            <h3><i>2</i>Payment details</h3>
+            <h3><i>2</i>পেমেন্টের তথ্য</h3>
             <div class="pb-card">
-              <div class="pb-f"><label for="sDevName">Your Name *</label><input type="text" id="sDevName" required placeholder="e.g. Sobuj Islam" class="pb-in"></div>
-              <div class="pb-f"><label for="sSender">Sender Number *</label><input type="tel" id="sSender" required inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" title="১১ সংখ্যার মোবাইল নম্বর দিন" placeholder="01XXXXXXXXX" class="pb-in"></div>
-              <div class="pb-f"><label for="sTrxId">Transaction ID *</label><input type="text" id="sTrxId" required style="text-transform:uppercase" placeholder="e.g. BL45X9K2PQ" class="pb-in"></div>
+              <div class="pb-f"><label for="sDevName">আপনার নাম *</label><input type="text" id="sDevName" required placeholder="যেমন: সবুজ ইসলাম" class="pb-in"></div>
+              <div class="pb-f"><label for="sSender">প্রেরকের নম্বর *</label><input type="tel" id="sSender" required inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" title="১১ সংখ্যার মোবাইল নম্বর দিন" placeholder="01XXXXXXXXX" class="pb-in"></div>
+              <div class="pb-f"><label for="sTrxId">ট্রানজেকশন আইডি *</label><input type="text" id="sTrxId" required style="text-transform:uppercase" placeholder="যেমন: BL45X9K2PQ" class="pb-in"></div>
             </div>
           </div>
 
           <div class="pb-sec">
-            <h3><i>3</i>App information</h3>
+            <h3><i>3</i>অ্যাপের তথ্য</h3>
             <input type="hidden" id="sMode" value="self">
             <div class="pb-seg">
-              <button type="button" id="modeBtnSelf" onclick="toggleSubmitMode('self')" aria-pressed="true" class="is-on">Self Upload</button>
-              <button type="button" id="modeBtnAssisted" onclick="toggleSubmitMode('assisted')" aria-pressed="false">Admin Assisted</button>
+              <button type="button" id="modeBtnSelf" onclick="toggleSubmitMode('self')" aria-pressed="true" class="is-on">নিজে আপলোড</button>
+              <button type="button" id="modeBtnAssisted" onclick="toggleSubmitMode('assisted')" aria-pressed="false">অ্যাডমিনের সাহায্য</button>
             </div>
           </div>
 
           <div id="selfUploadFields">
             <div class="pb-card">
-              <div class="pb-f"><label for="sName">App Name *</label><input type="text" id="sName" required placeholder="e.g. SmartCalc Pro" class="pb-in"></div>
-              <div class="pb-f"><label for="sCategory">Category *</label>
+              <div class="pb-f"><label for="sName">অ্যাপের নাম *</label><input type="text" id="sName" required placeholder="যেমন: SmartCalc Pro" class="pb-in"></div>
+              <div class="pb-f"><label for="sCategory">ক্যাটাগরি *</label>
                 <select id="sCategory" required class="pb-in">
-                  <option value="টুলস">Tools</option>
-                  <option value="গেমস">Games</option>
-                  <option value="মিডিয়া">Media</option>
-                  <option value="ইউটিলিটি">Utility</option>
-                  <option value="সোশ্যাল">Social</option>
+                  <option value="টুলস">টুলস</option>
+                  <option value="গেমস">গেমস</option>
+                  <option value="মিডিয়া">মিডিয়া</option>
+                  <option value="ইউটিলিটি">ইউটিলিটি</option>
+                  <option value="সোশ্যাল">সোশ্যাল</option>
                 </select>
               </div>
               <div class="pb-two">
-                <div class="pb-f"><label for="sVersion">Version *</label><input type="text" id="sVersion" required placeholder="v1.0.0" class="pb-in"></div>
-                <div class="pb-f"><label for="sSize">Size *</label><input type="text" id="sSize" required placeholder="15 MB" class="pb-in"></div>
+                <div class="pb-f"><label for="sVersion">ভার্সন *</label><input type="text" id="sVersion" required placeholder="v1.0.0" class="pb-in"></div>
+                <div class="pb-f"><label for="sSize">সাইজ *</label><input type="text" id="sSize" required placeholder="15 MB" class="pb-in"></div>
               </div>
             </div>
 
             <div class="pb-sec">
-              <h3>Files &amp; links</h3>
+              <h3>ফাইল ও লিংক</h3>
               <div class="pb-card">
-                <div class="pb-row"><div class="pb-f"><label for="sIcon">Icon URL *</label><input type="url" id="sIcon" required placeholder="https://..." class="pb-in"></div><div class="pb-thumb" id="pbIconThumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5L5 21"/></svg></div></div>
-                <div class="pb-f"><label for="sDownloadUrl">APK Link *</label><input type="url" id="sDownloadUrl" required placeholder="https://.../app.apk" class="pb-in"></div>
-                <div class="pb-row"><div class="pb-f"><label for="sScreenshots">Screenshots</label><input type="text" id="sScreenshots"  placeholder="Optional, comma separated links" class="pb-in"></div><div class="pb-thumb" id="pbShotThumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5L5 21"/></svg></div></div>
-                <div id="pbMoreShots"></div>
+                <div class="pb-row"><div class="pb-f"><label for="sIcon">আইকন URL *</label><input type="url" id="sIcon" required placeholder="https://..." class="pb-in"></div><div class="pb-thumb" id="pbIconThumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5L5 21"/></svg></div></div>
+                <div class="pb-f"><label for="sDownloadUrl">APK লিংক *</label><input type="url" id="sDownloadUrl" required placeholder="https://.../app.apk" class="pb-in"></div>
+                <div class="pb-f"><label for="sScreenshots">স্ক্রিনশট</label><input type="text" id="sScreenshots"  placeholder="কমা দিয়ে একাধিক লিংক দিন" class="pb-in"></div>
               </div>
             </div>
           </div>
 
           <div class="pb-sec">
-            <h3><label for="sDesc">Description *</label></h3>
-            <textarea id="sDesc" required placeholder="Main features and how to use it..." class="pb-in"></textarea>
+            <h3><label for="sDesc">বিবরণ *</label></h3>
+            <textarea id="sDesc" required placeholder="অ্যাপের ফিচার ও ব্যবহারবিধি লিখুন..." class="pb-in"></textarea>
           </div>
 
-          <button type="submit" id="submitPublicBtn">Submit for Review • ৳2,000</button>
+          <button type="submit" id="submitPublicBtn">রিভিউর জন্য সাবমিট করুন • ৳2,000</button>
         </form>
 
         <div class="pb-sec">
-          <div class="pb-subhead"><h3>My submissions</h3><small>Latest 10</small></div>
+          <div class="pb-subhead"><h3>আমার সাবমিশন</h3><small>সর্বশেষ ১০টি</small></div>
           <div id="mySubmissionsList"></div>
         </div>
       </div>
@@ -3760,6 +3765,8 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
       return clean;
     }
 
+    window.normalizeImageUrl = normalizeImageUrl;
+
     function escapeCssUrl(url = '') {
       return String(url || '').replace(/["\\]/g, '\\$&');
     }
@@ -4850,7 +4857,7 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
 
     function renderMySubmissions() {
       const el = document.getElementById('mySubmissionsList');
-      if (!mySubmissions.length) { el.innerHTML = '<div class="pb-empty">No apps submitted yet</div>'; return; }
+      if (!mySubmissions.length) { el.innerHTML = '<div class="pb-empty">এখনো কোনো অ্যাপ জমা দেওয়া হয়নি</div>'; return; }
       el.innerHTML = mySubmissions.map(s => {
         const st = s.status || 'pending';
         const badge = st === 'approved'
@@ -5443,7 +5450,7 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
         btn.classList.toggle('is-on', active);
         btn.setAttribute('aria-pressed', active);
       });
-      document.getElementById('payMethodLabel').textContent = `Send Money ৳${PAYMENT_CONFIG.fee.toLocaleString()} to (${m})`;
+      document.getElementById('payMethodLabel').textContent = `৳${PAYMENT_CONFIG.fee.toLocaleString()} Send Money করুন (${m})`;
       document.getElementById('payNumberDisplay').textContent = PAYMENT_CONFIG.numbers[m];
     };
 
@@ -5453,7 +5460,7 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
       try {
         await copyTextSafe(fullNum);
         showToast(`${selectedPayMethod} পূর্ণ নম্বর কপি হয়েছে!`, 'success');
-        if (lbl) { lbl.textContent = 'Copied'; setTimeout(() => { lbl.textContent = 'Copy'; }, 1800); }
+        if (lbl) { lbl.textContent = 'কপি হয়েছে'; setTimeout(() => { lbl.textContent = 'কপি'; }, 1800); }
       } catch {
         showToast('নম্বর কপি করা যায়নি—আবার চেষ্টা করুন', 'error');
       }
@@ -5495,7 +5502,7 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
           size: mode === 'self' ? document.getElementById('sSize').value.trim() : 'TBD',
           icon: mode === 'self' ? sanitizeHttpUrl(document.getElementById('sIcon').value.trim()) : '',
           downloadUrl,
-          screenshots: mode === 'self' ? document.getElementById('sScreenshots').value.split(',').map(s => sanitizeHttpUrl(s.trim())).filter(Boolean) : [],
+          screenshots: mode === 'self' ? document.getElementById('sScreenshots').value.split(/[\s,]+/).map(s => sanitizeHttpUrl(s.trim())).filter(Boolean) : [],
           description: document.getElementById('sDesc').value.trim(), status: 'pending', createdAt: serverTimestamp()
         };
         const d = submissionData;
@@ -5520,7 +5527,7 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
         else { console.error('Submission error:', err); showToast('সাবমিট করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।', 'error'); }
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Submit for Review • ৳2,000';
+        btn.textContent = 'রিভিউর জন্য সাবমিট করুন • ৳2,000';
       }
     };
 
@@ -7529,6 +7536,7 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
     const FULL_BN_TO_EN = Object.assign({}, {"* আবশ্যক": "* Required", "0 / 150 অক্ষর": "0 / 150 chars", "0 / 20 অক্ষর": "0 / 20 chars", "0 টি": "0 items", "APK ফাইলটি আপলোড করে Share অপশনে যান এবং General Access অবশ্যই \"Anyone with the link (Viewer)\" করে লিংক কপি করুন।": "Upload the APK file, go to Share, and set General Access to \"Anyone with the link (Viewer)\" before copying the link.", "APK হোস্টিং, আইকন/স্ক্রিনশট, TrxID ও অ্যাডমিন সহায়তা—সব একসাথে": "APK hosting, icon/screenshots, TrxID, and admin support—all in one place", "BD App Store সম্পর্কে": "About BD App Store", "BD App Store • নিরাপদ ও ভেরিফায়েড অ্যান্ড্রয়েড APK প্ল্যাটফর্ম": "BD App Store • Safe & Verified Android APK Platform", "Contain (সম্পূর্ণ ছবি)": "Contain (Fit Full Image)", "Cover (ভরে দেখান)": "Cover (Fill Frame)", "GitHub Releases (সবচেয়ে সেরা)": "GitHub Releases (Best Choice)", "GitHub, Google Drive বা MediaFire থেকে সঠিক লিংক তৈরি": "Create valid links from GitHub, Google Drive, or MediaFire", "HD স্ক্রিনশট ভিউ •": "HD Screenshot View •", "ImgBB (imgbb.com) বা Postimages (postimages.org) সাইটে যান।": "Visit ImgBB (imgbb.com) or Postimages (postimages.org).", "JPG, PNG বা WebP (সর্বোচ্চ 5MB) • লিংক ছাড়াই সরাসরি গ্যালারি থেকে": "JPG, PNG, or WebP (max 5MB) • Directly from gallery without links", "TrxID ও ফর্ম": "TrxID & Form", "bKash পার্সোনাল (Send Money • ৳2,000)": "bKash Personal (Send Money • ৳2,000)", "অনুপাত: 9:16 পোর্ট্রেট": "Aspect: 9:16 Portrait", "অন্যের কপিরাইট করা অ্যাপ বা অনুমতিহীন ক্লোন অ্যাপ।": "Copyrighted apps or unauthorized clone apps.", "অ্যাডমিন কন্ট্রোল সেন্টারে যান →": "Go to Admin Control Center →", "অ্যাডমিন পেমেন্ট ও APK লিংক যাচাই করার পর আপনার অ্যাপটি BD App Store-এ সবার জন্য লাইভ হয়ে যাবে।": "After the admin verifies payment and the APK link, your app goes live for everyone on BD App Store.", "অ্যাডমিন সহায়তা ও নিরাপত্তা নিয়ম": "Admin Support & Safety Rules", "অ্যাডমিন সহায়তা মোডে যান →": "Switch to Admin Assisted Mode →", "অ্যাপ আইকন": "App Icon", "অ্যাপ আইকন URL": "App Icon URL", "অ্যাপ ওপেন হলে বা": "When the app opens or", "অ্যাপ প্রিভিউ গ্যালারি": "App Preview Gallery", "অ্যাপটিকে স্টোরে প্রফেশনাল ও আকর্ষণীয় দেখাতে পরিষ্কার আইকন ও স্ক্রিনশট ব্যবহার করা খুবই জরুরি।": "Clean icons and screenshots are essential to make your app look professional and appealing in the store.", "অ্যাপের নাম *": "App Name *", "অ্যাপের নাম, ভার্সন, সাইজ ও বিবরণ লেখার সঠিক নিয়ম": "Rules for writing app name, version, size, and description", "অ্যাপের সাইজ (Size)": "App Size", "অ্যাপের বিস্তারিত বিবরণ ও ফিচার *": "App Description & Features *", "অ্যাপটির মূল কাজ, বিশেষ ফিচার, প্রয়োজনীয় Android ভার্সন ও ব্যবহারের সহজ নিয়ম সংক্ষেপে পয়েন্ট আকারে লিখুন।": "Briefly list the app's core purpose, key features, required Android version, and usage instructions.", "অটো আপডেট চেক": "Auto Update Check", "অটো-রিজিউম": "Auto-Resume", "অনুমোদিত ✓": "Approved ✓", "অনুমোদন করুন": "Approve", "আগের স্লাইড": "Previous Slide", "আংশিক গোপন": "Partially Hidden", "ইনস্টল (PWA)": "Install (PWA)", "ইনস্টল পারমিশন": "Install Permission", "ইনস্টল পারমিশন আটকে আছে": "Install permission pending", "ইনস্টল রি-সিঙ্ক": "Re-sync Installs", "ইনস্টলকৃত": "Installed", "ইমেইল দিয়ে লগইন করুন": "Sign in with Email", "উপরে (Top)": "Top", "ঐচ্ছিক অ্যাডভান্সড সেটিংস (Package ID, Screenshots, Featured)": "Optional Advanced Settings (Package ID, Screenshots, Featured)", "ক্যাশ ক্লিয়ার": "Clear Cache", "ক্যাটাগরি (Category)": "Category", "কুইক টুলস": "Quick Tools", "ক্রপ (Cover)": "Crop (Cover)", "গড় রেটিং": "Avg. Rating", "ঘোরানো প্রোগ্রেস ডাউনলোড": "Circular Progress Download", "চালু (ON)": "ON", "ছবির Direct URL": "Image Direct URL", "ছবির ফিট": "Image Fit", "জুম ইন": "Zoom In", "ডাইরেক্ট APK ডাউনলোড লিংক *": "Direct APK Download Link *", "ডাইরেক্ট APK হোস্টিং লিংক": "Direct APK Hosting Link", "ডাইরেক্ট ইমেজ লিংক কীভাবে পাবেন?": "How to get a direct image link?", "ডাটা, সিঙ্ক ও শর্টকাট": "Data, Sync & Shortcuts", "ডাউনলোড": "Downloads", "ডাউনলোড হিস্ট্রি মুছুন": "Clear Downloads", "ডিভাইস থেকে ছবি সিলেক্ট করুন": "Select Photo from Device", "ডিভাইস থেকে ব্যাকগ্রাউন্ড সিলেক্ট করুন": "Select Background from Device", "ডেভেলপার / আপনার নাম *": "Developer / Your Name *", "তথ্য দিন": "Details", "নতুন অ্যাপ অ্যালার্ট": "New App Alerts", "নতুন আপডেট": "New Update", "নমুনা APK লিংক": "Sample APK Link", "নমুনা Transaction ID": "Sample Transaction ID", "নিজেই আপলোড": "Self Upload", "নিজেই আপলোড ফর্ম": "Self Upload Form", "নিজের অ্যাপ পাবলিশ": "Publish Your App", "নিচে (Bottom)": "Bottom", "পাবলিশ করুন": "Publish", "পাবলিশিং ফি": "Publishing Fee", "পাবলিক অ্যাপ অনুমোদন": "Public App Approval", "পেন্ডিং": "Pending", "পেন্ডিং রিকোয়েস্ট": "Pending Requests", "পেমেন্ট": "Payment", "পেমেন্ট ও TrxID যাচাই": "Payment & TrxID Verification", "পেমেন্ট ও অ্যাপের তথ্য": "Payment & App Info", "পেমেন্ট পাঠানো নম্বর *": "Payment Sender Number *", "পেমেন্ট সফল হলে কনফার্মেশন SMS থেকে Transaction ID (TrxID) কপি করে রাখুন।": "Once payment succeeds, copy the Transaction ID (TrxID) from the confirmation SMS.", "পোস্ট হচ্ছে...": "Posting...", "প্রিভিউ বন্ধ করুন": "Close Preview", "প্রো সেটিংস ও কন্ট্রোল সেন্টার": "Pro Settings & Control Center", "প্রোফাইল এডিট": "Edit Profile", "প্রোফাইল ও ব্যাকগ্রাউন্ড আপডেট করুন": "Update Profile & Background", "প্রোফাইল ও সেটিংস": "Profile & Settings", "প্রোফাইল পেজে যান": "Go to Profile Page", "ফাইল আপলোড করার পর ডাইরেক্ট শেয়ার লিংক কপি করুন। Do not use password-protected or expired links.": "After uploading the file, copy the direct share link. Do not use password-protected or expired links.", "ফাস্ট ডাউনলোড": "Fast Download", "বন্ধ করুন": "Close", "ব্যানার কন্ট্রোল": "Banner Control", "ব্যানার চালু রাখুন": "Keep Banner Active", "ব্যানার বন্ধ করুন": "Dismiss Banner", "ব্যানার স্লট": "Banner Slot", "বাম-ডান (X%)": "Horizontal (X%)", "বায়ো (Bio)": "Bio", "বাটনের / ব্যানারের লিংক": "Button / Banner Link", "বাটনের লেখা": "Button Text", "বিকাশ": "bKash", "বিস্তারিত দেখুন": "View Details", "বিস্তারিত দেখুন →": "View Details →", "ভবিষ্যতে অ্যাপের নতুন ভার্সন আনলে পূর্বের ইনস্টলকৃত ব্যবহারকারীরা স্টোরে স্বয়ংক্রিয়ভাবে আপডেট বাটন দেখতে পাবেন।": "When you release a new version, existing users will automatically see the Update button in the store.", "ভেরিফায়েড APK": "Verified APK", "ভাইরাস, ম্যালওয়্যার, স্পাইওয়্যার বা ক্ষতিকর কোডযুক্ত APK।": "APKs containing viruses, malware, spyware, or malicious code.", "ভুয়া পেমেন্ট তথ্য বা ডুপ্লিকেট TrxID।": "Fake payment details or duplicate TrxID.", "মাস্টার সেটিংস ও কন্ট্রোল": "Master Settings & Control", "মিডিয়ার URL দিলে এখানে প্রিভিউ দেখা যাবে": "Preview will appear here once a media URL is entered", "মিডিয়ার ধরন": "Media Type", "মুছুন": "Clear", "মোট অ্যাপ": "Total Apps", "মোট ডাউনলোড": "Total Downloads", "যাচাই চলছে": "Under Review", "যাচাইকৃত পেমেন্ট ও দ্রুত অ্যাডমিন রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ স্টোরে লাইভ করুন।": "Publish your Android app live on the store with verified payment and fast admin review.", "রকেট": "Rocket", "রিসেট": "Reset", "রিভিউ ও রেটিং": "Reviews & Ratings", "রিভিউ পোস্ট করুন": "Post Review", "লগআউট": "Logout", "লিংক হোস্টিং ঝামেলা হলে করণীয় ও স্টোর পলিসি": "What to do on hosting issues & store policy", "লাইভ": "Live", "লাইভ পাবলিশ ও পরবর্তী আপডেট": "Live Publish & Future Updates", "লাইভ প্রিভিউ": "Live Preview", "লেখা দেখান": "Show Text", "শিরোনাম": "Title", "শেয়ার": "Share", "সব (৬)": "All (6)", "সব অ্যাপ দেখুন": "Show All Apps", "সব অ্যাপস": "All Apps", "সব ধাপ টিক দিয়ে প্রস্তুতি নিশ্চিত করুন": "Check every step to confirm readiness", "সব ৬টি ধাপ প্রস্তুত হলেই সরাসরি ফর্ম পূরণ করে সাবমিট করুন।": "Once all 6 steps are ready, fill out and submit the form.", "সহজ ধাপসমূহ:": "Simple steps:", "সক্রিয় অ্যাকাউন্ট": "Active Account", "সর্বশেষ আপডেট: ডিসেম্বর ২০২৬": "Last updated: December 2026", "সর্বশেষ ১০টি": "Latest 10", "সর্বোচ্চ রেটিং": "Highest Rated", "সহায়তা ও নিয়ম": "Support & Rules", "সাবমিট করার পর পাবলিশ পেজের নিচে আমার সাবমিশনের স্ট্যাটাস সেকশনে আপনার রিকোয়েস্টের অবস্থা দেখতে পারবেন।": "After submitting, track your request status under My Submissions on the Publish tab.", "সাম্প্রতিক ডাউনলোড": "Recent Downloads", "সার্চ ও ফিল্টার পরিবর্তন করুন।": "Try changing your search or filter.", "স্লাইডের ক্রম": "Slide Order", "স্বয়ংক্রিয়ভাবে আপডেট বাটন দেখতে পাবেন।": "will automatically see the Update button.", "হোম স্ক্রিনে অ্যাপ হিসেবে যোগ করুন": "Add to home screen as an app", "হোমপেজ ব্যানার কন্ট্রোল": "Homepage Banner Control", "এখনই ফর্ম পূরণ করুন →": "Fill Form Now →", "এডিট": "Edit", "একাউন্ট লগইন না করা থাকলে অ্যাপ ইনস্টল পারমিশন দিবে না": "App install permission is blocked without account login", "একই ক্যাটাগরির অন্যান্য অ্যাপস": "More Apps in This Category", "ওয়েব ডোমেইন": "Web Domain", "কাস্টম (Custom)": "Custom", "কপি নম্বর": "Copy Number", "কপি": "Copy", "ক্লিক করুন": "Click", "খুলুন": "Open", "খুলুন →": "Open →", "গাইড বন্ধ করুন": "Close Guide", "গুরুত্বপূর্ণ:": "Important:", "চ্যানেল": "Channel", "ছোট সাইজ": "Smallest Size", "জনপ্রিয়": "Popular", "জনপ্রিয় অ্যাপস": "Popular Apps", "ঠিক আছে": "OK", "তালিকা": "List", "তারিখ": "Date", "থিম": "Theme", "দয়া করে": "Please", "নগদ": "Nagad", "নিরাপদ": "Safe", "নিরাপদ APK": "Safe APK", "নতুন": "New", "নতুন অ্যাপ আপলোড করুন": "Upload New App", "পরের স্লাইড": "Next Slide", "পরিবর্তন": "Switch", "পারমিশন": "Permission", "পুনরায়": "Retry", "প্রস্তুত": "Ready", "প্রায়": "About", "বাতিল": "Cancel", "বাতিল করুন": "Cancel", "ব্যাজ / ছোট লেখা": "Badge / Short Label", "ব্যবহার": "Use", "ভেরিফায়েড": "Verified", "মাঝে (Center)": "Center", "মতামত": "Review", "মিনিট": "min", "মূল": "Core", "যেকোনো": "Any", "রিসেট ইনস্টল": "Reset Install", "লিংক": "Link", "লিংক দিন": "Enter Link", "শুরু করুন": "Start", "সম্পূর্ণ (Fit)": "Fit (Contain)", "সফল": "Success", "সাবমিট": "Submit", "সাবমিট করুন": "Submit", "সুপারিশকৃত": "Recommended", "সেভ করুন": "Save", "সেভড অ্যাপ": "Saved Apps", "সেভড অ্যাপস": "Saved Apps", "সেভড রিসেট": "Reset Saved", "সোশ্যাল ও যোগাযোগ": "Social & Contact", "হ্যাঁ, আছে ✓": "Yes, Installed ✓", "হ্যাঁ, ডিলিট": "Yes, Delete", "হ্যাঁ, লগআউট": "Yes, Logout", "BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড": "BD App Store — Free & Safe Android APK Apps and Games Download", "BD App Store-এ Android অ্যাপ, গেমস ও টুলস খুঁজুন। বিস্তারিত, রেটিং, স্ক্রিনশট ও ভার্সন তথ্য দেখে APK ডাউনলোড করুন।": "Find Android apps, games, and tools on BD App Store. Download APKs with details, ratings, screenshots, and version info.", "বাংলাদেশের অ্যাপ, গেমস ও টুলস খুঁজুন, রেটিং দেখুন এবং APK ডাউনলোড করুন।": "Discover apps, games, and tools from Bangladesh, view ratings, and download APKs.", "BD App Store হলো বাংলাদেশের একটি নিরাপদ ও ফ্রি অ্যান্ড্রয়েড APK ডাউনলোড প্ল্যাটফর্ম।": "BD App Store is a safe and free Android APK download platform in Bangladesh.", "BD App Store ইনস্টল করুন": "Install BD App Store", "আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।": "Install it as an app on your phone so you can use it directly and fast without a browser.", "আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি দ্রুত ব্যবহার করতে পারবেন।": "Install it as an app on your phone for direct, fast access without a browser.", "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন হলেই অ্যাপটি স্বয়ংক্রিয়ভাবে ইনস্টল শুরু হবে।": "Sign in with your Google (Gmail) account first to enable safe APK downloads, version tracking, and install permissions. Installation starts automatically after login.", "পারমিশন দিয়ে এখনই শুরু করুন": "Grant permission and start now", "Google দিয়ে লগইন ও ইনস্টল": "Sign in with Google & Install", "Google দিয়ে লগইন করুন": "Sign in with Google", "Google অ্যাকাউন্টে লগইন করুন": "Sign in with Google Account", "সুরক্ষিত ও দ্রুত • ১ ক্লিকে সাইন-ইন": "Safe & fast • One-click sign-in", "অ্যাকাউন্ট, ডাউনলোড এবং অ্যাপ প্রিফারেন্স": "Account, downloads, and app preferences", "ব্যাকগ্রাউন্ড ফটো": "Background Photo", "আপনার নাম": "Your Name", "আপনার পূর্ণ নাম লিখুন (সর্বোচ্চ ২০ অক্ষর)": "Enter your full name (max 20 characters)", "আপনার সম্পর্কে সংক্ষেপে লিখুন (সর্বোচ্চ ১৫০ অক্ষর)...": "Write a short bio about yourself (max 150 characters)...", "আপনি কি লগআউট করতে চান?": "Do you want to logout?", "লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।": "After logging out, you will need to sign in again for install permissions, reviews, and admin tools.", "না, বাতিল": "No, Cancel", "অ্যাপটি ডিলিট করবেন?": "Delete this app?", "সর্টিং, থিম, অটো-আপডেট, ক্যাশ ও ডাটা এক জায়গায়": "Sorting, theme, auto-update, cache, and data in one place", "স্টোর সর্টিং ও ডিসপ্লে": "Store Sorting & Display", "সর্বাধিক ডাউনলোড": "Most Downloaded", "সর্বশেষ আপডেট": "Latest Update", "অটোমেশন ও থিম": "Automation & Theme", "ডার্ক / লাইট থিম": "Dark / Light Theme", "লাইট মোড": "Light Mode", "ডার্ক মোড": "Dark Mode", "বন্ধ (OFF)": "OFF", "অ্যাপ ইনস্টল (PWA)": "Install App (PWA)", "ইনস্টল": "Install", "ইনস্টল করুন": "Install", "পরে করবো": "Later", "স্টোর শেয়ার করুন": "Share Store", "বন্ধুদের সাথে লিংক শেয়ার করুন": "Share link with friends", "ডেভেলপার পোর্টালে অ্যাপ সাবমিট করুন": "Submit your app in the developer portal", "ভার্সন ও স্ট্যাটাস": "Version & Status", "সরাসরি অফিসিয়াল চ্যানেল ও সাপোর্ট": "Direct official channels and support", "অ্যাপ পাবলিশ করুন": "Publish App", "অ্যাডমিন যাচাই": "Admin Review", "কিভাবে আপলোড করবেন?": "How to upload?", "পেমেন্ট মেথড ও সুরক্ষিত নম্বর": "Payment Method & Secure Number", "আবশ্যক": "Required", "অ্যাডমিন সহায়তা": "Admin Assisted", "ডেভেলপার / আপনার নাম": "Developer / Your Name", "পেমেন্ট পাঠানো নম্বর": "Payment Sender Number", "অ্যাপের নাম": "App Name", "ক্যাটাগরি": "Category", "ভার্সন": "Version", "সাইজ": "Size", "আইকন URL": "Icon URL", "ডাইরেক্ট APK ডাউনলোড লিংক": "Direct APK Download Link", "স্ক্রিনশট URL (কমা দিয়ে, ঐচ্ছিক)": "Screenshot URLs (comma-separated, optional)", "অ্যাপের বিস্তারিত বিবরণ ও ফিচার": "App Description & Features", "পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন": "Submit Payment Info & App", "আমার সাবমিশনের স্ট্যাটাস": "My Submission Status", "সম্প্রতি দেখা": "Recently Viewed", "সেরা রেটিং": "Top Rated", "কম সাইজ": "Smallest Size", "এখনো কোনো অ্যাপ প্রকাশ করা হয়নি।": "No apps have been published yet.", "অ্যাডমিন প্যানেল থেকে আপনার প্রথম অ্যাপ যোগ করুন।": "Add your first app from the admin panel.", "অ্যাডমিন লগইন": "Admin Login", "অ্যাডমিন কন্ট্রোল সেন্টার": "Admin Control Center", "আপলোড": "Upload", "স্টোর অ্যাপ": "Store App", "ব্যানার": "Banner", "অ্যাডমিন রিপোর্ট ইনবক্স": "Admin Report Inbox", "অ্যাডমিন অ্যাক্সেস নেই": "No Admin Access", "অ্যাপস স্টোরে ফিরে যান": "Back to App Store", "অ্যাপ খুলুন →": "Open App →", "ইনস্টল করুন": "Install", "আপডেট করুন": "Update", "ইনস্টল্ড ✓": "Installed ✓", "ডাউনলোড হচ্ছে...": "Downloading...", "ইনস্টলিং...": "Installing...", "রিভিউ ও মতামত": "Reviews & Feedback", "অ্যাপ সম্পর্কে": "About App", "অ্যাপের লিংক শেয়ার করুন": "Share App Link", "রিপোর্ট করুন (লিংক নষ্ট / সমস্যা)": "Report (Broken Link / Issue)", "নীতিমালা": "Policy", "অ্যাপ, গেম বা টুলস খুঁজুন...": "Search apps, games, or tools...", "পেজ লোড হচ্ছে": "Loading page", "সব": "All", "টুলস": "Tools", "গেমস": "Games", "মিডিয়া": "Media", "ইউটিলিটি": "Utility", "সোশ্যাল": "Social", "কোনো অ্যাপ সেভ করা নেই": "No saved apps", "যেকোনো অ্যাপের বিস্তারিত পেজ থেকে বুকমার্ক করে রাখতে পারেন।": "You can bookmark any app from its details page.", "স্মার্ট গাইড": "Smart Guide", "ক্যাটাগরি *": "Category *", "ভার্সন *": "Version *", "সাইজ *": "Size *", "আইকন URL *": "Icon URL *", "সুরক্ষিত অ্যাকাউন্ট": "Protected Account", "সাপোর্ট ও তথ্য": "Support & Info", "ভাষা / Language": "Language / ভাষা", "সম্পূর্ণ পেজ বাংলা বা ইংরেজিতে পরিবর্তন করুন": "Switch the entire page between Bengali and English", "বাংলা": "Bengali"}, I18N_MAP, {"\"কপি নম্বর\" চাপলে নম্বরটি ক্লিপবোর্ডে কপি হবে।": "Tap \"Copy Number\" to copy the number to your clipboard.", "অ্যাপটির ফিচার ও ব্যবহারবিধি লিখুন *": "Describe the app features and usage *", "আইকন URL (https://...) *": "Icon URL (https://...) *", "আপনার পছন্দের শিরোনাম": "Your title", "আপলোড করা অ্যাপ খুঁজুন...": "Search uploaded apps...", "এখনই দেখুন": "View now", "প্যাকেজ আইডি (ঐচ্ছিক, যেমন: com.example.app)": "Package ID (optional, e.g. com.example.app)", "প্রোফাইল এডিট করুন": "Edit profile", "প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন": "Change profile photo and background", "ব্যানারের বিবরণ লিখুন": "Write the banner description", "ভার্সন (v1.0)*": "Version (v1.0)*", "ভিডিওর সাউন্ড চালু করুন": "Turn video sound on", "ভিডিওর সাউন্ড বন্ধ করুন": "Turn video sound off", "ভেরিফায়েড অ্যাকাউন্ট": "Verified account", "যেমন: বিশেষ অফার": "e.g. Special offer", "সম্প্রতি দেখা অ্যাপ": "Recently viewed apps", "সরাসরি কল": "Direct call", "সাইজ (15 MB)*": "Size (15 MB)*", "সাউন্ড চালু / বন্ধ": "Sound on / off", "সাউন্ড চালু করুন": "Turn sound on", "সাউন্ড বন্ধ করুন": "Turn sound off", "স্ক্রিনশট URL (কমা দিয়ে একাধিক লিংক)": "Screenshot URLs (comma-separated)", "সহজ APK ডাউনলোড": "Easy APK Download", "এক ট্যাপে ডাউনলোড লিংক খুলুন এবং পছন্দের অ্যাপ সেভ করে রাখুন।": "Open the download link in one tap and save your favourite apps.", "✓ ডাউনলোড হিস্ট্রি": "✓ Download History", "অ্যাডমিন লগইন": "Admin Login", "কপি নম্বর বাটনে চাপ দিয়ে নম্বরটি কপি করুন।": "Tap Copy Number to copy the number.", "সোয়াইপ করে ছবি বদলান • ছবির ওপর ডাবল ট্যাপ করে জুম ইন/আউট করুন": "Swipe to change images • Double-tap an image to zoom", "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন করার পর ডাউনলোড শুরু করতে পারবেন।": "Sign in with your Google (Gmail) account to enable APK downloads and version tracking. You can start the download after signing in.", "এই অ্যাপের ডাউনলোড লিংক নেই": "This app has no download link", "ডাউনলোড শুরু করতে আবার ইনস্টল বাটনে চাপুন": "Tap Install again to start the download", "ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।": "Download link opened. Install the file once it finishes.", "বাকি তথ্য পূরণ করে \"পাবলিশ করুন\" চাপুন": "Fill in the remaining details and tap \"Publish\"", "সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন": "Enter a valid HTTP/HTTPS download link", "প্রোফাইল শুধু এই ডিভাইসে সেভ হয়েছে": "Profile saved on this device only", "ভেরিফায়েড অ্যাকাউন্ট": "Verified account", "স্ক্রিনশট URL (কমা দিয়ে একাধিক লিংক)": "Screenshot URLs (comma-separated)", "কপি নম্বর বাটনে চাপ দিয়ে নম্বরটি কপি করুন।": "Tap Copy Number to copy the number.", "সোয়াইপ করে ছবি বদলান • ছবির ওপর ডাবল ট্যাপ করে জুম ইন/আউট করুন": "Swipe to change images • Double-tap an image to zoom", "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন করার পর ডাউনলোড শুরু করতে পারবেন।": "Sign in with your Google (Gmail) account to enable APK downloads and version tracking. You can start the download after signing in.", "ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।": "Download link opened. Install the file once it finishes.", "প্রোফাইল শুধু এই ডিভাইসে সেভ হয়েছে": "Profile saved on this device only"});
     Object.assign(FULL_BN_TO_EN, {"\"ইনস্টল করুন\"": "\"Install\"", "\"কপি নম্বর\" চাপলে নম্বরটি ক্লিপবোর্ডে কপি হবে।": "Tap \"Copy number\" to copy it to the clipboard.", "APK ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড ও ইনস্টল সম্পন্ন করতে পরের ধাপ অনুসরণ করুন।": "APK download link opened. Follow the next step to finish downloading and installing.", "BD App Store ইতিমধ্যেই অ্যাপ হিসেবে ইনস্টল করা আছে!": "BD App Store is already installed as an app!", "BD App Store সফলভাবে ইনস্টল হচ্ছে!": "BD App Store is installing!", "BD App Store সফলভাবে ইনস্টল হয়েছে!": "BD App Store installed successfully!", "Google লগইন সফল!": "Google login successful!", "Safari-তে Share (↑) বাটনে চেপে \"Add to Home Screen\" সিলেক্ট করুন": "In Safari, tap Share (↑) and choose \"Add to Home Screen\"", "অনুমোদন ব্যর্থ হয়েছে। Firebase Rules ও সংযোগ পরীক্ষা করুন।": "Approval failed. Check Firebase Rules and your connection.", "অনুমোদনের অনুমতি নেই বা সাবমিশন পাওয়া যায়নি": "No permission to approve, or submission not found", "অ্যাকাউন্ট থাকলে রিসেট লিংক ইমেইলে যাবে": "If the account exists, a reset link will be emailed", "অ্যাডমিন লগইন সফল!": "Admin login successful!", "অ্যাডমিন সাবমিশন লোড হয়নি। Firebase Rules পরীক্ষা করুন।": "Could not load admin submissions. Check Firebase Rules.", "অ্যাপ": "App", "অ্যাপ ডিলিট হয়েছে": "App deleted", "অ্যাপ স্টোরটি দেখতে ব্রাউজারে JavaScript চালু করুন।": "Turn on JavaScript to view the app store.", "অ্যাপটির ফিচার ও ব্যবহারবিধি লিখুন *": "Write the app's features and how to use it *", "অ্যাপের ক্যাশ পরিষ্কার হয়েছে!": "App cache cleared!", "অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।": "Could not load apps. Check your internet and Firebase Rules.", "অ্যাপের নাম ও ডেভেলপারের নাম পূরণ করুন": "Enter the app name and developer name", "অ্যাপের লিংক কপি হয়েছে!": "App link copied!", "আইকন URL (https://...) *": "Icon URL (https://...) *", "আইকন ও HD স্ক্রিনশট URL": "Icon and HD screenshot URLs", "আইকন ও ছবি": "Icon and images", "আগে ইমেইল লিখুন": "Enter your email first", "আপডেট ব্যর্থ হয়েছে—আবার চেষ্টা করুন": "Update failed, please try again", "আপনার GitHub রিপোজিটরিতে একটি Release তৈরি করে .apk ফাইল আপলোড করুন। এরপর ফাইলের ডাউনলোড লিংকটি কপি করে দিন—এটি সবচেয়ে দ্রুত ও স্থায়ী।": "Create a Release in your GitHub repository and upload the .apk file. Then copy its download link. This is the fastest and most durable option.", "আপনার অ্যাপের মূল ফিচার ও ব্যবহারবিধি লিখুন...": "Write your app's main features and how to use it...", "আপনার আইকন ও স্ক্রিনশট আপলোড করুন।": "Upload your icon and screenshots.", "আপনার আপলোড রেডিনেস চেকলিস্ট": "Your upload readiness checklist", "আপনার নাম *": "Your name *", "আপনার নাম লিখুন": "Enter your name", "আপনার পছন্দের শিরোনাম": "Your preferred title", "আপনার মোবাইল ব্যাংকিং অ্যাপ থেকে Send Money অপশনে গিয়ে ৳2,000 পাঠান (নিয়মিত ফি ৳5,000 থেকে ৬০% ছাড়)।": "In your mobile banking app, choose Send Money and send ৳2,000 (60% off the regular ৳5,000 fee).", "আপনার যদি APK হোস্টিং বা ইমেজ লিংক তৈরি করতে অসুবিধা হয়, তাহলে কোনো চিন্তা নেই—আপনি অ্যাডমিন সহায়তা মোড বেছে নিতে পারেন। আমাদের টিম আপনার হয়ে সবকিছু সাজিয়ে লাইভ করে দেবে।": "If APK hosting or image links are difficult for you, choose Admin Assistance mode. Our team will prepare everything and publish it for you.", "আপনার রিভিউ ও মতামত সফলভাবে পোস্ট হয়েছে!": "Your review was posted!", "আপনি ইতিমধ্যেই এই অ্যাপে রিভিউ দিয়েছেন!": "You have already reviewed this app!", "আপলোড করা অ্যাপ খুঁজুন...": "Search uploaded apps...", "আপলোড শেষে অবশ্যই Direct Link (যার শেষে .png বা .jpg থাকে) কপি করুন।": "After uploading, copy the Direct Link (ending in .png or .jpg).", "ইনস্টল বাতিল করা হয়েছে": "Installation cancelled", "ইমেইল বা পাসওয়ার্ড ভুল!": "Wrong email or password!", "উপর-নিচ (Y%)": "Vertical (Y%)", "উপরে যান": "Back to top", "এই Android WebView-তে Google Login ব্লক হতে পারে। আপাতত Chrome-এ মূল ওয়েবসাইট খুলে Login করুন। APK-এর ভেতরে Login চালাতে HopWeb-এর Native Google Sign-In/External Browser callback প্রয়োজন।": "Google Login may be blocked in this Android WebView. For now, open the main website in Chrome and log in. In-app login needs HopWeb's Native Google Sign-In or an external browser callback.", "এই TrxID টি ইতিমধ্যেই ব্যবহার করা হয়েছে!": "This TrxID has already been used!", "এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!": "This app is already installed!", "এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে! আনইনস্টল করলে ডিটেইলস থেকে রিসেট করুন।": "This app is already installed! If you uninstall it, reset it from Details.", "এই অ্যাপের ডাউনলোড লিংক নেই": "This app has no download link", "এই ব্যানার মুছুন": "Delete this banner", "এই ব্যানার সেভ করুন": "Save this banner", "এক মিনিট পর আবার রিপোর্ট করুন": "Please report again after a minute", "একাধিক স্ক্রিনশট দিতে প্রতিটি লিংকের মাঝে একটি কমা (,) ব্যবহার করুন।": "Separate multiple screenshot links with a comma (,).", "এখনই দেখুন": "View now", "কপি করা যায়নি": "Could not copy", "কপি নম্বর বাটনে চাপ দিয়ে নম্বরটি কপি করুন।": "Tap the Copy Number button to copy the number.", "কল করুন (01906684756)": "Call (01906684756)", "কিভাবে আপলোড করবেন? (বিস্তারিত গাইড)": "How to upload? (Detailed guide)", "কোনো অ্যাপ পাওয়া যায়নি।": "No apps found.", "গুরুত্বপূর্ণ: একই TrxID দ্বিতীয়বার ব্যবহার করা যাবে না। যে নম্বর থেকে টাকা পাঠিয়েছেন, ফর্মে ঠিক সেই নম্বরটিই লিখুন।": "Important: a TrxID cannot be used twice. Enter the exact number you sent money from.", "চমৎকার! আপনার সব ধাপ প্রস্তুত—এখন অ্যাপ সাবমিট করুন।": "Great! All steps are ready. Submit your app now.", "চাপলে যে পপআপটি আসে, সেখানে": "In the popup that appears,", "ছবি": "Image", "ছবি পরিবর্তন করুন": "Change photo", "ছবি প্রসেস করতে সমস্যা হয়েছে—অন্য ছবি চেষ্টা করুন": "Could not process the image, try another", "ছবির সাইজ ৫ MB-এর কম হতে হবে": "Image must be under 5 MB", "ছোট সাইজ সক্রিয়": "Small size enabled", "টুলস / গেমস / মিডিয়া / ইউটিলিটি / সোশ্যাল": "Tools / Games / Media / Utility / Social", "ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।": "Download link opened. Install the file after it downloads.", "ডাউনলোড শুরু করতে আবার ইনস্টল বাটনে চাপুন": "Tap Install again to start the download", "ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে": "Download history cleared", "ডিভাইস স্ট্যাটাস সিঙ্ক সম্পন্ন হয়েছে": "Device status synced", "ডিভাইস স্ট্যাটাস সিঙ্ক হয়েছে (ব্রাউজার স্যান্ডবক্সে ম্যানুয়াল রিসেটও সক্রিয়)": "Device status synced (manual reset is also available in the browser sandbox)", "ডিলিট ব্যর্থ": "Delete failed", "দয়া করে একটি সঠিক ছবি (JPG/PNG/WebP) সিলেক্ট করুন": "Please select a valid image (JPG/PNG/WebP)", "দয়া করে একটি সঠিক ব্যাকগ্রাউন্ড ছবি (JPG/PNG/WebP) সিলেক্ট করুন": "Please select a valid background image (JPG/PNG/WebP)", "দয়া করে ১ থেকে ৫ স্টার নির্বাচন করুন": "Please choose 1 to 5 stars", "নম্বর কপি করা যায়নি—আবার চেষ্টা করুন": "Could not copy the number, try again", "না": "No", "নামের জন্য সর্বোচ্চ ২০টি অক্ষর (স্পেসসহ) ব্যবহার করা যাবে": "Name can be at most 20 characters (including spaces)", "নিরাপদ APK ডাউনলোড, ভার্সন ট্র্যাকিং এবং ইনস্টল পারমিশন সক্রিয় করতে আগে Google (Gmail) একাউন্টে লগইন করুন। লগইন করার পর ডাউনলোড শুরু করতে পারবেন।": "Log in with Google (Gmail) first to enable safe APK download, version tracking and install permission. You can download after logging in.", "নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।": "Safe, fast, Play Store style download and install.", "নোট: এখানে সরাসরি .mp4 বা .webm ভিডিও ফাইলের URL দিন; YouTube watch/share link নয়।": "Note: enter a direct .mp4 or .webm file URL, not a YouTube watch/share link.", "পপআপ চালু রাখুন": "Keep popup enabled", "পপআপ বিবরণ (Subtitle)": "Popup description (Subtitle)", "পপআপ শিরোনাম (Title)": "Popup title", "পাবলিশ পেজের Step 01 থেকে বিকাশ, নগদ বা রকেট নির্বাচন করুন।": "Choose bKash, Nagad or Rocket in Step 01 of the publish page.", "পাসওয়ার্ড ভুলে গেছেন?": "Forgot password?", "পেমেন্ট ও লিংক": "Payment and links", "পেমেন্ট ও লিংক যাচাই": "Payment and link verification", "প্যাকেজ আইডি (ঐচ্ছিক, যেমন: com.example.app)": "Package ID (optional, e.g. com.example.app)", "প্রতিটি ধাপ ভালোভাবে পড়ে সম্পন্ন করে পাশে থাকা চেকবক্সে টিক দিন। সব ৬টি ধাপ প্রস্তুত হলেই সরাসরি ফর্ম পূরণ করে সাবমিট করুন।": "Read and complete each step, then tick its checkbox. When all 6 are ready, fill in the form and submit.", "প্রোফাইল এডিট করুন": "Edit profile", "প্রোফাইল থেকে Google একাউন্টে লগইন করুন": "Log in to your Google account from Profile", "প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন": "Change profile picture and background", "ফটো সাইজ / জুম (Custom Size)": "Photo size / zoom (Custom Size)", "ফরম্যাট: PNG বা JPG": "Format: PNG or JPG", "ফর্মটি নির্ভুলভাবে পূরণ করলে অ্যাডমিনের রিভিউ প্রক্রিয়া অনেক দ্রুত সম্পন্ন হয়। নিচের ফরম্যাট অনুসরণ করুন:": "An accurately filled form is reviewed much faster. Follow the format below:", "ফাইল আপলোড করার পর ডাইরেক্ট শেয়ার লিংক কপি করুন। পাসওয়ার্ড প্রটেক্টেড বা মেয়াদোত্তীর্ণ লিংক দিবেন না।": "After uploading, copy the direct share link. Do not use password-protected or expired links.", "ফিচার্ড ব্যানারে হাইলাইট করুন": "Highlight in featured banner", "বাকি তথ্য পূরণ করে \"পাবলিশ করুন\" চাপুন": "Fill in the remaining details and tap \"Publish\"", "বাটন দেখান": "Show button", "বাটনে ক্লিক করলে সরাসরি নিচের ডাইরেক্ট APK লিংকটি ডাউনলোড/ইনস্টল হবে। লিংক ফাঁকা থাকলে PWA ইনস্টল প্রম্পট চালু হবে।": "The button downloads or installs the direct APK link below. If empty, the PWA install prompt opens.", "বায়োর জন্য সর্বোচ্চ ১৫০টি অক্ষর ব্যবহার করা যাবে": "Bio can be at most 150 characters", "বিকাশ, নগদ বা রকেটে Send Money করে TrxID সংগ্রহ": "Send Money via bKash, Nagad or Rocket and get the TrxID", "বিবরণ": "Description", "বিবরণে অ্যাপটির মূল কাজ, বিশেষ ফিচার, প্রয়োজনীয় Android ভার্সন ও ব্যবহারের সহজ নিয়ম সংক্ষেপে পয়েন্ট আকারে লিখুন।": "Briefly list the app's purpose, key features, required Android version and basic usage.", "বের হতে চাইলে আবার ব্যাক চাপুন": "Press back again to exit", "ব্যবহারকারীরা যাতে কোনো ঝামেলা ছাড়াই দ্রুত আপনার অ্যাপটি ডাউনলোড করতে পারেন, সেজন্য নিচের যেকোনো একটি বিশ্বস্ত মাধ্যম ব্যবহার করুন:": "Use any of these trusted options so users can download your app easily:", "ব্যাকগ্রাউন্ড ছবি প্রসেস করতে সমস্যা হয়েছে": "Could not process the background image", "ব্যানার ভিডিও লোড হয়নি—Direct MP4/WebM URL পরীক্ষা করুন": "Banner video failed to load. Check the direct MP4/WebM URL", "ব্যানার মুছতে সমস্যা হয়েছে": "Could not delete the banner", "ব্যানার সেভ হয়নি—Firebase Rules ও ইন্টারনেট পরীক্ষা করুন": "Banner not saved. Check Firebase Rules and internet", "ব্যানার ১": "Banner 1", "ব্যানার ২": "Banner 2", "ব্যানার ৩": "Banner 3", "ব্যানার ৪": "Banner 4", "ব্যানার ৫": "Banner 5", "ব্যানারের বিবরণ লিখুন": "Write the banner description", "ব্রাউজারের মেনু (⋮) থেকে \"Install app\" বা \"Add to Home screen\" চাপুন": "Choose \"Install app\" or \"Add to Home screen\" from the browser menu (⋮)", "ভার্সন (Version)": "Version", "ভার্সন (v1.0)*": "Version (v1.0)*", "ভার্সন (ঐচ্ছিক)": "Version (optional)", "ভিডিও (MP4/WebM)": "Video (MP4/WebM)", "ভিডিও চালু হলে এই ভলিউম ব্যবহার হবে। দর্শক ব্যানারের 🔊 আইকন থেকে সাউন্ড বন্ধ/চালু করতে পারবেন। ব্রাউজারের autoplay নীতিতে সাউন্ড চালাতে প্রথমে ট্যাপ লাগতে পারে।": "This volume is used when the video plays. Viewers can mute or unmute with the 🔊 icon. Browser autoplay rules may require a tap first.", "ভিডিওর Direct URL (MP4/WebM)": "Direct video URL (MP4/WebM)", "ভিডিওর সাউন্ড / ভলিউম": "Video sound / volume", "ভিডিওর সাউন্ড চালু করুন": "Turn on video sound", "ভেরিফায়েড অ্যাকাউন্ট": "Verified account", "মতামত দিতে প্রথমে Google (Gmail) দিয়ে লগইন করুন": "Log in with Google (Gmail) first to leave a review", "মুছতে সমস্যা হয়েছে": "Could not delete", "যা কখনোই গ্রহণযোগ্য নয়:": "Never acceptable:", "যেমন: BL45X9K2PQ": "e.g. BL45X9K2PQ", "যেমন: SmartCalc Pro": "e.g. SmartCalc Pro", "যেমন: বিশেষ অফার": "e.g. Special offer", "যেমন: সোবুজ ইসলাম": "e.g. Sobuj Islam", "রিকোয়েস্ট বাতিল করা যায়নি। আবার চেষ্টা করুন।": "Could not cancel the request. Try again.", "রিকোয়েস্ট বাতিল করা হয়েছে": "Request cancelled", "রিপোর্ট পাঠাতে সমস্যা হয়েছে": "Could not send the report", "রিপোর্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করবেন।": "Report sent! An admin will check it.", "রিপোর্ট মুছে ফেলা হয়েছে": "Report deleted", "রিপোর্ট লোড হয়নি। Firebase Rules পরীক্ষা করুন।": "Could not load reports. Check Firebase Rules.", "রিভিউ পোস্ট করতে সমস্যা হয়েছে": "Could not post the review", "রিসেট লিংক পাঠানো যায়নি": "Could not send the reset link", "রেটিং ও মতামত দিতে আগে Gmail দিয়ে লগইন করুন": "Log in with Gmail first to rate and review", "লগআউট সম্পন্ন হয়েছে": "Logged out", "লগইন করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও কমেন্ট করতে পারবেন এবং আপনার তথ্য সুরক্ষিত থাকবে।": "Log in to get install permission, reviews and comments, with your information kept safe.", "লগইন সফল! ইনস্টল পারমিশন দেওয়া হয়েছে।": "Login successful! Install permission granted.", "লিংক কপি করা যায়নি": "Could not copy the link", "লোকাল ফাইল থেকে Google Login করা যাবে না। মূল ওয়েবসাইট Chrome-এ খুলুন।": "Google Login does not work from a local file. Open the main website in Chrome.", "শুধু অ্যাডমিন এটি পরিবর্তন করতে পারবেন": "Only an admin can change this", "শুধু অ্যাডমিন ব্যানার পরিবর্তন করতে পারবেন": "Only an admin can change banners", "শুধু অ্যাডমিন ব্যানার মুছতে পারবেন": "Only an admin can delete banners", "শুধু অ্যাডমিন রিকোয়েস্ট বাতিল করতে পারবেন": "Only an admin can reject requests", "শুধুমাত্র স্টোরের ওনার অ্যাপ আপলোড, এডিট ও অনুমোদন করতে পারবেন।": "Only the store owner can upload, edit and approve apps.", "সংখ্যা: ২–৫টি ক্লিয়ার ছবি": "Count: 2–5 clear images", "সঠিক Direct MP4/WebM ভিডিও URL দিন": "Enter a valid direct MP4/WebM video URL", "সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন": "Enter a valid HTTP/HTTPS download link", "সঠিক HTTP/HTTPS লিংক দিন": "Enter a valid HTTP/HTTPS link", "সঠিক TrxID লিখুন": "Enter a valid TrxID", "সঠিক ছবির HTTP/HTTPS URL দিন": "Enter a valid HTTP/HTTPS image URL", "সঠিক সাইজ ও Direct Image Link নেওয়ার নিয়ম": "How to get the right size and Direct Image Link", "সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (ইংরেজি সংখ্যায়)": "Enter a valid 11-digit mobile number (English digits)", "সব সেভড অ্যাপ মুছে ফেলা হয়েছে": "All saved apps removed", "সম্প্রতি দেখা অ্যাপ": "Recently viewed apps", "সম্প্রতি দেখা তালিকা মুছে ফেলা হয়েছে": "Recently viewed list cleared", "সরাসরি ইনস্টল অনুরোধ পাঠানো হয়েছে...": "Direct install request sent...", "সরাসরি ইনস্টল প্রক্রিয়া শুরু হয়েছে...": "Direct installation started...", "সরাসরি কল": "Direct call", "সর্বশেষ আপডেট সক্রিয়": "Sorted by latest update", "সর্বাধিক ডাউনলোড সক্রিয়": "Sorted by most downloads", "সর্বোচ্চ রেটিং সক্রিয়": "Sorted by highest rating", "সাইজ (15 MB)*": "Size (15 MB)*", "সাইজ: 512 × 512 px (বর্গাকার)": "Size: 512 × 512 px (square)", "সাউন্ড চালু / বন্ধ": "Sound on / off", "সাবমিট করা যায়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।": "Could not submit. Check internet and Firebase Rules.", "সাবমিশন সফল! অ্যাডমিন যাচাই করে লাইভ করবেন।": "Submitted! An admin will verify and publish it.", "সাবমিশন স্ট্যাটাস ট্র্যাকিং ও নতুন ভার্সন প্রকাশ": "Submission status tracking and new version releases", "সীমিত সময়ের ছাড়ে আপনি বাঁচাচ্ছেন": "With this limited offer you save", "সেভ ও আপডেট করুন": "Save and update", "সেভ করতে সমস্যা হয়েছে": "Could not save", "সোয়াইপ করে ছবি বদলান • ছবির ওপর ডাবল ট্যাপ করে জুম ইন/আউট করুন": "Swipe to change images • Double-tap to zoom", "স্ক্রিনশট (ঐচ্ছিক)": "Screenshots (optional)", "স্ক্রিনশট URL (কমা দিয়ে একাধিক লিংক)": "Screenshot URLs (comma separated)", "স্টোর অ্যাডমিন": "Store admin", "স্টোর অ্যাপ ও ইনস্টল পপআপ আপডেট হয়েছে!": "Store app and install popup updated!", "স্টোর অ্যাপ ও ইনস্টল পপআপ সেটিংস": "Store app and install popup settings", "স্টোর লিংক কপি হয়েছে!": "Store link copied!", "স্টোর সেটিংস লোড হয়নি। Firebase Rules পরীক্ষা করুন।": "Could not load store settings. Check Firebase Rules.", "স্পেশাল অফার • 60% ছাড়": "Special offer • 60% off", "স্মার্ট ফর্ম ও ভার্সন ফরম্যাট": "Smart form and version format", "স্লট নির্বাচন করে মিডিয়া, ক্রম, লেখা, লিংক ও ভিডিও ভলিউম নিয়ন্ত্রণ করুন। সব ব্যানার একই মাপে দেখাবে। ভিডিও চলার সময় শেষ না হওয়া পর্যন্ত স্লাইড বদলাবে না। সর্বোচ্চ ৫টি ব্যানার।": "Pick a slot to control media, order, text, link and video volume. All banners show at one size. A playing video finishes before the slide changes. Maximum 5 banners.", "০১–০৬ ধাপ": "Steps 01–06", "১. মূল তথ্য": "1. Basic info", "১১ সংখ্যার মোবাইল নম্বর দিন": "Enter an 11-digit mobile number", "২. লিংক ও মিডিয়া": "2. Links and media", "৩. বিস্তারিত বিবরণ": "3. Full description", "৳2,000": "৳2,000", "৳3,000": "৳3,000", "৳5,000": "৳5,000", "✓ ইনস্টল পারমিশন": "✓ Install permission", "✓ ডাউনলোড হিস্ট্রি": "✓ Download history", "✓ ফাস্ট ডাউনলোড": "✓ Fast download", "✓ ভেরিফায়েড APK": "✓ Verified APK", "✓ রিভিউ ও রেটিং": "✓ Reviews and ratings", "✓ সেফ লগ": "✓ Safe log", "👑 অ্যাডমিন": "👑 Admin", "সমস্যা জানান": "Report a problem", "যেমন: লিংক কাজ করে না": "e.g. the link does not work", "পাঠান": "Send"});
     Object.assign(FULL_BN_TO_EN, {"মুছুন": "Delete", "এই ব্যানারটি মুছে ফেলবেন?": "Delete this banner?", "ডাউনলোড হিস্ট্রি মুছে ফেলবেন?": "Clear download history?", "সম্প্রতি দেখা তালিকা মুছে ফেলবেন?": "Clear recently viewed?", "সব সেভড অ্যাপ মুছে ফেলবেন?": "Remove all saved apps?", "সার্চ মুছুন": "Clear search", "প্রোফাইল খুলুন": "Open profile"});
+    Object.assign(FULL_BN_TO_EN, {"আপনার অ্যাপ পাবলিশ করুন": "Publish Your App", "গাইড ?": "Guide ?", "পাবলিশিং ফি": "Publishing fee", "৳3,000 সাশ্রয়": "Save ৳3,000", "পেমেন্ট মাধ্যম": "Payment method", "বিকাশ": "bKash", "নগদ": "Nagad", "রকেট": "Rocket", "কপি": "Copy", "কপি হয়েছে": "Copied", "পেমেন্টের তথ্য": "Payment details", "আপনার নাম *": "Your Name *", "প্রেরকের নম্বর *": "Sender Number *", "ট্রানজেকশন আইডি *": "Transaction ID *", "অ্যাপের তথ্য": "App information", "নিজে আপলোড": "Self Upload", "অ্যাডমিনের সাহায্য": "Admin Assisted", "অ্যাপের নাম *": "App Name *", "ক্যাটাগরি *": "Category *", "ভার্সন *": "Version *", "সাইজ *": "Size *", "ফাইল ও লিংক": "Files & links", "আইকন URL *": "Icon URL *", "APK লিংক *": "APK Link *", "স্ক্রিনশট": "Screenshots", "বিবরণ *": "Description *", "রিভিউর জন্য সাবমিট করুন • ৳2,000": "Submit for Review • ৳2,000", "আমার সাবমিশন": "My submissions", "সর্বশেষ ১০টি": "Latest 10", "এখনো কোনো অ্যাপ জমা দেওয়া হয়নি": "No apps submitted yet", "যেমন: সবুজ ইসলাম": "e.g. Sobuj Islam", "যেমন: SmartCalc Pro": "e.g. SmartCalc Pro", "যেমন: BL45X9K2PQ": "e.g. BL45X9K2PQ", "কমা দিয়ে একাধিক লিংক দিন": "Optional, comma separated links", "অ্যাপের ফিচার ও ব্যবহারবিধি লিখুন...": "Main features and how to use it...", "লিংক কাজ করছে না": "Link not working", "৳2,000 Send Money করুন (bKash)": "Send Money ৳2,000 to (bKash)", "৳2,000 Send Money করুন (Nagad)": "Send Money ৳2,000 to (Nagad)", "৳2,000 Send Money করুন (Rocket)": "Send Money ৳2,000 to (Rocket)"});
     const FULL_EN_TO_BN = {};
     Object.entries(FULL_BN_TO_EN).forEach(([bn, en]) => {
       if (bn && en && !FULL_EN_TO_BN[en]) {
@@ -7790,42 +7798,123 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
 })();
 </script>
 
+<style id="pb-gallery-style">
+.pb-cover{position:relative;display:block;width:100%;height:220px;margin-top:8px;padding:0;border:0;border-radius:16px;overflow:hidden;background:#0b0f17;cursor:pointer}
+.pb-cover[hidden]{display:none}
+.pb-cover img{width:100%;height:100%;object-fit:contain}
+.pb-cover i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center}
+.pb-cover i svg{width:26px;height:26px}
+.pb-cover em{position:absolute;right:10px;bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font:700 12px sans-serif;font-style:normal}
+.pb-gal{position:fixed;inset:0;z-index:200;background:#05070b;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pb-gal-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(5,7,11,.92);color:#fff;font:700 15px sans-serif}
+.pb-gal-bar button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px}
+.pb-gal-list{max-width:640px;margin:0 auto;padding:6px 12px 40px;display:flex;flex-direction:column;gap:16px}
+.pb-gal figure{position:relative;margin:0;min-height:160px;display:flex;align-items:center;justify-content:center;border-radius:16px;overflow:hidden;background:#111827}
+.pb-gal figure img{width:100%;height:auto;display:block}
+.pb-gal figcaption{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font:700 12px sans-serif}
+.pb-gal p{color:#fca5a5;font-size:13px}
+</style>
 <script id="pb-previews">
-// Small image previews beside the Icon URL and Screenshots fields
+// Icon preview, screenshot cover and full-screen scrolling gallery
 (function () {
-  var form = document.getElementById('publicSubmitForm');
-  if (!form) return;
-  var icon = document.getElementById('sIcon'), shots = document.getElementById('sScreenshots');
-  var iconBox = document.getElementById('pbIconThumb'), shotBox = document.getElementById('pbShotThumb'), more = document.getElementById('pbMoreShots');
-  var blank = iconBox.innerHTML;
-  function safe(u) { return /^https?:\/\/\S+$/i.test(u) ? u : ''; }
-  function fill(box, url) {
-    box.innerHTML = blank; box.onclick = null;
-    if (!url) return;
-    var img = new Image();
-    img.alt = 'Preview';
-    img.onload = function () {
-      box.innerHTML = ''; box.appendChild(img);
-      box.onclick = function () { window.open(url, '_blank', 'noopener'); };
-    };
-    img.src = url;
+  var EXPAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  function clean(u) {
+    u = (u || '').trim();
+    if (!/^https?:\/\/\S+$/i.test(u)) return '';
+    var drive = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+    if (drive) return 'https://drive.google.com/thumbnail?id=' + drive[1] + '&sz=w1600';
+    return window.normalizeImageUrl ? window.normalizeImageUrl(u) : u;
   }
-  function update() {
-    fill(iconBox, safe(icon.value.trim()));
-    var list = shots.value.split(',').map(function (u) { return safe(u.trim()); }).filter(Boolean).slice(0, 20);
-    fill(shotBox, list[0] || '');
-    more.innerHTML = '';
-    list.slice(1).forEach(function (u) {
-      var box = document.createElement('div');
-      box.className = 'pb-thumb';
-      more.appendChild(box);
-      fill(box, u);
+  function links(value) { return value.split(/[\s,]+/).map(clean).filter(Boolean); }
+
+  var gallery = null;
+  function removeGallery() {
+    if (!gallery) return;
+    gallery.remove(); gallery = null;
+    document.documentElement.style.overflow = '';
+  }
+  function closeGallery() { if (history.state && history.state.pbGallery) history.back(); else removeGallery(); }
+  window.addEventListener('popstate', function (e) {
+    if (gallery) { e.stopImmediatePropagation(); removeGallery(); }
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gallery) closeGallery(); });
+
+  function openGallery(list) {
+    removeGallery();
+    gallery = document.createElement('div');
+    gallery.className = 'pb-gal';
+    gallery.setAttribute('role', 'dialog');
+    gallery.setAttribute('aria-modal', 'true');
+    gallery.innerHTML = '<div class="pb-gal-bar"><span></span><button type="button" aria-label="বন্ধ করুন">✕</button></div><div class="pb-gal-list"></div>';
+    gallery.querySelector('span').textContent = list.length + (list.length > 1 ? ' Photos' : ' Photo');
+    gallery.querySelector('button').onclick = closeGallery;
+    var box = gallery.querySelector('.pb-gal-list');
+    list.forEach(function (url, i) {
+      var fig = document.createElement('figure'), img = new Image(), cap = document.createElement('figcaption');
+      cap.textContent = (i + 1) + ' / ' + list.length;
+      img.alt = 'Screenshot ' + (i + 1);
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = function () { var p = document.createElement('p'); p.textContent = 'লিংক কাজ করছে না'; img.replaceWith(p); };
+      img.src = url;
+      fig.append(img, cap);
+      box.appendChild(fig);
+    });
+    document.body.appendChild(gallery);
+    document.documentElement.style.overflow = 'hidden';
+    history.pushState(Object.assign({}, history.state, { pbGallery: true }), '');
+  }
+
+  // keeps a preview in step with its field, including values filled in by the app itself
+  function watch(input, draw) {
+    var last = null;
+    function check() { if (input.value !== last) { last = input.value; draw(last); } }
+    input.addEventListener('change', check);
+    input.addEventListener('paste', function () { setTimeout(check, 0); });
+    setInterval(function () { if (document.activeElement !== input) check(); }, 500);
+    check();
+  }
+
+  ['sScreenshots', 'fScreenshots'].forEach(function (id) {
+    var input = document.getElementById(id);
+    if (!input) return;
+    var cover = document.createElement('button');
+    cover.type = 'button'; cover.className = 'pb-cover'; cover.hidden = true;
+    cover.setAttribute('aria-label', 'সব স্ক্রিনশট দেখুন');
+    input.insertAdjacentElement('afterend', cover);
+    watch(input, function (value) {
+      var list = links(value);
+      cover.hidden = !list.length;
+      cover.innerHTML = '';
+      if (!list.length) return;
+      var img = new Image();
+      img.alt = 'Screenshot 1';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = function () { img.remove(); };
+      img.src = list[0];
+      cover.appendChild(img);
+      cover.insertAdjacentHTML('beforeend', '<i>' + EXPAND + '</i><em>1 / ' + list.length + '</em>');
+      cover.onclick = function () { openGallery(list); };
+    });
+  });
+
+  var icon = document.getElementById('sIcon'), iconBox = document.getElementById('pbIconThumb');
+  if (icon && iconBox) {
+    var blank = iconBox.innerHTML;
+    watch(icon, function (value) {
+      var url = clean(value);
+      iconBox.innerHTML = blank; iconBox.onclick = null;
+      if (!url) return;
+      var img = new Image();
+      img.alt = 'Icon preview';
+      img.referrerPolicy = 'no-referrer';
+      img.onload = function () {
+        if (clean(icon.value) !== url) return;
+        iconBox.innerHTML = ''; iconBox.appendChild(img);
+        iconBox.onclick = function () { openGallery([url]); };
+      };
+      img.src = url;
     });
   }
-  icon.addEventListener('change', update);
-  shots.addEventListener('change', update);
-  form.addEventListener('reset', function () { setTimeout(update, 0); });
-  update();
 })();
 </script>
 </body>
