@@ -149,7 +149,7 @@
     }
     html.light input::placeholder, html.light textarea::placeholder { color: #64748B !important; }
 
-    html.light #modalPanel, html.light #uploadGuidePanel, html.light #proSettingsPanel, html.light .modal-surface {
+    html.light #modalPanel, html.light #uploadGuidePanel, html.light .modal-surface {
       background-color: #FFFFFF !important;
       color: #0F172A !important;
       border-top-color: rgba(15, 23, 42, 0.14) !important;
@@ -161,15 +161,6 @@
       border: 1px solid rgba(15, 23, 42, 0.12) !important;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
       color: #0F172A !important;
-    }
-    html.light #proSettingsPanel button:not(.mode-seg-active):not(.pro-toggle) {
-      background-color: #F1F5F9 !important;
-      color: #0F172A !important;
-      border: 1px solid rgba(15, 23, 42, 0.16) !important;
-    }
-    html.light #proSettingsPanel button:not(.mode-seg-active):not(.pro-toggle):hover {
-      background-color: #E2E8F0 !important;
-      border-color: rgba(37, 99, 235, 0.35) !important;
     }
     html.light #proSettingsPanel .text-blue-400 { color: #1D4ED8 !important; }
     html.light #proSettingsPanel .text-indigo-400, html.light #proSettingsPanel .text-indigo-300 { color: #3730A3 !important; }
@@ -1914,6 +1905,74 @@
     .pf-sheet-item { display:block; width:100%; text-align:left; margin-top:8px; padding:12px; border-radius:12px; background:var(--pf-soft); font-size:13px; font-weight:700; overflow-wrap:anywhere; }
     .pf-sheet-item p { margin-top:5px; font-size:12px; font-weight:500; color:var(--pf-sub); }
   </style>
+  <style id="bd-settings-center">
+    #proSettingsModal { --bg:#090e1a; --card:#121a2b; --ink:#eef2ff; --sub:#8c97b2; --line:#222c42; --soft:#1c2744; --ac:#8ea6ff; --solid:#3b63e6; }
+    html.light #proSettingsModal { --bg:#f3f5fa; --card:#fff; --ink:#0f172a; --sub:#758099; --line:#e7eaf2; --soft:#eef2fd; --ac:#2443b8; --solid:#2443b8; }
+    html[data-accent] #proSettingsModal { --ac:var(--acc); --solid:var(--acc); }
+    #proSettingsModal #proSettingsPanel { background:var(--bg); color:var(--ink); display:block; }
+    #proSettingsModal svg { width:19px; height:19px; flex:none; }
+    #proSettingsModal [hidden], #proSettingsModal .hidden { display:none !important; }
+    .st-wrap { max-width:32rem; margin:0 auto; padding:0 16px calc(28px + env(safe-area-inset-bottom)); }
+    .st-head { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:14px 0 12px; background:var(--bg); }
+    .st-head > div { flex:1; min-width:0; }
+    .st-head h2 { font-size:21px; font-weight:800; line-height:1.3; }
+    .st-head > button { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:12px; background:var(--card); border:1px solid var(--line); }
+    #proSettingsModal small { display:block; font-size:11.5px; line-height:1.5; color:var(--sub); font-weight:500; }
+    #proSettingsModal b { font-size:14px; font-weight:700; }
+    #stBody h3 { font-size:13px; font-weight:800; margin:22px 6px 10px; }
+    #stBody section { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:2px 14px; box-shadow:0 8px 24px rgba(27,47,134,.05); }
+    #stBody section + section, #stBody .st-note + section { margin-top:12px; }
+    .st-row { display:flex; width:100%; align-items:center; gap:13px; min-height:64px; padding:9px 0; text-align:left; cursor:pointer; }
+    .st-row + .st-row { border-top:1px solid var(--line); }
+    .st-row > span { flex:1; min-width:0; overflow-wrap:anywhere; }
+    .st-ic { display:flex; flex:none; align-items:center; justify-content:center; width:40px; height:40px; border-radius:13px; background:var(--soft); color:var(--ac); }
+    .st-ch { display:flex; color:var(--sub); } #proSettingsModal .st-ch svg { width:15px; height:15px; }
+    .st-v { font-style:normal; font-size:11.5px; font-weight:700; color:var(--ac); }
+    .st-search { display:flex; align-items:center; gap:10px; padding:12px 15px; border-radius:16px; background:var(--card); border:1px solid var(--line); color:var(--sub); }
+    .st-search input { flex:1; min-width:0; background:transparent; border:0; outline:0; font-size:13px; color:var(--ink); }
+    .st-hero { display:block; width:100%; margin-top:14px; padding:18px; border-radius:24px; text-align:left; color:#fff; background:radial-gradient(circle at 100% 0,#3f5fe0 0,transparent 60%),linear-gradient(135deg,#1b2f86,#0c1746); box-shadow:0 12px 26px rgba(13,26,79,.25); }
+    #proSettingsModal .st-hero small { color:#b7c3f0; }
+    .st-who { display:flex; align-items:center; gap:12px; } .st-who > span { flex:1; min-width:0; overflow-wrap:anywhere; } .st-who b { color:#fff; }
+    .st-who u { display:flex; flex:none; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; overflow:hidden; border:2px solid rgba(255,255,255,.45); background:rgba(255,255,255,.1); text-decoration:none; font-weight:800; }
+    .st-who u img { width:100%; height:100%; object-fit:cover; }
+    .st-who > i { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:11px; background:rgba(255,255,255,.12); }
+    .st-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; text-align:center; }
+    .st-stats > span { padding:8px; border-radius:14px; background:rgba(255,255,255,.09); } .st-stats b { font-size:19px !important; color:#fff; }
+    .st-tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .st-tile { padding:14px; border-radius:20px; text-align:left; background:var(--card); border:1px solid var(--line); }
+    .st-tile > span { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .st-tile i { display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:12px; background:var(--soft); color:var(--ac); }
+    .st-tile b { display:block; }
+    .st-tile.on { border-color:var(--solid); } .st-tile.on i { background:var(--solid); color:#fff; }
+    .st-sw { position:relative; flex:none; width:40px; height:23px; border-radius:20px; background:rgba(140,151,178,.4); }
+    .st-sw::after { content:''; position:absolute; top:3px; left:3px; width:17px; height:17px; border-radius:50%; background:#fff; transition:left .15s; }
+    .st-sw.on { background:var(--solid); } .st-sw.on::after { left:20px; }
+    .st-radio { flex:none; width:20px; height:20px; border-radius:50%; border:2px solid var(--sub); } .st-radio.on { border:6px solid var(--solid); }
+    .st-seg { display:flex; gap:4px; margin:12px 0; padding:4px; border-radius:14px; background:var(--soft); }
+    .st-seg button { flex:1; padding:9px 4px; border-radius:11px; font-size:12.5px; font-weight:700; color:var(--sub); } .st-seg button.a { background:var(--solid); color:#fff; }
+    .st-dots { display:flex; justify-content:space-between; padding:18px 4px; }
+    .st-dots button { width:32px; height:32px; border-radius:50%; } .st-dots button.a { box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink); }
+    .st-btns { display:flex; gap:10px; margin-top:18px; }
+    .st-btns button { display:flex; flex:1; justify-content:center; align-items:center; gap:8px; padding:14px 8px; border-radius:16px; background:var(--card); border:1px solid var(--line); font-size:13px; font-weight:800; }
+    .st-btns .red { color:#e5485d; }
+    .st-note { margin:12px 6px; font-size:12px; color:var(--sub); }
+    .st-foot { margin-top:14px; text-align:center; font-size:10.5px; color:var(--sub); }
+    #proSettingsModal textarea { width:100%; padding:14px; border-radius:18px; background:var(--card); border:1px solid var(--line); color:var(--ink); font-size:13px; }
+    #proSettingsModal input[type="time"] { background:var(--soft); color:var(--ink); border-radius:10px; padding:6px 10px; font-size:13px; }
+
+    /* Keep dialogs opened from Settings above it */
+    #editProfileModal { z-index:89; }
+    #pwaInstallBanner, #logoutConfirmModal { z-index:95; }
+
+    /* Preferences applied to the whole store */
+    html.st-compact #appsContainer { zoom:.9; }
+    html.st-hideHero #heroCarouselWrapper, html.st-hideCats #categoryChipsBar, html.st-hideTrending #trendingSection, html.st-hideRecent #recentlyViewedSection, html.st-dataSaver #trendingSection, html.st-dataSaver #heroSlideVideo { display:none !important; }
+    html.st-amoled:not(.light) body, html.st-amoled:not(.light) header.glass, html.st-amoled:not(.light) #bottomNavGrid { background:#000 !important; }
+    html.st-amoled:not(.light) #proSettingsModal { --bg:#000; --card:#0c0f17; }
+    html[data-accent] .bg-blue-600, html[data-accent] #view-profile .pf-btn-solid, html[data-accent] .pf-update { background:var(--acc) !important; }
+    html[data-accent] .text-blue-500, html[data-accent] .text-blue-400 { color:var(--acc) !important; }
+    html[data-accent] #view-profile, html[data-accent] #profileHeaderBar { --pf-accent:var(--acc); }
+  </style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -3467,88 +3526,14 @@
   <!-- MASTER PRO SETTINGS CONTROL CENTER MODAL -->
   <div id="proSettingsModal" class="fixed inset-0 z-[88] hidden">
     <div id="proSettingsBackdrop" onclick="closeProSettingsModal()" class="sheet-backdrop absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
-    <div id="proSettingsPanel" class="sheet-panel modal-surface fixed inset-0 w-full h-full max-w-none mx-auto bg-[#0D1322] rounded-none max-h-screen overflow-y-auto no-scrollbar translate-y-full text-slate-100 flex flex-col">
-      <div class="sticky top-0 z-20 bg-inherit pt-3 pb-3 px-5 border-b border-white/10 flex items-center justify-between">
-        <div>
-          <span class="section-label text-blue-400">Master Control</span>
-          <h3 class="text-base font-extrabold">প্রো সেটিংস ও কন্ট্রোল সেন্টার</h3>
+    <div id="proSettingsPanel" class="sheet-panel fixed inset-0 w-full h-full overflow-y-auto no-scrollbar translate-y-full">
+      <div class="st-wrap">
+        <div class="st-head">
+          <button type="button" id="stBack" aria-label="পেছনে"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div><h2 id="stTitle">সেটিংস</h2><small id="stSubtitle">সবকিছু এক জায়গায়</small></div>
+          <button type="button" id="stHelp" aria-label="সাহায্য"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17.5h.01"/></svg></button>
         </div>
-        <button type="button" onclick="closeProSettingsModal()" class="w-9 h-9 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center">✕</button>
-      </div>
-      <div class="flex-1 w-full max-w-lg mx-auto p-5 space-y-4 pb-12">
-        <button type="button" id="settingsLogoutBtn" onclick="closeProSettingsModal(); openLogoutConfirmModal();" class="hidden w-full rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm font-bold text-red-400 flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          লগআউট
-        </button>
-        <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
-          <p class="text-xs font-bold text-blue-400">স্টোর সর্টিং ও ডিসপ্লে</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setStoreSort('downloads'); showToast('সর্বাধিক ডাউনলোড সক্রিয়', 'info')" class="py-2 rounded-xl bg-slate-900/70 border border-white/10 text-xs font-bold">সর্বাধিক ডাউনলোড</button>
-            <button type="button" onclick="setStoreSort('rating'); showToast('সর্বোচ্চ রেটিং সক্রিয়', 'info')" class="py-2 rounded-xl bg-slate-900/70 border border-white/10 text-xs font-bold">সর্বোচ্চ রেটিং</button>
-            <button type="button" onclick="setStoreSort('newest'); showToast('সর্বশেষ আপডেট সক্রিয়', 'info')" class="py-2 rounded-xl bg-slate-900/70 border border-white/10 text-xs font-bold">সর্বশেষ আপডেট</button>
-            <button type="button" onclick="setStoreSort('size'); showToast('ছোট সাইজ সক্রিয়', 'info')" class="py-2 rounded-xl bg-slate-900/70 border border-white/10 text-xs font-bold">ছোট সাইজ</button>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </span>
-              <div>
-                <p id="proModalLangTitle" class="text-xs font-bold text-indigo-400">ভাষা / Language</p>
-                <p id="proModalLangSub" class="text-[10px] text-slate-400">সম্পূর্ণ পেজ বাংলা বা ইংরেজিতে পরিবর্তন করুন</p>
-              </div>
-            </div>
-            <span id="proModalLangBadge" class="text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 px-2 py-0.5 rounded-full">BN</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="langBtnBn" onclick="setAppLanguage('bn')" class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition mode-seg-active">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16"/><path d="M14 5c0 6-4 10-9 14"/><path d="M9 11c2 3 5 6 10 8"/></svg>
-              <span>বাংলা</span>
-            </button>
-            <button type="button" id="langBtnEn" onclick="setAppLanguage('en')" class="py-2.5 px-3 rounded-xl border border-white/10 bg-slate-900/70 text-slate-300 text-xs font-bold flex items-center justify-center gap-2 transition">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h12"/><path d="M10 4v3"/><path d="M12 7c-.8 3.5-3.2 7-7 9.5"/><path d="M6.5 10.5c1.6 2 3.8 4 6.5 5.5"/><path d="M14 20l4.5-10L23 20"/><path d="M15.6 17h5.8"/></svg>
-              <span>English</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-3.5 space-y-3">
-          <p class="text-xs font-bold text-emerald-400">অটোমেশন ও থিম</p>
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold block">ডার্ক / লাইট থিম</span>
-              <span id="proModalThemeLabel" class="text-[10px] text-slate-400">লাইট মোড</span>
-            </div>
-            <button type="button" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/25 text-xs font-bold">পরিবর্তন</button>
-          </div>
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold block">নতুন অ্যাপ অ্যালার্ট</span>
-              <span id="proModalNotifStatus" class="text-[10px] text-emerald-400 font-semibold">চালু (ON)</span>
-            </div>
-            <button type="button" id="proModalNotifToggle" onclick="togglePreference('notif')" class="pro-toggle on" aria-label="নতুন অ্যাপ অ্যালার্ট"><span class="pro-toggle-knob"></span></button>
-          </div>
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold block">অটো আপডেট চেক</span>
-              <span id="proModalAutoUpdateStatus" class="text-[10px] text-emerald-400 font-semibold">চালু (ON)</span>
-            </div>
-            <button type="button" id="proModalAutoUpdateToggle" onclick="togglePreference('autoUpdate')" class="pro-toggle on" aria-label="অটো আপডেট চেক"><span class="pro-toggle-knob"></span></button>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-3.5 space-y-2">
-          <p class="text-xs font-bold text-amber-400">ডাটা, সিঙ্ক ও শর্টকাট</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="syncInstalledAppsStatus(true)" class="py-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-xs font-bold">ইনস্টল রি-সিঙ্ক</button>
-            <button type="button" onclick="clearAppCaches()" class="py-2.5 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/25 text-xs font-bold">ক্যাশ ক্লিয়ার</button>
-            <button type="button" onclick="clearDownloadHistory()" class="py-2.5 rounded-xl bg-slate-800 text-slate-200 border border-white/10 text-xs font-bold">ডাউনলোড হিস্ট্রি মুছুন</button>
-            <button type="button" onclick="clearAllSaved()" class="py-2.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/25 text-xs font-bold">সেভড রিসেট</button>
-          </div>
-        </div>
+        <div id="stBody"></div>
       </div>
     </div>
   </div>
@@ -4337,6 +4322,7 @@
       const dot = type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-red-400' : type === 'warning' ? 'bg-amber-400' : 'bg-blue-400';
       msg.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span class="break-words">${escapeHTML(displayMsg)}</span>`;
       box.classList.remove('hidden');
+      stToastFeedback();
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
     }
@@ -5057,7 +5043,7 @@
       document.getElementById('profileStatInstalled').textContent = Math.max(installedIds.length, Object.keys(installedVersions).length);
       const guest = document.getElementById('profileGuestCard'), card = document.getElementById('profileUserCard'), hAvatar = document.getElementById('headerAvatar'), hIcon = document.getElementById('headerAvatarIcon');
       document.getElementById('adminLoginLink')?.classList.toggle('hidden', !!currentUser);
-      if (!currentUser) { ['profileLogoutBtn','settingsLogoutBtn','profileAdminQuickBtn'].forEach(id => document.getElementById(id)?.classList.add('hidden')); guest.classList.remove('hidden'); card.classList.add('hidden'); hAvatar.classList.add('hidden'); hIcon.classList.remove('hidden'); return; }
+      if (!currentUser) { ['profileLogoutBtn','settingsLogoutBtn','profileAdminQuickBtn'].forEach(id => document.getElementById(id)?.classList.add('hidden')); guest.classList.remove('hidden'); card.classList.add('hidden'); hAvatar.classList.add('hidden'); hIcon.classList.remove('hidden'); if (stOpen()) renderSettings(); return; }
       guest.classList.add('hidden'); card.classList.remove('hidden');
       const name = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
       const photo = getEffectiveUserPhoto(currentUser);
@@ -5077,7 +5063,8 @@
       const _profileLogout = document.getElementById('profileLogoutBtn');
       const _settingsLogout = document.getElementById('settingsLogoutBtn');
       if (_profileLogout) _profileLogout.classList.remove('hidden');
-      if (_settingsLogout) _settingsLogout.classList.toggle('hidden', _isAdm);
+      if (_settingsLogout) _settingsLogout.classList.remove('hidden');
+      if (stOpen()) renderSettings();
       document.getElementById('profileRoleBadge').classList.toggle('hidden', !_isAdm);
       const _admQuick = document.getElementById('profileAdminQuickBtn');
       if (_admQuick) _admQuick.classList.toggle('hidden', !_isAdm);
@@ -5383,6 +5370,8 @@
 
       let url = resolveDownloadUrl(a.downloadUrl, auth.currentUser || currentUser);
       if (!url) return showToast('এই অ্যাপের ডাউনলোড লিংক নেই', 'error');
+      if (userPrefs.wifiOnly && navigator.connection?.type === 'cellular' && !(await askConfirm('আপনি মোবাইল ডাটায় আছেন। ডাউনলোড করবেন?'))) return;
+      else if (userPrefs.confirmDl && !(await askConfirm(`${a.name} ডাউনলোড করবেন?`))) return;
       // Browsers block new tabs without a fresh tap (e.g. right after the login popup).
       if (navigator.userActivation && !navigator.userActivation.isActive) return showToast('ডাউনলোড শুরু করতে আবার ইনস্টল বাটনে চাপুন', 'info');
 
@@ -5390,8 +5379,13 @@
       link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
       document.body.appendChild(link); link.click(); link.remove();
 
-      downloadHistory = [{ id: a.id, name: a.name, version: a.version, time: new Date().toLocaleDateString('bn-BD') }, ...downloadHistory.filter(x => x.id !== a.id)].slice(0, 15);
-      localStorage.setItem('bd_app_store_dl_history', JSON.stringify(downloadHistory));
+      if (!userPrefs.noHistory) {
+
+        downloadHistory = [{ id: a.id, name: a.name, version: a.version, time: new Date().toLocaleDateString('bn-BD') }, ...downloadHistory.filter(x => x.id !== a.id)].slice(0, 15);
+
+        localStorage.setItem('bd_app_store_dl_history', JSON.stringify(downloadHistory));
+
+      }
       renderProfile();
       showToast('ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।', 'success');
       try { await updateDoc(doc(db, 'apps', id), { downloads: increment(1) }); } catch {}
@@ -6370,6 +6364,7 @@
 
     // ==================== STORE SORT, REPORTS, SETTINGS & LEGAL ====================
     window.setStoreSort = (mode) => {
+      userPrefs.sort = mode; stSavePrefs();
       storeSortMode = mode;
       document.querySelectorAll('.sort-chip').forEach(btn => {
         const active = btn.dataset.sort === mode;
@@ -6435,6 +6430,8 @@
 
     window.openProSettingsModal = () => {
       applyPreferencesUI();
+      stPage = '';
+      renderSettings();
       const modal = document.getElementById('proSettingsModal');
       const backdrop = document.getElementById('proSettingsBackdrop');
       const panel = document.getElementById('proSettingsPanel');
@@ -6446,6 +6443,11 @@
     };
 
     window.closeProSettingsModal = (fromPopState = false) => {
+      if (fromPopState && stPage) {
+        stGo('');
+        setTimeout(() => pushNavState({ modal: 'proSettings' }), 120);
+        return;
+      }
       const modal = document.getElementById('proSettingsModal');
       const backdrop = document.getElementById('proSettingsBackdrop');
       const panel = document.getElementById('proSettingsPanel');
@@ -6795,12 +6797,239 @@
       try { known = JSON.parse(localStorage.getItem('bd_known_app_ids')); } catch {}
       const fresh = Array.isArray(known) ? allApps.filter(a => !known.includes(a.id)) : [];
       if (allApps.length) localStorage.setItem('bd_known_app_ids', JSON.stringify(allApps.map(a => a.id)));
-      if (userPrefs.notif && fresh.length) showToast(`নতুন অ্যাপ এসেছে: ${fresh[0].name}`, 'info');
-      if (userPrefs.autoUpdate && !updateNoticeShown) {
+      if (userPrefs.notif && fresh.length && !stQuietNow()) showToast(`নতুন অ্যাপ এসেছে: ${fresh[0].name}`, 'info');
+      if (userPrefs.autoUpdate && !updateNoticeShown && !stQuietNow()) {
         const count = allApps.filter(a => getAppInstallStatus(a) === 'update_available').length;
         if (count) { updateNoticeShown = true; setTimeout(() => showToast(`${count}টি অ্যাপের আপডেট আছে`, 'info'), fresh.length ? 3200 : 0); }
       }
     }
+
+    // ==================== SETTINGS CENTER ====================
+    const ST_ICON = {
+      back:'M15 18l-6-6 6-6', next:'M9 18l6-6-6-6', help:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.2 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17.5h.01', search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
+      moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', bell:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4', zap:'M13 2L3 14h8l-1 8 11-13h-8z', sync:'M20 8a8 8 0 0 0-14-2L4 8m0-5v5h5M4 16a8 8 0 0 0 14 2l2-2m0 5v-5h-5',
+      sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19', grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', sort:'M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4',
+      globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', down:'M12 3v12M7 10l5 5 5-5M5 21h14', wifi:'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 20h.01',
+      db:'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0', file:'M14 2H6v20h12V6zM14 2v4h4M9 13h6M9 17h6', sound:'M11 5L6 9H3v6h3l5 4zM16 9c2 2 2 4 0 6', shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',
+      phone:'M7 2h10v20H7zM12 18h.01', chat:'M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z', flag:'M5 22V3h13l-2 5 2 5H5', share:'M16 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M2 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
+      reset:'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5', out:'M9 21H4V3h5M16 17l5-5-5-5M21 12H9'
+    };
+    const ST_ACCENTS = ['#2443b8', '#0f8a62', '#6b3fd4', '#c2720a', '#c4245c', '#475569'];
+    const ST_SORTS = { downloads: 'সর্বাধিক ডাউনলোড', rating: 'সর্বোচ্চ রেটিং', newest: 'সর্বশেষ আপডেট', size: 'ছোট সাইজ' };
+    const stIcon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ST_ICON[n]}"/></svg>`;
+    const stDefaults = () => ({ notif: true, autoUpdate: true });
+    let stPage = '';
+
+    const stThemeMode = () => userPrefs.themeMode || (document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    const stPushOn = () => localStorage.getItem('bd_push_enabled') === '1';
+    function stSavePrefs() { localStorage.setItem('bd_app_store_prefs', JSON.stringify(userPrefs)); }
+
+    function stQuietNow() {
+      if (!userPrefs.dnd) return false;
+      const now = new Date().toTimeString().slice(0, 5);
+      const from = userPrefs.dndFrom || '23:00', to = userPrefs.dndTo || '07:00';
+      return from <= to ? (now >= from && now < to) : (now >= from || now < to);
+    }
+
+    function stToastFeedback() {
+      if (stQuietNow()) return;
+      try {
+        if (userPrefs.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(40);
+        if (userPrefs.sound && navigator.userActivation?.hasBeenActive) {
+          const ctx = window._stAudio || (window._stAudio = new (window.AudioContext || window.webkitAudioContext)());
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.frequency.value = 880; gain.gain.value = 0.05;
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.12);
+        }
+      } catch {}
+    }
+
+    function stApplyPrefs() {
+      const root = document.documentElement;
+      if (userPrefs.accent) { root.dataset.accent = '1'; root.style.setProperty('--acc', userPrefs.accent); }
+      else { delete root.dataset.accent; root.style.removeProperty('--acc'); }
+      ['amoled', 'compact', 'dataSaver'].forEach(k => root.classList.toggle('st-' + k, !!userPrefs[k]));
+      ['hideTrending', 'hideRecent', 'hideHero', 'hideCats'].forEach(k => root.classList.toggle('st-' + k, !!userPrefs[k]));
+    }
+
+    const stSwitch = (on) => `<em class="st-sw ${on ? 'on' : ''}"></em>`;
+    const stRow = (act, icon, title, desc, extra = '') => `<button type="button" class="st-row" data-act="${act}"><i class="st-ic">${stIcon(icon)}</i><span><b>${title}</b>${desc ? `<small>${desc}</small>` : ''}</span>${extra}<i class="st-ch">${stIcon('next')}</i></button>`;
+    const stToggle = (key, title, desc, on) => `<button type="button" class="st-row" role="switch" aria-checked="${on}" data-act="toggle:${key}"><span><b>${title}</b>${desc ? `<small>${desc}</small>` : ''}</span>${stSwitch(on)}</button>`;
+    const stAction = (act, title, desc = '') => `<button type="button" class="st-row" data-act="${act}"><span><b>${title}</b>${desc ? `<small>${desc}</small>` : ''}</span><i class="st-ch">${stIcon('next')}</i></button>`;
+    const stChoice = (key, options, current) => `<div class="st-seg">${options.map(([v, l]) => `<button type="button" class="${v === current ? 'a' : ''}" data-act="set:${key}:${v}">${l}</button>`).join('')}</div>`;
+    const stCard = (html, title = '') => `${title ? `<h3>${title}</h3>` : ''}<section>${html}</section>`;
+    const stLink = (href, title, desc) => `<a class="st-row" href="${href}" target="_blank" rel="noopener noreferrer"><span><b>${title}</b><small>${desc}</small></span><i class="st-ch">${stIcon('next')}</i></a>`;
+
+    function stMain() {
+      const name = currentUser ? (currentUser.displayName || currentUser.email?.split('@')[0] || 'User') : 'অতিথি ব্যবহারকারী';
+      const avatar = currentUser ? `<img src="${escapeHTML(getEffectiveUserPhoto(currentUser))}" alt="">` : escapeHTML(name.charAt(0));
+      const tile = (key, icon, title, sub, on) => `<button type="button" class="st-tile ${on ? 'on' : ''}" role="switch" aria-checked="${on}" data-act="toggle:${key}"><span><i>${stIcon(icon)}</i>${stSwitch(on)}</span><b>${title}</b><small>${sub}</small></button>`;
+      const state = (on) => on ? 'চালু আছে' : 'বন্ধ আছে';
+      const dark = !document.documentElement.classList.contains('light');
+      const stat = (n, l) => `<span><b>${n}</b><small>${l}</small></span>`;
+      return `<label class="st-search">${stIcon('search')}<input id="stSearch" type="search" placeholder="সেটিংস খুঁজুন…" autocomplete="off"></label>
+        <button type="button" class="st-hero" data-act="account">
+          <span class="st-who"><u>${avatar}</u><span><b>${escapeHTML(name)}</b><small>${escapeHTML(currentUser?.email || 'লগইন করতে এখানে চাপুন')}</small></span><i>${stIcon('next')}</i></span>
+          <span class="st-stats">${stat(savedIds.length, 'সেভড')}${stat(downloadHistory.length, 'ডাউনলোড')}${stat(Math.max(installedIds.length, Object.keys(installedVersions).length), 'ইনস্টল')}</span>
+        </button>
+        <h3>কুইক কন্ট্রোল</h3>
+        <div class="st-tiles">${tile('dark', 'moon', 'ডার্ক মোড', 'রাতে আরামদায়ক', dark)}${tile('push', 'bell', 'নোটিফিকেশন', state(stPushOn()), stPushOn())}${tile('dataSaver', 'zap', 'ডাটা সেভার', state(userPrefs.dataSaver), !!userPrefs.dataSaver)}${tile('autoUpdate', 'sync', 'অটো আপডেট', state(userPrefs.autoUpdate), !!userPrefs.autoUpdate)}</div>
+        ${stCard(stRow('page:theme', 'sun', 'থিম ও রং', 'মোড, অ্যাকসেন্ট রং, AMOLED', `<em class="st-v">${{ light: 'লাইট', dark: 'ডার্ক', system: 'সিস্টেম' }[stThemeMode()]}</em>`)
+          + stRow('page:layout', 'grid', 'হোম স্ক্রিন লেআউট', 'কার্ডের ঘনত্ব ও সেকশন')
+          + stRow('page:sort', 'sort', 'সাজানো ও ফিল্টার', 'জনপ্রিয়, রেটিং, নতুন, সাইজ')
+          + stRow('page:lang', 'globe', 'ভাষা ও অঞ্চল', 'বাংলা বা English', `<em class="st-v">${currentLang === 'en' ? 'English' : 'বাংলা'}</em>`), 'ব্যক্তিগতকরণ')}
+        ${stCard(stRow('page:download', 'down', 'ডাউনলোড পছন্দ', 'Wi-Fi, নিশ্চিতকরণ, হিস্ট্রি')
+          + stRow('page:network', 'wifi', 'নেটওয়ার্ক ব্যবহার', 'ভিডিও ও ডাটা সাশ্রয়')
+          + stRow('page:storage', 'db', 'স্টোরেজ', 'ক্যাশ ও জমা ডাটা পরিষ্কার')
+          + stRow('page:backup', 'file', 'ব্যাকআপ ও রিস্টোর', 'সেটিংস এক্সপোর্ট ও ইমপোর্ট'), 'ডাউনলোড ও ডাটা')}
+        ${stCard(stRow('page:alerts', 'bell', 'অ্যালার্টের ধরন', 'নতুন অ্যাপ ও আপডেট')
+          + stRow('page:sound', 'sound', 'সাউন্ড ও ভাইব্রেশন', 'অ্যাপের ভেতরের বার্তা')
+          + stRow('page:dnd', 'moon', 'বিরক্ত করবেন না', 'নির্দিষ্ট সময়ে চুপ থাকবে'), 'নোটিফিকেশন')}
+        ${stCard(stRow('page:privacy', 'shield', 'প্রাইভেসি ও শর্তাবলী', 'Privacy, Terms, DMCA')
+          + stRow('install', 'phone', 'অ্যাপ ইনস্টল করুন', 'হোম স্ক্রিনে যোগ করুন')
+          + stRow('page:support', 'chat', 'লাইভ সাপোর্ট', 'WhatsApp, ইমেইল, কল')
+          + stRow('page:report', 'flag', 'মতামত ও রিপোর্ট', 'সমস্যা বা পরামর্শ জানান')
+          + stRow('share', 'share', 'স্টোর শেয়ার করুন', 'বন্ধুদের আমন্ত্রণ জানান'), 'প্রাইভেসি ও সাপোর্ট')}
+        <div class="st-btns"><button type="button" data-act="reset">${stIcon('reset')}রিসেট</button><button type="button" id="settingsLogoutBtn" class="red ${currentUser ? '' : 'hidden'}" data-act="logout">${stIcon('out')}লগআউট</button></div>
+        <p class="st-foot">BD App Store • v6.3</p>`;
+    }
+
+    const ST_PAGES = {
+      theme: ['থিম ও রং', () => stCard(stChoice('theme', [['light', 'লাইট'], ['dark', 'ডার্ক'], ['system', 'সিস্টেম']], stThemeMode()), 'থিম মোড')
+        + stCard(`<div class="st-dots">${ST_ACCENTS.map((c, i) => `<button type="button" aria-label="রং ${i + 1}" style="background:${c}" class="${(userPrefs.accent || ST_ACCENTS[0]) === c ? 'a' : ''}" data-act="set:accent:${i}"></button>`).join('')}</div>`, 'অ্যাকসেন্ট রং')
+        + stCard(stToggle('amoled', 'AMOLED কালো', 'ডার্ক মোডে পুরো কালো ব্যাকগ্রাউন্ড', !!userPrefs.amoled), 'প্রদর্শন')],
+      layout: ['হোম স্ক্রিন লেআউট', () => stCard(stToggle('compact', 'কমপ্যাক্ট কার্ড', 'এক স্ক্রিনে বেশি অ্যাপ', !!userPrefs.compact))
+        + stCard(stToggle('hideHero', 'ব্যানার দেখান', '', !userPrefs.hideHero) + stToggle('hideCats', 'ক্যাটাগরি বার দেখান', '', !userPrefs.hideCats) + stToggle('hideTrending', 'ট্রেন্ডিং দেখান', '', !userPrefs.hideTrending) + stToggle('hideRecent', 'সম্প্রতি দেখা দেখান', '', !userPrefs.hideRecent), 'সেকশন')],
+      sort: ['সাজানো ও ফিল্টার', () => stCard(Object.entries(ST_SORTS).map(([k, l]) => `<button type="button" class="st-row" data-act="set:sort:${k}"><span><b>${l}</b></span><em class="st-radio ${storeSortMode === k ? 'on' : ''}"></em></button>`).join(''), 'অ্যাপ সাজান')],
+      lang: ['ভাষা ও অঞ্চল', () => stCard(stChoice('lang', [['bn', 'বাংলা'], ['en', 'English']], currentLang), 'ভাষা')],
+      download: ['ডাউনলোড পছন্দ', () => stCard(stToggle('confirmDl', 'ডাউনলোডের আগে জিজ্ঞেস করুন', '', !!userPrefs.confirmDl) + stToggle('wifiOnly', 'মোবাইল ডাটায় সতর্ক করুন', 'সব ব্রাউজারে নেটওয়ার্কের ধরন জানা যায় না', !!userPrefs.wifiOnly) + stToggle('noHistory', 'ডাউনলোড হিস্ট্রি রাখুন', '', !userPrefs.noHistory))
+        + stCard(stAction('clearHistory', 'ডাউনলোড হিস্ট্রি মুছুন', `${downloadHistory.length}টি জমা আছে`))],
+      network: ['নেটওয়ার্ক ব্যবহার', () => stCard(stToggle('dataSaver', 'ডাটা সেভার', 'ব্যানারের ভিডিও চলবে না, ট্রেন্ডিং লুকানো থাকবে', !!userPrefs.dataSaver) + stToggle('noAutoplay', 'ভিডিও অটো-প্লে', 'ব্যানারের ভিডিও নিজে নিজে চলবে', !userPrefs.noAutoplay))],
+      storage: ['স্টোরেজ', () => {
+        let bytes = 0;
+        for (const k of Object.keys(localStorage)) bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+        return `<p class="st-note">এই ডিভাইসে জমা সেটিংস ও তালিকা: <b>${(bytes / 1024).toFixed(1)} KB</b></p>`
+          + stCard(stAction('sync', 'ইনস্টল স্ট্যাটাস রি-সিঙ্ক') + stAction('clearCache', 'ক্যাশ পরিষ্কার করুন') + stAction('clearRecent', 'সম্প্রতি দেখা তালিকা মুছুন') + stAction('clearHistory', 'ডাউনলোড হিস্ট্রি মুছুন') + stAction('clearSaved', 'সেভড অ্যাপ মুছুন', `${savedIds.length}টি সেভ করা`));
+      }],
+      backup: ['ব্যাকআপ ও রিস্টোর', () => stCard(stAction('export', 'এক্সপোর্ট করুন', 'সেটিংস, সেভড অ্যাপ ও হিস্ট্রি ফাইলে রাখুন') + `<label class="st-row"><span><b>ইমপোর্ট করুন</b><small>ব্যাকআপ ফাইল বেছে নিন</small></span><i class="st-ch">${stIcon('next')}</i><input id="stImport" type="file" accept=".json,application/json" hidden></label>`)],
+      alerts: ['অ্যালার্টের ধরন', () => stCard(stToggle('notif', 'নতুন অ্যাপের বার্তা', 'স্টোর খুললে জানাবে', !!userPrefs.notif) + stToggle('autoUpdate', 'আপডেটের বার্তা', 'ইনস্টল করা অ্যাপের আপডেট', !!userPrefs.autoUpdate) + stToggle('push', 'পুশ নোটিফিকেশন', 'লগইন ও ফোনের অনুমতি লাগবে', stPushOn()))],
+      sound: ['সাউন্ড ও ভাইব্রেশন', () => stCard(stToggle('sound', 'বার্তার সাউন্ড', '', !!userPrefs.sound) + stToggle('vibrate', 'ভাইব্রেশন', 'সমর্থিত ফোনে কাজ করবে', !!userPrefs.vibrate)) + `<p class="st-note">এটি শুধু অ্যাপের ভেতরের বার্তার জন্য। পুশ নোটিফিকেশনের শব্দ ফোনের সেটিংস থেকে ঠিক হয়।</p>`],
+      dnd: ['বিরক্ত করবেন না', () => stCard(stToggle('dnd', 'বিরক্ত করবেন না', 'নতুন অ্যাপ ও আপডেটের বার্তা, সাউন্ড বন্ধ থাকবে', !!userPrefs.dnd)
+        + `<label class="st-row"><span><b>শুরু</b></span><input type="time" data-time="dndFrom" value="${escapeHTML(userPrefs.dndFrom || '23:00')}"></label><label class="st-row"><span><b>শেষ</b></span><input type="time" data-time="dndTo" value="${escapeHTML(userPrefs.dndTo || '07:00')}"></label>`) + `<p class="st-note">ফোনের পুশ নোটিফিকেশন বন্ধ রাখতে ফোনের Do Not Disturb ব্যবহার করুন।</p>`],
+      privacy: ['প্রাইভেসি ও শর্তাবলী', () => stCard(stAction('legal:privacy', 'Privacy Policy') + stAction('legal:terms', 'Terms of Service') + stAction('legal:dmca', 'DMCA'))],
+      support: ['লাইভ সাপোর্ট', () => stCard(stLink('https://wa.me/8801906684756', 'WhatsApp', '01906684756') + stLink('mailto:sobuj.islam.ofc@gmail.com', 'ইমেইল', 'sobuj.islam.ofc@gmail.com') + stLink('tel:01906684756', 'সরাসরি কল', '01906684756'))],
+      report: ['মতামত ও রিপোর্ট', () => `<textarea id="stReport" rows="6" maxlength="500" placeholder="আপনার সমস্যা বা পরামর্শ লিখুন…"></textarea><div class="st-btns"><button type="button" data-act="report:wa">WhatsApp-এ পাঠান</button><button type="button" data-act="report:mail">ইমেইলে পাঠান</button></div>`]
+    };
+
+    function renderSettings() {
+      const body = document.getElementById('stBody');
+      if (!body) return;
+      document.getElementById('stTitle').textContent = stPage ? ST_PAGES[stPage][0] : 'সেটিংস';
+      document.getElementById('stSubtitle').textContent = stPage ? 'সেটিংস' : 'সবকিছু এক জায়গায়';
+      body.innerHTML = stPage ? ST_PAGES[stPage][1]() : stMain();
+    }
+    function stOpen() { return !document.getElementById('proSettingsModal').classList.contains('hidden'); }
+    const stGo = (page) => { stPage = page; renderSettings(); document.getElementById('proSettingsPanel').scrollTop = 0; };
+
+    function stExport() {
+      const data = { app: 'bd-app-store', prefs: userPrefs, saved: savedIds, history: downloadHistory, theme: localStorage.getItem('bd_theme') || 'light', lang: currentLang };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = 'bd-app-store-backup.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function stImport(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (d.app !== 'bd-app-store') throw new Error('bad file');
+          const prefs = { ...stDefaults(), ...(d.prefs || {}) };
+          if (prefs.accent && !ST_ACCENTS.includes(prefs.accent)) delete prefs.accent;
+          userPrefs = prefs; stSavePrefs();
+          if (Array.isArray(d.saved)) { savedIds = d.saved.filter(x => typeof x === 'string'); localStorage.setItem('bd_app_store_saved_ids', JSON.stringify(savedIds)); }
+          if (Array.isArray(d.history)) { downloadHistory = d.history.filter(x => x && typeof x.id === 'string').slice(0, 15); localStorage.setItem('bd_app_store_dl_history', JSON.stringify(downloadHistory)); }
+          applyTheme(d.theme === 'dark' ? 'dark' : 'light');
+          applyLanguageToDOM(d.lang === 'en' ? 'en' : 'bn');
+          stApplyPrefs(); window.setStoreSort(ST_SORTS[userPrefs.sort] ? userPrefs.sort : 'downloads'); renderProfile(); renderSettings();
+          showToast('ব্যাকআপ রিস্টোর হয়েছে', 'success');
+        } catch { showToast('ফাইলটি সঠিক ব্যাকআপ নয়', 'error'); }
+      };
+      reader.readAsText(file);
+    }
+
+    async function stAct(act) {
+      const [type, key, value] = act.split(':');
+      if (type === 'page') return stGo(key);
+      if (type === 'toggle') {
+        if (key === 'push') await window.toggleBDPushNotifications();
+        else if (key === 'dark') { userPrefs.themeMode = document.documentElement.classList.contains('light') ? 'dark' : 'light'; applyTheme(userPrefs.themeMode); }
+        else userPrefs[key] = !userPrefs[key];
+        stSavePrefs(); stApplyPrefs();
+        if (key === 'sound' || key === 'vibrate') stToastFeedback();
+        if (key === 'dataSaver' || key === 'noAutoplay') { const v = document.getElementById('heroSlideVideo'); if (userPrefs.dataSaver || userPrefs.noAutoplay) v?.pause(); }
+      } else if (type === 'set') {
+        if (key === 'theme') { userPrefs.themeMode = value; applyTheme(value === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : value); }
+        if (key === 'accent') { if (value === '0') delete userPrefs.accent; else userPrefs.accent = ST_ACCENTS[value]; }
+        if (key === 'sort') window.setStoreSort(value);
+        if (key === 'lang') window.setAppLanguage(value);
+        stSavePrefs(); stApplyPrefs();
+      } else if (type === 'account') {
+        if (currentUser) window.openEditProfileModal(); else await window.handleGoogleLogin();
+      } else if (type === 'install') return window.openPwaInstallPopup();
+      else if (type === 'share') await window.shareStore();
+      else if (type === 'logout') return window.openLogoutConfirmModal();
+      else if (type === 'legal') return window.openLegalDoc(key);
+      else if (type === 'sync') await window.syncInstalledAppsStatus(true);
+      else if (type === 'clearCache') await window.clearAppCaches();
+      else if (type === 'clearRecent') await window.clearRecentlyViewed();
+      else if (type === 'clearHistory') await window.clearDownloadHistory();
+      else if (type === 'clearSaved') await window.clearAllSaved();
+      else if (type === 'export') return stExport();
+      else if (type === 'report') {
+        const text = document.getElementById('stReport').value.trim();
+        if (!text) return showToast('আগে আপনার বার্তা লিখুন', 'info');
+        const msg = encodeURIComponent('BD App Store রিপোর্ট:\n' + text);
+        window.open(key === 'wa' ? `https://wa.me/8801906684756?text=${msg}` : `mailto:sobuj.islam.ofc@gmail.com?subject=BD%20App%20Store&body=${msg}`, '_blank', 'noopener');
+        return;
+      } else if (type === 'reset') {
+        if (!(await askConfirm('সব সেটিংস ডিফল্টে ফিরিয়ে নেবেন?'))) return;
+        userPrefs = stDefaults(); stSavePrefs(); stApplyPrefs(); applyTheme('light'); applyLanguageToDOM('bn'); window.setStoreSort('downloads');
+        showToast('সেটিংস রিসেট হয়েছে', 'success');
+      }
+      renderSettings();
+    }
+
+    (() => {
+      const modal = document.getElementById('proSettingsModal');
+      modal.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (el) stAct(el.dataset.act); });
+      modal.addEventListener('input', (e) => {
+        if (e.target.id !== 'stSearch') return;
+        const q = e.target.value.trim().toLowerCase();
+        modal.querySelectorAll('#stBody section').forEach(sec => {
+          let any = false;
+          sec.querySelectorAll('.st-row').forEach(row => { const hit = !q || row.textContent.toLowerCase().includes(q); row.hidden = !hit; any ||= hit; });
+          sec.hidden = !any; if (sec.previousElementSibling?.tagName === 'H3') sec.previousElementSibling.hidden = !any;
+        });
+        modal.querySelectorAll('.st-hero,.st-tiles,.st-tiles+h3').forEach(el => el.hidden = !!q);
+        const tiles = modal.querySelector('.st-tiles'); if (tiles?.previousElementSibling) tiles.previousElementSibling.hidden = !!q;
+      });
+      modal.addEventListener('change', (e) => {
+        if (e.target.id === 'stImport' && e.target.files[0]) stImport(e.target.files[0]);
+        if (e.target.dataset.time && e.target.value) { userPrefs[e.target.dataset.time] = e.target.value; stSavePrefs(); }
+      });
+      document.getElementById('stBack').addEventListener('click', () => stPage ? stGo('') : window.closeProSettingsModal());
+      document.getElementById('stHelp').addEventListener('click', () => stGo('support'));
+      const video = document.getElementById('heroSlideVideo');
+      video?.addEventListener('play', () => { if (userPrefs.dataSaver || (userPrefs.noAutoplay && heroBannerManualMute)) video.pause(); });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => { if (userPrefs.themeMode === 'system') applyTheme(e.matches ? 'dark' : 'light'); });
+      if (userPrefs.themeMode === 'system') applyTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      stApplyPrefs();
+      if (ST_SORTS[userPrefs.sort]) window.setStoreSort(userPrefs.sort);
+    })();
 
     let deepLinkOpened = false;
     onSnapshot(collection(db, 'apps'), (snap) => {
