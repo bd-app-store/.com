@@ -3783,7 +3783,8 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
 
         const params = new URLSearchParams({
           export: 'download',
-          id: fileId
+          id: fileId,
+          confirm: 't'
         });
         const email = String(user?.email || '').trim();
         if (email) params.set('authuser', email);
