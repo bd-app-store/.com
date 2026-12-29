@@ -7986,94 +7986,142 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
 })();
 </script>
 <style id="bd-shot-style">
-.shot-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.shot-row{display:flex;align-items:center;gap:8px}
-.shot-no{flex:none;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 12px/1 'Hind Siliguri',sans-serif;color:#fff;background:linear-gradient(135deg,#3b82f6,#6366f1);box-shadow:0 4px 12px rgba(59,130,246,.28)}
-.shot-row input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(148,163,184,.35);outline:0;font-size:14px;transition:border-color .2s,box-shadow .2s}
-.shot-row input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
-.shot-row input.is-ok{border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.15)}
-.shot-del{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.1);color:#ef4444;font-size:13px;line-height:1;cursor:pointer}
-.shot-count{display:flex;justify-content:space-between;align-items:center;font:600 12px/1.2 'Hind Siliguri',sans-serif;color:#64748b;margin-top:2px}
-.shot-count b{color:#3b82f6}
-#view-submit .shot-row input{background:var(--pb-field,#fff);color:var(--pb-ink,#0f172a)}
-#appForm .shot-row input{background:#0f172a;color:#f1f5f9;border-color:rgba(255,255,255,.12);font-size:13px}
-#appForm .shot-count{color:#94a3b8}
-html.light #appForm .shot-row input{background:#fff;color:#0f172a;border-color:rgba(15,23,42,.18)}
-html.light #appForm .shot-count{color:#334155}
+.shot-list{--sl-bg:#ffffff;--sl-line:#cbd5e1;--sl-ink:#0f172a;--sl-sub:#64748b;--sl-chip:#eef2ff;--sl-chip-ink:#4338ca;--sl-ok:#059669;--sl-bad:#dc2626;--sl-accent:#2563eb;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+html:not(.light) .shot-list{--sl-bg:#0b1220;--sl-line:rgba(148,163,184,.28);--sl-ink:#e2e8f0;--sl-sub:#94a3b8;--sl-chip:rgba(99,102,241,.18);--sl-chip-ink:#c7d2fe;--sl-ok:#34d399;--sl-bad:#f87171;--sl-accent:#60a5fa}
+.shot-row{display:flex;align-items:center;gap:10px}
+.shot-badge{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--sl-chip);color:var(--sl-chip-ink);font:700 13px/1 'Hind Siliguri',sans-serif}
+.shot-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.shot-row input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--sl-line);background:var(--sl-bg);color:var(--sl-ink);font-size:14px;outline:0;transition:border-color .2s,box-shadow .2s}
+.shot-row input::placeholder{color:var(--sl-sub);opacity:.85}
+.shot-row input:focus{border-color:var(--sl-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sl-accent) 22%,transparent)}
+.shot-row input.is-ok{border-color:var(--sl-ok)}
+.shot-row input.is-bad{border-color:var(--sl-bad)}
+.shot-del{flex:none;width:36px;height:36px;border-radius:11px;border:1px solid var(--sl-line);background:transparent;color:var(--sl-sub);font-size:13px;cursor:pointer;transition:all .15s}
+.shot-del:hover{color:var(--sl-bad);border-color:var(--sl-bad)}
+.shot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12px/1.2 'Hind Siliguri',sans-serif;color:var(--sl-sub);margin-top:2px}
+.shot-pill{padding:4px 10px;border-radius:999px;background:var(--sl-chip);color:var(--sl-chip-ink);font-weight:700}
+.shot-pill.is-full{background:#fef3c7;color:#92400e}
+html:not(.light) .shot-pill.is-full{background:rgba(251,191,36,.18);color:#fde68a}
+.shot-bar{height:4px;border-radius:999px;background:var(--sl-line);overflow:hidden}
+.shot-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--sl-accent),var(--sl-ok));transition:width .3s}
+#appForm details{background:#f8fafc!important;border-color:#e2e8f0!important}
+#appForm details summary{color:#1e293b!important}
+html:not(.light) #appForm details{background:#0f172a!important;border-color:rgba(255,255,255,.1)!important}
+html:not(.light) #appForm details summary{color:#e2e8f0!important}
 </style>
 <script id="bd-shot-lists">
-// Screenshot boxes: a valid link auto-completes with a comma and opens the next box (max 10)
+// Screenshot boxes: each box starts with the default prefix; a complete link adds a comma and opens the next box (max 10)
 (function () {
-  var MAX = 10, BN = '০১২৩৪৫৬৭৮৯';
+  var MAX = 10, BN = '০১২৩৪৫৬৭৮৯', DEF = 'https://bd-app-store.github.io/.com/images/';
   var IMG = /^https?:\/\/\S+\.(png|jpe?g|webp|gif)(\?\S*)?$/i;
   var DRIVE = /^https?:\/\/drive\.google\.com\/\S+$/i;
   var ANY = /^https?:\/\/\S+$/i;
   function bn(n) { return String(n).replace(/\d/g, function (d) { return BN.charAt(+d); }); }
+  function blank(v) { return !v || v === DEF; }
   function complete(u) { return IMG.test(u) || DRIVE.test(u); }
   function valid(u) { return ANY.test(u); }
+  function state(v) {
+    if (blank(v)) return '';
+    if (complete(v)) return 'ok';
+    if (valid(v)) return '';
+    return 'bad';
+  }
+  function thumb(u) {
+    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+    return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w200' : u;
+  }
 
   function setup(hidden, label) {
     if (!hidden) return;
     hidden.type = 'hidden';
     var wrap = document.createElement('div'); wrap.className = 'shot-list';
-    var count = document.createElement('div'); count.className = 'shot-count';
+    var meta = document.createElement('div'); meta.className = 'shot-meta';
+    var bar = document.createElement('div'); bar.className = 'shot-bar';
+    var fill = document.createElement('i'); bar.appendChild(fill);
     hidden.parentNode.insertBefore(wrap, hidden);
-    hidden.parentNode.insertBefore(count, hidden);
-    var rows = [''], synced = null;
+    hidden.parentNode.insertBefore(meta, hidden);
+    hidden.parentNode.insertBefore(bar, hidden);
+    var rows = [DEF], synced = null;
 
-    function filled() { return rows.filter(Boolean); }
+    function filled() { return rows.filter(function (v) { return !blank(v); }); }
+    function updateMeta() {
+      var n = filled().length;
+      meta.innerHTML = '<span>' + label + '</span><span class="shot-pill' + (n >= MAX ? ' is-full' : '') + '">' + bn(n) + ' / ' + bn(MAX) + '</span>';
+      fill.style.width = (n / MAX * 100) + '%';
+    }
     function sync() {
       hidden.value = filled().join(', ');
       synced = hidden.value;
-      count.innerHTML = '<span>' + label + '</span><span><b>' + bn(filled().length) + '</b> / ' + bn(MAX) + ' টি</span>';
+      updateMeta();
     }
-    function focusLast() { var ins = wrap.querySelectorAll('input'); if (ins.length) ins[ins.length - 1].focus(); }
-    function render() {
+    function render(focusIdx) {
       wrap.innerHTML = '';
+      var inputs = [];
       rows.forEach(function (v, i) {
         var row = document.createElement('div'); row.className = 'shot-row';
-        var no = document.createElement('span'); no.className = 'shot-no'; no.textContent = bn(i + 1);
+        var badge = document.createElement('span'); badge.className = 'shot-badge';
+        var showThumb = !blank(v) && valid(v);
+        if (showThumb) {
+          var img = new Image(); img.referrerPolicy = 'no-referrer'; img.alt = '';
+          img.onerror = function () { badge.textContent = bn(i + 1); };
+          img.src = thumb(v);
+          badge.appendChild(img);
+        } else {
+          badge.textContent = bn(i + 1);
+        }
         var inp = document.createElement('input');
         inp.type = 'url'; inp.spellcheck = false; inp.autocomplete = 'off'; inp.inputMode = 'url';
-        inp.placeholder = i === 0 ? 'https://…/screenshot.png' : 'আরেকটি স্ক্রিনশট লিংক';
+        inp.placeholder = 'https://…/screenshot.png';
         inp.value = v;
-        if (valid(v)) inp.className = 'is-ok';
+        var st = state(v);
+        inp.dataset.state = st;
+        if (st) inp.className = st === 'ok' ? 'is-ok' : 'is-bad';
         var del = document.createElement('button');
         del.type = 'button'; del.className = 'shot-del'; del.setAttribute('aria-label', 'মুছুন'); del.textContent = '✕';
-        del.onclick = function () { rows.splice(i, 1); if (!rows.length) rows = ['']; render(); sync(); };
+        del.onclick = function () { rows.splice(i, 1); if (!rows.length) rows = [DEF]; render(); sync(); };
+
         inp.addEventListener('input', function () {
           var raw = inp.value, trailing = /[\s,]$/.test(raw), parts = raw.split(/[\s,]+/).filter(Boolean);
-          if (parts.length > 1 || (trailing && parts.length === 1)) {
+          if (parts.length > 1 || (trailing && parts.length === 1 && !blank(parts[0]))) {
             rows.splice.apply(rows, [i, 1].concat(parts));
             rows = rows.slice(0, MAX);
-            if (complete(rows[rows.length - 1]) && rows.length < MAX) rows.push('');
-            render(); sync(); focusLast(); return;
+            if (complete(rows[rows.length - 1]) && rows.length < MAX) rows.push(DEF);
+            render(rows.length - 1); sync(); return;
           }
           rows[i] = raw.trim();
-          inp.className = valid(rows[i]) ? 'is-ok' : '';
           if (complete(rows[i]) && i === rows.length - 1 && rows.length < MAX) {
-            rows.push(''); render(); sync(); focusLast(); return;
+            rows.push(DEF); render(rows.length - 1); sync(); return;
           }
-          sync();
+          if (state(rows[i]) !== inp.dataset.state || (valid(rows[i]) && !blank(rows[i]) && !badge.querySelector('img'))) {
+            render(i);
+          } else {
+            sync();
+          }
         });
         inp.addEventListener('keydown', function (e) {
           if (e.key !== 'Enter') return;
           e.preventDefault();
           var u = inp.value.trim();
           if (valid(u) && i === rows.length - 1 && rows.length < MAX) {
-            rows[i] = u; rows.push(''); render(); sync(); focusLast();
+            rows[i] = u; rows.push(DEF); render(rows.length - 1); sync();
           }
         });
-        row.append(no, inp, del);
+        row.append(badge, inp, del);
         wrap.appendChild(row);
+        inputs.push(inp);
       });
+      if (focusIdx != null && inputs[focusIdx]) {
+        var t = inputs[focusIdx]; t.focus();
+        var end = t.value.length; try { t.setSelectionRange(end, end); } catch (e) {}
+      }
     }
 
+    // Stay in step with values set by the app (edit mode, form reset, saved drafts)
     setInterval(function () {
       if (hidden.value === synced) return;
       var parsed = hidden.value.split(/[\s,]+/).filter(Boolean).slice(0, MAX);
       if (parsed.join(', ') !== filled().join(', ')) {
-        rows = parsed.length ? (parsed.length < MAX ? parsed.concat(['']) : parsed) : [''];
+        rows = parsed.length ? (parsed.length < MAX ? parsed.concat([DEF]) : parsed) : [DEF];
         render();
       }
       sync();
