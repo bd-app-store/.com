@@ -8161,42 +8161,5 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
   #profileGuestCard .bdl-or::before,#profileGuestCard .bdl-or::after,#profileGuestCard .bdl-foot{border-color:#d5dde8}
   #profileGuestCard .bdl-or::before,#profileGuestCard .bdl-or::after{background:#d5dde8}
 </style>
-<style id="desktopModeStyle">
-#dmToggle{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:39;padding:10px 14px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(15,23,42,.3)}
-html.desktop body{padding-left:240px!important;padding-bottom:32px!important}
-html.desktop header{left:240px!important}
-html.desktop header>div,html.desktop main{max-width:1200px!important;padding-left:28px!important;padding-right:28px!important}
-html.desktop nav.fixed{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:240px}
-html.desktop #bottomNavGrid{display:flex!important;flex-direction:column;justify-content:flex-start;gap:8px;height:100%!important;max-width:none!important;border-radius:0!important;padding:24px 14px!important}
-html.desktop #bottomNavGrid>*:not(.hidden){flex:0 0 auto!important;width:100%;min-height:60px}
-html.desktop #appsContainer:not(.hidden),html.desktop #savedContainer:not(.hidden),html.desktop #adminAppsList:not(.hidden),html.desktop #adminPendingList:not(.hidden){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;align-items:start}
-html.desktop #appsContainer>*,html.desktop #savedContainer>*,html.desktop #adminAppsList>*,html.desktop #adminPendingList>*{margin:0!important;min-width:0}
-html.desktop #appsContainer>:only-child,html.desktop #savedContainer>:only-child,html.desktop #adminAppsList>:only-child,html.desktop #adminPendingList>:only-child{grid-column:1/-1}
-html.desktop #view-profile,html.desktop #view-submit{max-width:820px;margin-left:auto;margin-right:auto}
-html.desktop #modalPanel{max-width:760px!important}
-html.desktop #dmToggle{bottom:20px}
-</style>
-<button type="button" id="dmToggle" hidden></button>
-<script>
-(function(){
-  var btn=document.getElementById('dmToggle'), meta=document.querySelector('meta[name="viewport"]'), original=meta.content, KEY='bd_view_mode';
-  var inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/; wv\)|FBAN|FBAV/.test(navigator.userAgent)||document.referrer.indexOf('android-app://')===0;
-  if(inApp) return;
-  var narrow=Math.min(screen.width,screen.height)<900, saved=null;
-  try{saved=localStorage.getItem(KEY)}catch(e){}
-  function apply(on){
-    meta.content=on&&narrow?'width=1280':original;
-    document.documentElement.classList.toggle('desktop',on);
-    btn.textContent=on?'📱 মোবাইল মোড':'🖥️ ডেস্কটপ মোড';
-  }
-  apply(saved?saved==='desktop':window.innerWidth>=1024);
-  btn.hidden=false;
-  btn.onclick=function(){
-    var on=!document.documentElement.classList.contains('desktop');
-    try{localStorage.setItem(KEY,on?'desktop':'mobile')}catch(e){}
-    apply(on);
-  };
-})();
-</script>
 </body>
 </html>
