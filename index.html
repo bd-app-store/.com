@@ -2449,15 +2449,6 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           <p id="bdlAsk">অ্যাকাউন্ট নেই?</p>
           <button type="button" id="bdlModeBtn" class="bdl-btn bdl-line" onclick="bdlToggleMode()">সাইন আপ করুন</button>
         </div>
-        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
-          <div class="bdl-or">অ্যাডমিন লগইন</div>
-          <label for="loginEmail">অ্যাডমিন ইমেইল</label>
-          <div class="bdl-field"><input id="loginEmail" type="email" autocomplete="username" placeholder="ইমেইল লিখুন" required></div>
-          <label for="loginPassword">পাসওয়ার্ড</label>
-          <div class="bdl-field"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন" required></div>
-          <button type="submit" class="bdl-btn bdl-main">অ্যাডমিন লগইন</button>
-          <button type="button" onclick="resetAdminPassword()" style="background:none;border:0;color:#047857;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;align-self:center">পাসওয়ার্ড ভুলে গেছেন?</button>
-        </form>
       </div>
 
       <!-- Logged-in Profile Card -->
@@ -5714,13 +5705,6 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       bdlEl('profileGuestCard').scrollIntoView({ behavior: 'smooth' });
     };
 
-    window.resetAdminPassword = async () => {
-      const email = document.getElementById('loginEmail').value.trim();
-      if (!email) return showToast('আগে ইমেইল লিখুন', 'error');
-      try { await sendPasswordResetEmail(auth, email); showToast('অ্যাকাউন্ট থাকলে রিসেট লিংক ইমেইলে যাবে', 'success'); }
-      catch { showToast('রিসেট লিংক পাঠানো যায়নি', 'error'); }
-    };
-    window.handleAdminLogin = async (e) => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); showToast('অ্যাডমিন লগইন সফল!', 'success'); } catch { showToast('ইমেইল বা পাসওয়ার্ড ভুল!', 'error'); } };
 
     window.openLogoutConfirmModal = () => {
       const m = document.getElementById('logoutConfirmModal');
@@ -7986,21 +7970,17 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
 })();
 </script>
 <style id="bd-shot-style">
-.shot-list{--sl-bg:#ffffff;--sl-ink:#0f172a;--sl-line:#cbd5e1;--sl-dash:#94a3b8;--sl-tint:#eef4ff;--sl-accent:#2563eb;--sl-sub:#64748b;--sl-ok:#059669;--sl-bad:#dc2626;--sl-chip:#eef2ff;--sl-chip-ink:#4338ca;display:flex;flex-direction:column;gap:10px;margin-top:8px}
-html:not(.light) .shot-list{--sl-bg:#0b1220;--sl-ink:#e2e8f0;--sl-line:rgba(148,163,184,.28);--sl-dash:rgba(148,163,184,.45);--sl-tint:#111c2e;--sl-accent:#60a5fa;--sl-sub:#94a3b8;--sl-ok:#34d399;--sl-bad:#f87171;--sl-chip:rgba(99,102,241,.18);--sl-chip-ink:#c7d2fe}
-#view-submit .shot-list{--sl-bg:var(--pb-field,#fff);--sl-ink:var(--pb-ink,#0f172a);--sl-line:var(--pb-line2,#cbd5e1);--sl-dash:var(--pb-dash,#94a3b8);--sl-tint:var(--pb-tint,#eef4ff);--sl-accent:var(--pb-acc,#2563eb)}
-.shot-row{display:flex;align-items:stretch;gap:10px;min-width:0}
-.shot-field{position:relative;flex:1;min-width:0;display:flex}
-.shot-input{flex:1;width:100%;min-width:0;min-height:48px;box-sizing:border-box;margin:0;padding:13px 44px 13px 14px;border-radius:12px;border:1px solid var(--sl-line);background:var(--sl-bg);color:var(--sl-ink);font:400 14px/1.45 'Inter','Hind Siliguri',sans-serif;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-all;outline:0;transition:border-color .2s,box-shadow .2s}
+.shot-list{--sl-bg:#ffffff;--sl-ink:#0f172a;--sl-line:#cbd5e1;--sl-accent:#2563eb;--sl-sub:#64748b;--sl-ok:#059669;--sl-bad:#dc2626;--sl-chip:#eef2ff;--sl-chip-ink:#4338ca;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+html:not(.light) .shot-list{--sl-bg:#0b1220;--sl-ink:#e2e8f0;--sl-line:rgba(148,163,184,.28);--sl-accent:#60a5fa;--sl-sub:#94a3b8;--sl-ok:#34d399;--sl-bad:#f87171;--sl-chip:rgba(99,102,241,.18);--sl-chip-ink:#c7d2fe}
+#view-submit .shot-list{--sl-bg:var(--pb-field,#fff);--sl-ink:var(--pb-ink,#0f172a);--sl-line:var(--pb-line2,#cbd5e1);--sl-accent:var(--pb-acc,#2563eb)}
+.shot-field{position:relative;display:flex;width:100%;min-width:0}
+.shot-input{display:block;flex:1;width:100%;min-width:0;min-height:48px;box-sizing:border-box;margin:0;padding:13px 44px 13px 14px;border-radius:12px;border:1px solid var(--sl-line);background:var(--sl-bg);color:var(--sl-ink);font:400 15px/1.45 'Inter','Hind Siliguri',sans-serif;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-all;outline:0;transition:border-color .2s,box-shadow .2s}
 .shot-input::placeholder{color:var(--sl-sub);opacity:.85}
 .shot-input:focus{border-color:var(--sl-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sl-accent) 20%,transparent)}
 .shot-input.is-ok{border-color:var(--sl-ok)}
 .shot-input.is-bad{border-color:var(--sl-bad)}
 .shot-del{position:absolute;top:9px;right:9px;width:28px;height:28px;border:0;border-radius:9px;background:transparent;color:var(--sl-sub);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
 .shot-del:hover{background:color-mix(in srgb,var(--sl-bad) 14%,transparent);color:var(--sl-bad)}
-.shot-thumb{flex:none;width:48px;min-height:48px;border-radius:12px;border:1px dashed var(--sl-dash);background:var(--sl-tint);color:var(--sl-accent);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.shot-thumb svg{width:20px;height:20px}
-.shot-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .shot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12px/1.2 'Hind Siliguri',sans-serif;color:var(--sl-sub);margin-top:2px}
 .shot-pill{padding:4px 10px;border-radius:999px;background:var(--sl-chip);color:var(--sl-chip-ink);font-weight:700}
 .shot-pill.is-full{background:#fef3c7;color:#92400e}
@@ -8019,7 +7999,6 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
   var IMG = /^https?:\/\/\S+\.(png|jpe?g|webp|gif)(\?\S*)?$/i;
   var DRIVE = /^https?:\/\/drive\.google\.com\/\S+$/i;
   var ANY = /^https?:\/\/\S+$/i;
-  var PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5L5 21"/></svg>';
   var X = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   function bn(n) { return String(n).replace(/\d/g, function (d) { return BN.charAt(+d); }); }
@@ -8027,10 +8006,6 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
   function complete(u) { return IMG.test(u) || DRIVE.test(u); }
   function valid(u) { return ANY.test(u); }
   function state(v) { if (blank(v)) return ''; if (complete(v)) return 'ok'; if (valid(v)) return ''; return 'bad'; }
-  function previewSrc(u) {
-    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
-    return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w200' : u;
-  }
   function fit(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 
   function setup(hidden, label) {
@@ -8060,35 +8035,22 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
       wrap.innerHTML = '';
       var areas = [];
       rows.forEach(function (v, i) {
-        var row = document.createElement('div'); row.className = 'shot-row';
-
         var field = document.createElement('div'); field.className = 'shot-field';
         var ta = document.createElement('textarea');
         ta.rows = 1; ta.spellcheck = false; ta.autocomplete = 'off'; ta.setAttribute('autocapitalize', 'off');
         ta.className = 'shot-input';
         ta.placeholder = 'https://…/screenshot.png';
         ta.value = v;
-        var st = state(v), hasThumb = !blank(v) && valid(v);
-        ta.dataset.state = st; ta.dataset.thumb = hasThumb ? '1' : '';
+        var st = state(v);
+        ta.dataset.state = st;
         if (st) ta.classList.add(st === 'ok' ? 'is-ok' : 'is-bad');
 
         var del = document.createElement('button');
         del.type = 'button'; del.className = 'shot-del'; del.setAttribute('aria-label', 'লিংকটি মুছুন'); del.innerHTML = X;
         del.onclick = function () { rows.splice(i, 1); if (!rows.length) rows = [DEF]; render(); sync(); };
+
         field.append(ta, del);
-
-        var thumb = document.createElement('div'); thumb.className = 'shot-thumb';
-        if (hasThumb) {
-          var img = new Image(); img.referrerPolicy = 'no-referrer'; img.alt = '';
-          img.onerror = function () { thumb.innerHTML = PH; };
-          img.src = previewSrc(v);
-          thumb.appendChild(img);
-        } else {
-          thumb.innerHTML = PH;
-        }
-
-        row.append(field, thumb);
-        wrap.appendChild(row);
+        wrap.appendChild(field);
         fit(ta);
         areas.push(ta);
 
@@ -8104,8 +8066,7 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
           if (complete(rows[i]) && i === rows.length - 1 && rows.length < MAX) {
             rows.push(DEF); render(rows.length - 1); sync(); return;
           }
-          var nowThumb = !blank(rows[i]) && valid(rows[i]) ? '1' : '';
-          if (state(rows[i]) !== ta.dataset.state || nowThumb !== ta.dataset.thumb) {
+          if (state(rows[i]) !== ta.dataset.state) {
             render(i);
           } else {
             fit(ta); sync();
