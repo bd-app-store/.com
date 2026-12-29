@@ -7986,23 +7986,26 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
 })();
 </script>
 <style id="bd-shot-style">
-.shot-list{--sl-bg:#ffffff;--sl-line:#cbd5e1;--sl-ink:#0f172a;--sl-sub:#64748b;--sl-chip:#eef2ff;--sl-chip-ink:#4338ca;--sl-ok:#059669;--sl-bad:#dc2626;--sl-accent:#2563eb;display:flex;flex-direction:column;gap:10px;margin-top:8px}
-html:not(.light) .shot-list{--sl-bg:#0b1220;--sl-line:rgba(148,163,184,.28);--sl-ink:#e2e8f0;--sl-sub:#94a3b8;--sl-chip:rgba(99,102,241,.18);--sl-chip-ink:#c7d2fe;--sl-ok:#34d399;--sl-bad:#f87171;--sl-accent:#60a5fa}
-.shot-row{display:flex;align-items:center;gap:10px}
-.shot-badge{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--sl-chip);color:var(--sl-chip-ink);font:700 13px/1 'Hind Siliguri',sans-serif}
-.shot-badge img{width:100%;height:100%;object-fit:cover;display:block}
-.shot-row input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--sl-line);background:var(--sl-bg);color:var(--sl-ink);font-size:14px;outline:0;transition:border-color .2s,box-shadow .2s}
-.shot-row input::placeholder{color:var(--sl-sub);opacity:.85}
-.shot-row input:focus{border-color:var(--sl-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sl-accent) 22%,transparent)}
-.shot-row input.is-ok{border-color:var(--sl-ok)}
-.shot-row input.is-bad{border-color:var(--sl-bad)}
-.shot-del{flex:none;width:36px;height:36px;border-radius:11px;border:1px solid var(--sl-line);background:transparent;color:var(--sl-sub);font-size:13px;cursor:pointer;transition:all .15s}
-.shot-del:hover{color:var(--sl-bad);border-color:var(--sl-bad)}
+.shot-list{--sl-bg:#ffffff;--sl-ink:#0f172a;--sl-line:#cbd5e1;--sl-dash:#94a3b8;--sl-tint:#eef4ff;--sl-accent:#2563eb;--sl-sub:#64748b;--sl-ok:#059669;--sl-bad:#dc2626;--sl-chip:#eef2ff;--sl-chip-ink:#4338ca;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+html:not(.light) .shot-list{--sl-bg:#0b1220;--sl-ink:#e2e8f0;--sl-line:rgba(148,163,184,.28);--sl-dash:rgba(148,163,184,.45);--sl-tint:#111c2e;--sl-accent:#60a5fa;--sl-sub:#94a3b8;--sl-ok:#34d399;--sl-bad:#f87171;--sl-chip:rgba(99,102,241,.18);--sl-chip-ink:#c7d2fe}
+#view-submit .shot-list{--sl-bg:var(--pb-field,#fff);--sl-ink:var(--pb-ink,#0f172a);--sl-line:var(--pb-line2,#cbd5e1);--sl-dash:var(--pb-dash,#94a3b8);--sl-tint:var(--pb-tint,#eef4ff);--sl-accent:var(--pb-acc,#2563eb)}
+.shot-row{display:flex;align-items:stretch;gap:10px;min-width:0}
+.shot-field{position:relative;flex:1;min-width:0;display:flex}
+.shot-input{flex:1;width:100%;min-width:0;min-height:48px;box-sizing:border-box;margin:0;padding:13px 44px 13px 14px;border-radius:12px;border:1px solid var(--sl-line);background:var(--sl-bg);color:var(--sl-ink);font:400 14px/1.45 'Inter','Hind Siliguri',sans-serif;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-all;outline:0;transition:border-color .2s,box-shadow .2s}
+.shot-input::placeholder{color:var(--sl-sub);opacity:.85}
+.shot-input:focus{border-color:var(--sl-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sl-accent) 20%,transparent)}
+.shot-input.is-ok{border-color:var(--sl-ok)}
+.shot-input.is-bad{border-color:var(--sl-bad)}
+.shot-del{position:absolute;top:9px;right:9px;width:28px;height:28px;border:0;border-radius:9px;background:transparent;color:var(--sl-sub);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
+.shot-del:hover{background:color-mix(in srgb,var(--sl-bad) 14%,transparent);color:var(--sl-bad)}
+.shot-thumb{flex:none;width:48px;min-height:48px;border-radius:12px;border:1px dashed var(--sl-dash);background:var(--sl-tint);color:var(--sl-accent);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shot-thumb svg{width:20px;height:20px}
+.shot-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .shot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12px/1.2 'Hind Siliguri',sans-serif;color:var(--sl-sub);margin-top:2px}
 .shot-pill{padding:4px 10px;border-radius:999px;background:var(--sl-chip);color:var(--sl-chip-ink);font-weight:700}
 .shot-pill.is-full{background:#fef3c7;color:#92400e}
 html:not(.light) .shot-pill.is-full{background:rgba(251,191,36,.18);color:#fde68a}
-.shot-bar{height:4px;border-radius:999px;background:var(--sl-line);overflow:hidden}
+.shot-bar{height:4px;border-radius:999px;background:var(--sl-line);overflow:hidden;opacity:.8}
 .shot-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--sl-accent),var(--sl-ok));transition:width .3s}
 #appForm details{background:#f8fafc!important;border-color:#e2e8f0!important}
 #appForm details summary{color:#1e293b!important}
@@ -8010,26 +8013,25 @@ html:not(.light) #appForm details{background:#0f172a!important;border-color:rgba
 html:not(.light) #appForm details summary{color:#e2e8f0!important}
 </style>
 <script id="bd-shot-lists">
-// Screenshot boxes: each box starts with the default prefix; a complete link adds a comma and opens the next box (max 10)
+// Screenshot boxes: each starts with the default prefix; a complete link adds a comma and opens the next box (max 10)
 (function () {
   var MAX = 10, BN = '০১২৩৪৫৬৭৮৯', DEF = 'https://bd-app-store.github.io/.com/images/';
   var IMG = /^https?:\/\/\S+\.(png|jpe?g|webp|gif)(\?\S*)?$/i;
   var DRIVE = /^https?:\/\/drive\.google\.com\/\S+$/i;
   var ANY = /^https?:\/\/\S+$/i;
+  var PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5L5 21"/></svg>';
+  var X = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
   function bn(n) { return String(n).replace(/\d/g, function (d) { return BN.charAt(+d); }); }
   function blank(v) { return !v || v === DEF; }
   function complete(u) { return IMG.test(u) || DRIVE.test(u); }
   function valid(u) { return ANY.test(u); }
-  function state(v) {
-    if (blank(v)) return '';
-    if (complete(v)) return 'ok';
-    if (valid(v)) return '';
-    return 'bad';
-  }
-  function thumb(u) {
+  function state(v) { if (blank(v)) return ''; if (complete(v)) return 'ok'; if (valid(v)) return ''; return 'bad'; }
+  function previewSrc(u) {
     var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
     return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w200' : u;
   }
+  function fit(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 
   function setup(hidden, label) {
     if (!hidden) return;
@@ -8056,32 +8058,42 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
     }
     function render(focusIdx) {
       wrap.innerHTML = '';
-      var inputs = [];
+      var areas = [];
       rows.forEach(function (v, i) {
         var row = document.createElement('div'); row.className = 'shot-row';
-        var badge = document.createElement('span'); badge.className = 'shot-badge';
-        var showThumb = !blank(v) && valid(v);
-        if (showThumb) {
-          var img = new Image(); img.referrerPolicy = 'no-referrer'; img.alt = '';
-          img.onerror = function () { badge.textContent = bn(i + 1); };
-          img.src = thumb(v);
-          badge.appendChild(img);
-        } else {
-          badge.textContent = bn(i + 1);
-        }
-        var inp = document.createElement('input');
-        inp.type = 'url'; inp.spellcheck = false; inp.autocomplete = 'off'; inp.inputMode = 'url';
-        inp.placeholder = 'https://…/screenshot.png';
-        inp.value = v;
-        var st = state(v);
-        inp.dataset.state = st;
-        if (st) inp.className = st === 'ok' ? 'is-ok' : 'is-bad';
-        var del = document.createElement('button');
-        del.type = 'button'; del.className = 'shot-del'; del.setAttribute('aria-label', 'মুছুন'); del.textContent = '✕';
-        del.onclick = function () { rows.splice(i, 1); if (!rows.length) rows = [DEF]; render(); sync(); };
 
-        inp.addEventListener('input', function () {
-          var raw = inp.value, trailing = /[\s,]$/.test(raw), parts = raw.split(/[\s,]+/).filter(Boolean);
+        var field = document.createElement('div'); field.className = 'shot-field';
+        var ta = document.createElement('textarea');
+        ta.rows = 1; ta.spellcheck = false; ta.autocomplete = 'off'; ta.setAttribute('autocapitalize', 'off');
+        ta.className = 'shot-input';
+        ta.placeholder = 'https://…/screenshot.png';
+        ta.value = v;
+        var st = state(v), hasThumb = !blank(v) && valid(v);
+        ta.dataset.state = st; ta.dataset.thumb = hasThumb ? '1' : '';
+        if (st) ta.classList.add(st === 'ok' ? 'is-ok' : 'is-bad');
+
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'shot-del'; del.setAttribute('aria-label', 'লিংকটি মুছুন'); del.innerHTML = X;
+        del.onclick = function () { rows.splice(i, 1); if (!rows.length) rows = [DEF]; render(); sync(); };
+        field.append(ta, del);
+
+        var thumb = document.createElement('div'); thumb.className = 'shot-thumb';
+        if (hasThumb) {
+          var img = new Image(); img.referrerPolicy = 'no-referrer'; img.alt = '';
+          img.onerror = function () { thumb.innerHTML = PH; };
+          img.src = previewSrc(v);
+          thumb.appendChild(img);
+        } else {
+          thumb.innerHTML = PH;
+        }
+
+        row.append(field, thumb);
+        wrap.appendChild(row);
+        fit(ta);
+        areas.push(ta);
+
+        ta.addEventListener('input', function () {
+          var raw = ta.value, trailing = /[\s,]$/.test(raw), parts = raw.split(/[\s,]+/).filter(Boolean);
           if (parts.length > 1 || (trailing && parts.length === 1 && !blank(parts[0]))) {
             rows.splice.apply(rows, [i, 1].concat(parts));
             rows = rows.slice(0, MAX);
@@ -8092,26 +8104,24 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
           if (complete(rows[i]) && i === rows.length - 1 && rows.length < MAX) {
             rows.push(DEF); render(rows.length - 1); sync(); return;
           }
-          if (state(rows[i]) !== inp.dataset.state || (valid(rows[i]) && !blank(rows[i]) && !badge.querySelector('img'))) {
+          var nowThumb = !blank(rows[i]) && valid(rows[i]) ? '1' : '';
+          if (state(rows[i]) !== ta.dataset.state || nowThumb !== ta.dataset.thumb) {
             render(i);
           } else {
-            sync();
+            fit(ta); sync();
           }
         });
-        inp.addEventListener('keydown', function (e) {
+        ta.addEventListener('keydown', function (e) {
           if (e.key !== 'Enter') return;
           e.preventDefault();
-          var u = inp.value.trim();
-          if (valid(u) && i === rows.length - 1 && rows.length < MAX) {
+          var u = ta.value.trim();
+          if (valid(u) && !blank(u) && i === rows.length - 1 && rows.length < MAX) {
             rows[i] = u; rows.push(DEF); render(rows.length - 1); sync();
           }
         });
-        row.append(badge, inp, del);
-        wrap.appendChild(row);
-        inputs.push(inp);
       });
-      if (focusIdx != null && inputs[focusIdx]) {
-        var t = inputs[focusIdx]; t.focus();
+      if (focusIdx != null && areas[focusIdx]) {
+        var t = areas[focusIdx]; t.focus();
         var end = t.value.length; try { t.setSelectionRange(end, end); } catch (e) {}
       }
     }
