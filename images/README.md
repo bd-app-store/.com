@@ -1,1 +1,1 @@
-# BD App Store
+bd-app-store.github.io/.com
