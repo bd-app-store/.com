@@ -1979,6 +1979,13 @@
     .st-btns { display:flex; gap:10px; margin-top:18px; }
     .st-btns button { display:flex; flex:1; justify-content:center; align-items:center; gap:8px; padding:14px 8px; border-radius:16px; background:var(--card); border:1px solid var(--line); font-size:13px; font-weight:800; }
     .st-btns .red { color:#e5485d; }
+.st-send { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+.st-send button { display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px 6px 13px; border-radius:20px; background:var(--card); border:1px solid var(--line); font-size:12.5px; font-weight:800; box-shadow:0 4px 14px rgba(15,23,42,.05); transition:transform .15s ease, box-shadow .15s ease; }
+.st-send button:active { transform:scale(.95); box-shadow:none; }
+.st-send-ico { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; }
+.st-send-ico.wa { background:rgba(37,211,102,.14); }
+.st-send-ico.fb { background:rgba(8,102,255,.12); }
+.st-send-ico.mail { background:rgba(234,67,53,.12); }
     .st-note { margin:12px 6px; font-size:12px; color:var(--sub); }
     .st-foot { margin-top:14px; text-align:center; font-size:10.5px; color:var(--sub); }
     #proSettingsModal textarea { width:100%; padding:14px; border-radius:18px; background:var(--card); border:1px solid var(--line); color:var(--ink); font-size:13px; }
@@ -6878,7 +6885,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         + `<label class="st-row"><span><b>শুরু</b></span><input type="time" data-time="dndFrom" value="${escapeHTML(userPrefs.dndFrom || '23:00')}"></label><label class="st-row"><span><b>শেষ</b></span><input type="time" data-time="dndTo" value="${escapeHTML(userPrefs.dndTo || '07:00')}"></label>`) + `<p class="st-note">ফোনের পুশ নোটিফিকেশন বন্ধ রাখতে ফোনের Do Not Disturb ব্যবহার করুন।</p>`],
       privacy: ['প্রাইভেসি ও শর্তাবলী', () => stCard(stAction('legal:privacy', 'Privacy Policy') + stAction('legal:terms', 'Terms of Service') + stAction('legal:dmca', 'DMCA'))],
       support: ['লাইভ সাপোর্ট', () => stCard(stLink('https://wa.me/8801906684756', 'WhatsApp', '01906684756') + stLink('mailto:sobuj.islam.ofc@gmail.com', 'ইমেইল', 'sobuj.islam.ofc@gmail.com') + stLink('tel:01906684756', 'সরাসরি কল', '01906684756'))],
-      report: ['মতামত ও রিপোর্ট', () => `<textarea id="stReport" rows="6" maxlength="500" placeholder="আপনার সমস্যা বা পরামর্শ লিখুন…"></textarea><div class="st-btns"><button type="button" data-act="report:wa">WhatsApp-এ পাঠান</button><button type="button" data-act="report:mail">ইমেইলে পাঠান</button></div>`]
+      report: ['মতামত ও রিপোর্ট', () => `<textarea id="stReport" rows="6" maxlength="500" placeholder="আপনার সমস্যা বা পরামর্শ লিখুন…"></textarea><div class="st-send"><button type="button" data-act="report:wa" aria-label="WhatsApp-এ পাঠান"><span class="st-send-ico wa"><img src="https://cdn.simpleicons.org/whatsapp" alt="" width="26" height="26"></span><span>WhatsApp</span></button><button type="button" data-act="report:fb" aria-label="Facebook-এ পাঠান"><span class="st-send-ico fb"><img src="https://cdn.simpleicons.org/facebook" alt="" width="26" height="26"></span><span>Facebook</span></button><button type="button" data-act="report:mail" aria-label="Gmail-এ পাঠান"><span class="st-send-ico mail"><img src="https://cdn.simpleicons.org/gmail" alt="" width="26" height="26"></span><span>Gmail</span></button></div>`]
     };
 
     function renderSettings() {
@@ -6952,6 +6959,14 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         const text = document.getElementById('stReport').value.trim();
         if (!text) return showToast('আগে আপনার বার্তা লিখুন', 'info');
         const msg = encodeURIComponent('BD App Store রিপোর্ট:\n' + text);
+        if (key === 'fb') {
+          // Messenger লিংকে আগে থেকে লেখা বসানো যায় না, তাই বার্তাটি কপি করে দেওয়া হয়
+          const copied = navigator.clipboard ? navigator.clipboard.writeText('BD App Store রিপোর্ট:\n' + text) : Promise.reject();
+          copied.then(() => showToast('বার্তা কপি হয়েছে, Messenger-এ পেস্ট করে পাঠান', 'success'))
+                .catch(() => showToast('বার্তাটি কপি করে Messenger-এ পাঠান', 'info'));
+          window.open('https://m.me/bd.app.store.bangladesh', '_blank', 'noopener');
+          return;
+        }
         window.open(key === 'wa' ? `https://wa.me/8801906684756?text=${msg}` : `mailto:sobuj.islam.ofc@gmail.com?subject=BD%20App%20Store&body=${msg}`, '_blank', 'noopener');
         return;
       } else if (type === 'reset') {
