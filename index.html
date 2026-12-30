@@ -2993,8 +2993,8 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
   </div>
 
   <!-- PRO FULLSCREEN SCREENSHOT GALLERY & SMOOTH ZOOM LIGHTBOX -->
-  <div id="screenshotLightbox" class="fixed inset-0 z-[95] hidden flex-col justify-between bg-black/95 backdrop-blur-xl select-none" onclick="closeScreenshotLightbox()">
-    <div class="w-full max-w-lg mx-auto px-4 pt-5 pb-3 flex items-center justify-between gap-3 z-20" onclick="event.stopPropagation()">
+  <div id="screenshotLightbox" class="fixed inset-0 z-[95] hidden flex-col justify-between bg-black/95 backdrop-blur-xl select-none" onclick="lightboxBackdropClick(event)">
+    <div class="w-full max-w-lg mx-auto px-4 pt-5 pb-3 flex items-center justify-between gap-3 z-20">
       <div class="min-w-0">
         <p id="lightboxAppTitle" class="text-sm font-bold text-white truncate">অ্যাপ প্রিভিউ গ্যালারি</p>
         <p class="text-[11px] text-slate-300 flex items-center gap-1.5">
@@ -3013,11 +3013,11 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       </div>
     </div>
 
-    <div id="lightboxStage" class="relative flex-1 w-full max-w-2xl mx-auto flex items-center justify-center overflow-hidden touch-none" onclick="event.stopPropagation()">
+    <div id="lightboxStage" class="relative flex-1 w-full max-w-2xl mx-auto flex items-center justify-center overflow-hidden touch-none">
       <div id="lightboxTrack" class="lightbox-track"></div>
     </div>
 
-    <div class="w-full max-w-lg mx-auto px-4 pt-3 pb-6 space-y-3 z-20 text-center" onclick="event.stopPropagation()">
+    <div class="w-full max-w-lg mx-auto px-4 pt-3 pb-6 space-y-3 z-20 text-center">
       <div id="lightboxThumbs" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
       <div class="space-y-1.5">
         <div id="lightboxDots" class="flex items-center justify-center gap-1.5"></div>
@@ -5127,7 +5127,11 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
 
     // ==================== REVIEWS ====================
     function formatReviewDate(ts) { if (!ts) return 'এইমাত্র'; try { return (ts.toDate ? ts.toDate() : new Date(ts)).toLocaleDateString('bn-BD', { year: 'numeric', month: 'short', day: 'numeric' }); } catch { return 'সম্প্রতি'; } }
-    window.setReviewDraft = (v) => { reviewDraft = v; };
+    let currentReviewAppId = '';
+    const REVIEW_DRAFT_KEY = 'bd_review_draft';
+    function readReviewDraft(appId) { try { const d = JSON.parse(localStorage.getItem(REVIEW_DRAFT_KEY) || 'null'); return d && d.app === appId && typeof d.text === 'string' ? d.text : ''; } catch { return ''; } }
+    function clearReviewDraftStore() { try { localStorage.removeItem(REVIEW_DRAFT_KEY); } catch {} }
+    window.setReviewDraft = (v) => { reviewDraft = v; try { if (currentReviewAppId) localStorage.setItem(REVIEW_DRAFT_KEY, JSON.stringify({ app: currentReviewAppId, text: v })); } catch {} };
     window.selectReviewStar = (stars) => { if (!currentUser) return window.openLoginScreen(); selectedReviewStars = stars; document.querySelectorAll('.rev-star-btn').forEach(btn => { const val = Number(btn.dataset.star); btn.classList.toggle('text-amber-400', val <= stars); btn.classList.toggle('text-slate-500', val > stars); }); };
 
     window.submitAppReview = async (e, encodedId) => {
@@ -5145,7 +5149,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         batch.set(reviewRef, { uid: currentUser.uid, userName: displayName, userPhoto: sanitizeHttpUrl(currentUser.photoURL || '') || generateInitialAvatar(displayName), rating: selectedReviewStars, comment, createdAt: serverTimestamp() });
         batch.update(doc(db, 'apps', appId), { ratingSum: increment(selectedReviewStars), ratingCount: increment(1) });
         await batch.commit();
-        selectedReviewStars = 0; reviewDraft = ''; renderStore(true); if (activeTab === 'saved') renderSaved(); if (currentOpenModalId === appId) renderReviewsSection(appId);
+        selectedReviewStars = 0; reviewDraft = ''; clearReviewDraftStore(); renderStore(true); if (activeTab === 'saved') renderSaved(); if (currentOpenModalId === appId) renderReviewsSection(appId);
         showToast('আপনার রিভিউ ও মতামত সফলভাবে পোস্ট হয়েছে!', 'success');
       } catch { showToast('রিভিউ পোস্ট করতে সমস্যা হয়েছে', 'error'); }
       finally { if (btn) { btn.disabled = false; btn.textContent = 'রিভিউ পোস্ট করুন'; } }
@@ -5158,6 +5162,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       const box = document.getElementById('appReviewsContainer'), formBox = document.getElementById('appReviewFormWrapper');
       if (!box || !formBox) return;
       const safeId = encodeURIComponent(appId);
+      if (currentReviewAppId !== appId) { currentReviewAppId = appId; reviewDraft = readReviewDraft(appId); }
       if (!currentUser) {
         formBox.innerHTML = `<div class="text-center p-2"><button type="button" onclick="openLoginScreen()" style="width:100%;height:52px;border-radius:10px;background:#047857;color:#fff;font-weight:700">রিভিউ দিতে লগইন করুন</button></div>`;
       } else if (currentAppReviews.some(r => r.uid === currentUser.uid || r.id === currentUser.uid)) {
@@ -5189,7 +5194,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       if (!a) return;
       const isNewOpen = currentOpenModalId !== id;
       if (isNewOpen) {
-        isDescriptionExpanded = false; selectedReviewStars = 0; reviewDraft = '';
+        isDescriptionExpanded = false; selectedReviewStars = 0; reviewDraft = ''; clearReviewDraftStore();
         recentlyViewedIds = [id, ...recentlyViewedIds.filter(x => x !== id)].slice(0, 12);
         try { localStorage.setItem('bd_recently_viewed', JSON.stringify(recentlyViewedIds)); } catch {}
         pushNavState({ modal: 'appDetail', appId: id });
@@ -5308,6 +5313,22 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       renderLightboxTrack(); const lb = document.getElementById('screenshotLightbox'); lb.classList.remove('hidden'); lb.classList.add('flex'); updateLightboxUI(false); syncBodyScrollLock(); pushNavState({ modal: 'lightbox' });
     };
     window.closeScreenshotLightbox = (fromPopState = false) => { const lb = document.getElementById('screenshotLightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('screenshotLightbox'); };
+    window.lightboxBackdropClick = (e) => {
+      if (Date.now() - (window.lbGestureTs || 0) < 400) return;
+      const t = e.target;
+      if (!t) return;
+      if (t.id === 'screenshotLightbox' || t.id === 'lightboxStage' || t.id === 'lightboxTrack' || (t.classList && t.classList.contains('lightbox-slide'))) {
+        window.closeScreenshotLightbox();
+      }
+    };
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('screenshotLightbox');
+      if (e.key === 'Escape' && lb && !lb.classList.contains('hidden')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.closeScreenshotLightbox();
+      }
+    }, true);
 
     // Touch swipe & drag support for fullscreen screenshot lightbox
     (function initLightboxSwipe() {
@@ -5341,6 +5362,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       stage.addEventListener('touchend', () => {
         if (!isDragging) return;
         isDragging = false;
+        if (Math.abs(deltaX) >= 10 || Math.abs(deltaY) >= 10) window.lbGestureTs = Date.now();
         const now = Date.now();
         if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) {
           if (now - lastTapTs < 300) {
@@ -6061,6 +6083,22 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       if (bgLbl) bgLbl.textContent = 'ডিফল্ট ব্যাকগ্রাউন্ডে রিসেট হবে (সেভ চাপুন)';
     };
 
+    const PROFILE_DRAFT_KEY = 'bd_profile_draft';
+    function readProfileDraft() { try { return JSON.parse(localStorage.getItem(PROFILE_DRAFT_KEY) || 'null'); } catch { return null; } }
+    function saveProfileDraft() {
+      if (!currentUser) return;
+      const n = document.getElementById('editProfName'), b = document.getElementById('editProfBio');
+      try { localStorage.setItem(PROFILE_DRAFT_KEY, JSON.stringify({ uid: currentUser.uid, name: n ? n.value : '', bio: b ? b.value : '' })); } catch {}
+    }
+    function applyProfileDraft() {
+      const d = readProfileDraft();
+      if (!d || !currentUser || d.uid !== currentUser.uid) return;
+      const n = document.getElementById('editProfName'), b = document.getElementById('editProfBio');
+      if (n && typeof d.name === 'string') n.value = d.name;
+      if (b && typeof d.bio === 'string') b.value = d.bio;
+    }
+    function clearProfileDraft() { try { localStorage.removeItem(PROFILE_DRAFT_KEY); } catch {} }
+    document.addEventListener('input', (e) => { if (e.target && (e.target.id === 'editProfName' || e.target.id === 'editProfBio')) saveProfileDraft(); });
     window.openEditProfileModal = () => {
       if (!currentUser) return;
       pendingProfilePhotoDataUrl = null;
@@ -6068,6 +6106,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       document.getElementById('editProfName').value = currentUser.displayName || '';
       const bioInput = document.getElementById('editProfBio');
       if (bioInput) bioInput.value = localStorage.getItem('bd_custom_bio_' + currentUser.uid) || '';
+      applyProfileDraft();
       window.updateProfileCharLimit('editProfName', 'editProfNameWordCount', 20);
       window.updateProfileCharLimit('editProfBio', 'editProfBioWordCount', 150);
       const preview = document.getElementById('editProfPhotoPreview');
@@ -6185,6 +6224,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         currentUser = auth.currentUser;
         renderProfile();
         if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
+        clearProfileDraft();
         window.closeEditProfileModal();
         showToast(cloudSaved ? 'প্রোফাইল সফলভাবে আপডেট হয়েছে!' : 'প্রোফাইল শুধু এই ডিভাইসে সেভ হয়েছে', cloudSaved ? 'success' : 'warning');
       } catch {
@@ -8133,6 +8173,41 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
 })();
 </script>
 
+<script id="bd-admin-app-draft">
+// Keep the admin "new app" form filled across page refresh. Edit mode is never saved over the draft.
+(function () {
+  var KEY = 'bd_admin_app_draft';
+  var form = document.getElementById('appForm');
+  if (!form) return;
+  function editing() { var e = document.getElementById('editAppId'); return !!(e && e.value); }
+  function fields() { return Array.prototype.filter.call(form.querySelectorAll('input[id], textarea[id], select[id]'), function (f) { return f.type !== 'file' && f.id !== 'editAppId'; }); }
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (!editing()) {
+      fields().forEach(function (f) {
+        if (typeof saved[f.id] === 'string' && f.value === '' && saved[f.id] !== '') {
+          f.value = saved[f.id];
+          f.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+    }
+  } catch (e) {}
+  function save() {
+    if (editing()) return;
+    var d = {};
+    fields().forEach(function (f) { d[f.id] = f.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  form.addEventListener('input', save);
+  form.addEventListener('change', save);
+  form.addEventListener('reset', function () {
+    // Cancelling an edit also resets the form; keep the new-app draft in that case
+    if (editing()) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  });
+})();
+</script>
+
 <style id="pb-gallery-style">
 .pb-cover{position:relative;display:block;width:100%;height:220px;margin-top:8px;padding:0;border:0;border-radius:16px;overflow:hidden;background:#0b0f17;cursor:pointer}
 .pb-cover[hidden]{display:none}
@@ -8439,6 +8514,7 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
   #profileGuestCard .bdl-or{color:#475569;font-weight:600}
   #profileGuestCard .bdl-or::before,#profileGuestCard .bdl-or::after,#profileGuestCard .bdl-foot{border-color:#d5dde8}
   #profileGuestCard .bdl-or::before,#profileGuestCard .bdl-or::after{background:#d5dde8}
+  #screenshotLightbox{overscroll-behavior:contain}
 </style>
 </body>
 </html>
