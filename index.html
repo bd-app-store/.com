@@ -2172,6 +2172,13 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
     }
   </style>
 
+<style id="bd-skeleton-header-ui">
+  .page-skel-search{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:8px}
+  .page-skel-search i{display:block;width:32px;height:32px;flex:none;border-radius:50%}
+  .page-skeleton-top .page-skel-logo{width:40px!important;height:40px!important;border-radius:50%!important}
+  .page-skeleton-top .page-skel-avatar{width:44px!important;height:44px!important;border-radius:50%!important}
+  .page-skeleton-bottom{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -2180,7 +2187,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
     <div class="page-loading-inner">
       <div class="page-skeleton-top">
         <div class="skeleton-box page-skel-logo"></div>
-        <div class="skeleton-box page-skel-search"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg></i></div>
+        <div class="skeleton-box page-skel-search"><i class="skeleton-box"></i><i class="skeleton-box"></i></div>
         <div class="skeleton-box page-skel-avatar"></div>
       </div>
       <div class="page-skeleton-categories">
@@ -8964,14 +8971,6 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
   #bdSearchOverlay .bd-ov-field input:focus{padding-right:18px!important;text-overflow:clip}
   #bdSearchOverlay .bd-ov-field input:focus ~ .bd-ov-x{display:none!important}
   #bdSearchOverlay .bd-ov-field input:not(:focus):not(:placeholder-shown){padding-right:52px!important}
-</style>
-<style id="bd-skeleton-header-ui">
-  .page-skel-search{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:8px}
-  .page-skel-search i{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(148,163,184,.22);color:#64748b}
-  .page-skel-search i svg{width:16px;height:16px}
-  .page-skeleton-top .page-skel-logo{width:40px!important;height:40px!important;border-radius:50%!important}
-  .page-skeleton-top .page-skel-avatar{width:44px!important;height:44px!important;border-radius:50%!important}
-  .page-skeleton-bottom{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 </style>
 </body>
 </html>
