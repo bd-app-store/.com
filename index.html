@@ -2067,6 +2067,42 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
 #view-submit #mySubmissionsList > .flex p{color:var(--pb-ink)!important}
 html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg button.is-on,html:not(.light) #view-submit .pb-thumb{color:color-mix(in srgb,var(--pb-acc) 45%,#fff)!important}
 #view-submit select.pb-in option{background:var(--pb-card);color:var(--pb-ink)}
+    /* ===== Premium feedback page ===== */
+    #proSettingsModal.rp-on { --bg:#0b1020; --rp-card:rgba(255,255,255,.045); --rp-line:rgba(255,255,255,.13); --rp-ink:#f5f6fb; --rp-sub:#9ba3bb; --rp-gold:#e8c06a; --ink:#f5f6fb; --sub:#9ba3bb; --card:#171c2d; --line:#2b3248; }
+    html.light #proSettingsModal.rp-on { --bg:#f7f5f0; --rp-card:#ffffff; --rp-line:#e6e0d2; --rp-ink:#161b2e; --rp-sub:#6b7080; --rp-gold:#96691a; --ink:#161b2e; --sub:#6b7080; --card:#fff; --line:#e6e0d2; }
+    #proSettingsModal.rp-on #proSettingsPanel { background:radial-gradient(circle at 100% 0,rgba(232,192,106,.14),transparent 42%),radial-gradient(circle at 0 85%,rgba(232,192,106,.10),transparent 40%),var(--bg); color:var(--rp-ink); }
+    #proSettingsModal.rp-on .st-head { background:var(--bg); }
+    #proSettingsModal.rp-on .st-head > button { border-radius:50%; width:44px; height:44px; }
+    #proSettingsModal.rp-on .st-head > div > h2, #proSettingsModal.rp-on .st-head > div > small { display:none; }
+    .rp-brand { display:none; align-items:center; justify-content:center; gap:8px; color:var(--rp-gold); font-weight:800; font-size:16px; letter-spacing:.5px; }
+    #proSettingsModal.rp-on .rp-brand { display:flex; }
+    .rp { padding:14px 0 28px; }
+    .rp h1 { text-align:center; font-size:27px; font-weight:800; line-height:1.4; }
+    .rp-lead { text-align:center; color:var(--rp-sub); font-size:14px; }
+    .rp-label { display:block; margin:22px 2px 9px; font-size:13.5px; font-weight:700; color:var(--rp-sub); }
+    .rp-topics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+    .rp-topic { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; min-height:86px; padding:8px 2px; border-radius:16px; background:var(--rp-card); border:1px solid var(--rp-line); font-size:12.5px; font-weight:700; transition:.15s; }
+    .rp-topic svg { width:27px; height:27px; color:var(--rp-sub); }
+    .rp-topic.on { border-color:var(--rp-gold); background:rgba(232,192,106,.14); color:var(--rp-gold); box-shadow:0 0 18px rgba(232,192,106,.25); }
+    .rp-topic.on svg { color:var(--rp-gold); }
+    .rp-box { overflow:hidden; border-radius:18px; background:var(--rp-card); border:1px solid var(--rp-line); box-shadow:0 8px 24px rgba(0,0,0,.08); }
+    #proSettingsModal .rp-box textarea#stReport { display:block; width:100%; min-height:128px; margin:0; padding:15px 17px; background:transparent; border:0; border-radius:0; box-shadow:none; outline:0; resize:none; font-size:14.5px; color:var(--rp-ink); }
+    .rp-box textarea::placeholder { color:var(--rp-sub); }
+    .rp-box:focus-within { border-color:var(--rp-gold); }
+    .rp-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 16px; border-top:1px solid var(--rp-line); font-size:12px; color:var(--rp-sub); }
+    .rp-shot { display:flex; align-items:center; gap:7px; min-width:0; padding:7px 12px; border-radius:10px; border:1px solid rgba(232,192,106,.45); background:rgba(232,192,106,.12); color:var(--rp-gold); font-weight:700; }
+    .rp-shot svg { width:17px; height:17px; flex:none; }
+    .rp-shot span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-width:180px; }
+    .rp-rate { display:flex; align-items:center; justify-content:space-between; margin-top:20px; padding:10px 16px; }
+    .rp-stars button { padding:0 3px; font-size:30px; line-height:1.3; color:var(--rp-sub); opacity:.45; }
+    .rp-stars button.on { color:#f4b942; opacity:1; text-shadow:0 0 12px rgba(244,185,66,.5); }
+    .rp-send { display:block; width:100%; margin-top:20px; padding:15px; border-radius:999px; background:linear-gradient(100deg,#c48a2c,#f6d98c 50%,#b98228); color:#1d1405; font-size:16px; font-weight:800; box-shadow:0 10px 26px rgba(196,138,44,.35); }
+    .rp-send:active { transform:scale(.98); } .rp-send:disabled { opacity:.6; }
+    .rp-or { display:flex; align-items:center; gap:10px; margin:26px 0 14px; font-size:12.5px; color:var(--rp-sub); }
+    .rp-or::before, .rp-or::after { content:''; flex:1; height:1px; background:var(--rp-line); }
+    .rp-send3 { display:flex; justify-content:space-between; gap:8px; }
+    .rp-send3 button { display:flex; flex:1; align-items:center; justify-content:center; gap:7px; padding:11px 6px; border-radius:999px; background:var(--rp-card); border:1px solid var(--rp-line); font-size:13px; font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.14); }
+    .rp-send3 i { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#fff; }
 </style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
@@ -3412,7 +3448,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       <div class="st-wrap">
         <div class="st-head">
           <button type="button" id="stBack" aria-label="পেছনে"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <div><h2 id="stTitle">সেটিংস</h2><small id="stSubtitle">সবকিছু এক জায়গায়</small></div>
+          <div><span class="rp-brand"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></svg>BD APP STORE</span><h2 id="stTitle">সেটিংস</h2><small id="stSubtitle">সবকিছু এক জায়গায়</small></div>
           <button type="button" id="stHelp" aria-label="সাহায্য"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17.5h.01"/></svg></button>
         </div>
         <div id="stBody"></div>
@@ -6862,6 +6898,68 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         <p class="st-foot">BD App Store • v6.3</p>`;
     }
 
+    const rp = { topic: 0, rating: 0, text: '', file: null };
+    const RP_TOPICS = [['সমস্যা', 'M12 3 2 20h20L12 3Zm0 6.5v5m0 3v.01'], ['পরামর্শ', 'M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3Z'], ['নতুন ফিচার', 'M12 5v14M5 12h14'], ['প্রশংসা', 'M12 20s-8-5-8-11a4.3 4.3 0 0 1 8-2.5A4.3 4.3 0 0 1 20 9c0 6-8 11-8 11Z']];
+    const rpIcon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    const rpMessage = () => `BD App Store ${RP_TOPICS[rp.topic][0]}${rp.rating ? ` (রেটিং ${rp.rating}/5)` : ''}:\n${rp.text.trim()}`;
+    function rpPage() {
+      const send = (key, icon, name) => `<button type="button" data-act="report:${key}" aria-label="${name}-এ পাঠান"><i><img src="https://cdn.simpleicons.org/${icon}" alt="" width="17" height="17"></i>${name}</button>`;
+      return `<div class="rp">
+        <h1>মতামত ও রিপোর্ট</h1><p class="rp-lead">আপনার অভিজ্ঞতা আমাদের জানান</p>
+        <span class="rp-label">বিষয় নির্বাচন করুন</span>
+        <div class="rp-topics">${RP_TOPICS.map(([t, d], i) => `<button type="button" class="rp-topic${i === rp.topic ? ' on' : ''}" aria-pressed="${i === rp.topic}" data-act="rp:topic:${i}">${rpIcon(d)}${t}</button>`).join('')}</div>
+        <label class="rp-label" for="stReport">বিস্তারিত</label>
+        <div class="rp-box">
+          <textarea id="stReport" rows="5" maxlength="500" placeholder="আপনার কথা এখানে লিখুন…">${escapeHTML(rp.text)}</textarea>
+          <div class="rp-foot"><button type="button" class="rp-shot" data-act="rp:shot">${rpIcon('M4 5h16v14H4zM4 17l5-5 4 4 3-3 4 4M9 9h.01')}<span id="rpShotName">${rp.file ? escapeHTML(rp.file.name) : 'স্ক্রিনশট যোগ করুন'}</span></button><span id="rpCount">${rp.text.length}/500</span></div>
+          <input type="file" id="rpFile" accept="image/*" hidden>
+        </div>
+        <div class="rp-box rp-rate"><b>রেটিং</b><div class="rp-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= rp.rating ? 'on' : ''}" aria-label="${n} তারকা" data-act="rp:star:${n}">★</button>`).join('')}</div></div>
+        <button type="button" class="rp-send" id="rpSend" data-act="rp:send">মতামত পাঠান</button>
+        <div class="rp-or">অথবা সরাসরি যোগাযোগ করুন</div>
+        <div class="rp-send3">${send('wa', 'whatsapp', 'WhatsApp')}${send('fb', 'facebook', 'Facebook')}${send('mail', 'gmail', 'Gmail')}</div>
+      </div>`;
+    }
+    async function rpAct(key, value) {
+      if (key === 'topic') {
+        rp.topic = Number(value);
+        document.querySelectorAll('.rp-topic').forEach((b, i) => { b.classList.toggle('on', i === rp.topic); b.setAttribute('aria-pressed', i === rp.topic); });
+      } else if (key === 'star') {
+        rp.rating = Number(value);
+        document.querySelectorAll('.rp-stars button').forEach((b, i) => b.classList.toggle('on', i < rp.rating));
+      } else if (key === 'shot') {
+        document.getElementById('rpFile').click();
+      } else if (key === 'send') {
+        if (!rp.text.trim()) return showToast('আগে আপনার বার্তা লিখুন', 'info');
+        if (!currentUser) return window.openLoginScreen();
+        if (!currentUser.email) return showToast('রিপোর্ট করতে ইমেইলসহ অ্যাকাউন্ট (Google) লাগবে', 'info');
+        if (Date.now() - lastReportTs < 60000) return showToast('এক মিনিট পর আবার রিপোর্ট করুন', 'info');
+        const btn = document.getElementById('rpSend');
+        btn.disabled = true;
+        try {
+          await addDoc(collection(db, 'app_reports'), { appId: 'feedback', appName: 'মতামত ও রিপোর্ট', reason: rpMessage(), reporter: currentUser.email, createdAt: serverTimestamp() });
+          lastReportTs = Date.now();
+          const hadFile = !!rp.file;
+          Object.assign(rp, { topic: 0, rating: 0, text: '', file: null });
+          renderSettings();
+          showToast(hadFile ? 'মতামত পাঠানো হয়েছে। স্ক্রিনশটটি WhatsApp বা Gmail-এ পাঠান।' : 'মতামত পাঠানো হয়েছে, ধন্যবাদ!', 'success');
+        } catch {
+          btn.disabled = false;
+          showToast('পাঠানো যায়নি। নিচের WhatsApp বা Gmail ব্যবহার করুন', 'error');
+        }
+      }
+    }
+    document.addEventListener('input', e => {
+      if (e.target.id !== 'stReport') return;
+      rp.text = e.target.value;
+      document.getElementById('rpCount').textContent = `${rp.text.length}/500`;
+    });
+    document.addEventListener('change', e => {
+      if (e.target.id !== 'rpFile') return;
+      rp.file = e.target.files[0] || null;
+      document.getElementById('rpShotName').textContent = rp.file ? rp.file.name : 'স্ক্রিনশট যোগ করুন';
+    });
+
     const ST_PAGES = {
       theme: ['থিম ও রং', () => stCard(stChoice('theme', [['light', 'লাইট'], ['dark', 'ডার্ক'], ['system', 'সিস্টেম']], stThemeMode()), 'থিম মোড')
         + stCard(`<div class="st-dots">${ST_ACCENTS.map((c, i) => `<button type="button" aria-label="রং ${i + 1}" style="background:${c}" class="${(userPrefs.accent || ST_ACCENTS[0]) === c ? 'a' : ''}" data-act="set:accent:${i}"></button>`).join('')}</div>`, 'অ্যাকসেন্ট রং')
@@ -6886,7 +6984,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         + `<label class="st-row"><span><b>শুরু</b></span><input type="time" data-time="dndFrom" value="${escapeHTML(userPrefs.dndFrom || '23:00')}"></label><label class="st-row"><span><b>শেষ</b></span><input type="time" data-time="dndTo" value="${escapeHTML(userPrefs.dndTo || '07:00')}"></label>`) + `<p class="st-note">ফোনের পুশ নোটিফিকেশন বন্ধ রাখতে ফোনের Do Not Disturb ব্যবহার করুন।</p>`],
       privacy: ['প্রাইভেসি ও শর্তাবলী', () => stCard(stAction('legal:privacy', 'Privacy Policy') + stAction('legal:terms', 'Terms of Service') + stAction('legal:dmca', 'DMCA'))],
       support: ['লাইভ সাপোর্ট', () => stCard(stLink('https://wa.me/8801906684756', 'WhatsApp', '01906684756') + stLink('mailto:sobuj.islam.ofc@gmail.com', 'ইমেইল', 'sobuj.islam.ofc@gmail.com') + stLink('tel:01906684756', 'সরাসরি কল', '01906684756'))],
-      report: ['মতামত ও রিপোর্ট', () => `<textarea id="stReport" rows="6" maxlength="500" placeholder="আপনার সমস্যা বা পরামর্শ লিখুন…"></textarea><div class="st-send"><button type="button" data-act="report:wa" aria-label="WhatsApp-এ পাঠান"><span class="st-send-ico wa"><img src="https://cdn.simpleicons.org/whatsapp" alt="" width="26" height="26"></span><span>WhatsApp</span></button><button type="button" data-act="report:fb" aria-label="Facebook-এ পাঠান"><span class="st-send-ico fb"><img src="https://cdn.simpleicons.org/facebook" alt="" width="26" height="26"></span><span>Facebook</span></button><button type="button" data-act="report:mail" aria-label="Gmail-এ পাঠান"><span class="st-send-ico mail"><img src="https://cdn.simpleicons.org/gmail" alt="" width="26" height="26"></span><span>Gmail</span></button></div>`]
+      report: ['মতামত ও রিপোর্ট', () => rpPage()]
     };
 
     function renderSettings() {
@@ -6894,6 +6992,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       if (!body) return;
       document.getElementById('stTitle').textContent = stPage ? ST_PAGES[stPage][0] : 'সেটিংস';
       document.getElementById('stSubtitle').textContent = stPage ? 'সেটিংস' : 'সবকিছু এক জায়গায়';
+      document.getElementById('proSettingsModal').classList.toggle('rp-on', stPage === 'report');
       body.innerHTML = stPage ? ST_PAGES[stPage][1]() : stMain();
     }
     function stOpen() { return !document.getElementById('proSettingsModal').classList.contains('hidden'); }
@@ -6931,6 +7030,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
     async function stAct(act) {
       const [type, key, value] = act.split(':');
       if (type === 'page') return stGo(key);
+      if (type === 'rp') return rpAct(key, value);
       if (type === 'toggle') {
         if (key === 'push') await window.toggleBDPushNotifications();
         else if (key === 'dark') { userPrefs.themeMode = document.documentElement.classList.contains('light') ? 'dark' : 'light'; applyTheme(userPrefs.themeMode); }
@@ -6957,12 +7057,19 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       else if (type === 'clearSaved') await window.clearAllSaved();
       else if (type === 'export') return stExport();
       else if (type === 'report') {
-        const text = document.getElementById('stReport').value.trim();
+        const text = rp.text.trim();
         if (!text) return showToast('আগে আপনার বার্তা লিখুন', 'info');
-        const msg = encodeURIComponent('BD App Store রিপোর্ট:\n' + text);
+        const full = rpMessage();
+        const msg = encodeURIComponent(full);
+        // স্ক্রিনশট থাকলে ফোনের শেয়ার মেনু দিয়ে ছবিসহ পাঠানো হয়
+        if (rp.file && navigator.canShare?.({ files: [rp.file] })) {
+          try { await navigator.share({ files: [rp.file], text: full }); } catch {}
+          return;
+        }
+        if (rp.file) showToast('স্ক্রিনশটটি আলাদা করে যুক্ত করুন', 'info');
         if (key === 'fb') {
           // Messenger লিংকে আগে থেকে লেখা বসানো যায় না, তাই বার্তাটি কপি করে দেওয়া হয়
-          const copied = navigator.clipboard ? navigator.clipboard.writeText('BD App Store রিপোর্ট:\n' + text) : Promise.reject();
+          const copied = navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject();
           copied.then(() => showToast('বার্তা কপি হয়েছে, Messenger-এ পেস্ট করে পাঠান', 'success'))
                 .catch(() => showToast('বার্তাটি কপি করে Messenger-এ পাঠান', 'info'));
           window.open('https://m.me/bd.app.store.bangladesh', '_blank', 'noopener');
