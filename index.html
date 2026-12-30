@@ -2051,6 +2051,16 @@
     .dl-bar { display:block; height:5px; margin:7px 0; border-radius:5px; overflow:hidden; background:var(--line); } .dl-bar i { display:block; height:100%; min-width:4px; background:linear-gradient(90deg,#2443b8,#2fbf7a); }
     .dl-ask { position:sticky; bottom:calc(8px + env(safe-area-inset-bottom,0px)); z-index:5; display:flex; align-items:center; gap:8px; margin-top:12px; padding:11px 12px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:0 8px 28px rgba(10,20,60,.25); }
     .dl-ask span { flex:1; font-size:13px; font-weight:700; } .dl-ask button { padding:8px 15px; border-radius:20px; font-weight:800; border:1px solid var(--line); } .dl-ask .del { background:#dc2626; color:#fff; }
+    /* ভাষা ও অঞ্চল */
+    .lg-box { padding:12px 0; } .lg-box > small, .lg-box div > small { display:block; color:var(--sub); font-size:11px; }
+    .lg-box .st-seg { margin:0 0 12px; } .lg-box .st-seg button.a { background:linear-gradient(180deg,#3565e8,#1b3fb4); box-shadow:0 4px 12px rgba(36,67,184,.4); }
+    .lg-find { display:block; width:100%; margin-top:8px; padding:9px 12px; border-radius:11px; border:1px solid var(--line); background:transparent; color:var(--ink); font-size:13px; }
+    .lg-size { display:flex; align-items:center; gap:12px; margin:12px 0 4px; font-weight:800; } .lg-size input { flex:1; min-width:0; accent-color:#2455d6; }
+    .lg-sample { margin-top:10px; padding:9px; border-radius:11px; text-align:center; background:var(--soft); font-weight:700; font-size:calc(13px * var(--fz,1)); }
+    .lg-flag { flex:none; width:21px; height:14px; border-radius:2px; background:radial-gradient(circle at 45% 50%,#e8283c 4.5px,#00704a 5px); }
+    .lg-reset { display:block; margin:18px auto 6px; padding:10px 20px; border-radius:13px; border:1px solid var(--line); background:var(--card); font-weight:700; font-size:13px; }
+    .lg-note { text-align:center; font-size:11px; color:var(--sub); padding-bottom:16px; }
+    html[data-font="serif"] body, html[data-font="serif"] #proSettingsModal { font-family:'Noto Serif Bengali',serif !important; }
   </style>
 <style id="pb-publish-style">
 /* Colours follow the app's theme (light, dark, AMOLED) and accent colour */
@@ -2152,6 +2162,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
     .rp-send3 button { display:flex; flex:1; align-items:center; justify-content:center; gap:7px; padding:11px 6px; border-radius:999px; background:var(--rp-card); border:1px solid var(--rp-line); font-size:13px; font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.14); }
     .rp-send3 i { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#fff; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap">
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -3498,7 +3509,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           <button type="button" id="stBack" aria-label="পেছনে"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
           <div><span class="rp-brand"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></svg>BD APP STORE</span><h2 id="stTitle">সেটিংস</h2><small id="stSubtitle">সবকিছু এক জায়গায়</small></div>
           <button type="button" id="stHelp" aria-label="সাহায্য"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17.5h.01"/></svg></button>
-          <button type="button" id="stTune" class="th-only" aria-label="প্রো সেটিংস" onclick="document.querySelector('#thPro,#dlNet').scrollIntoView({behavior:'smooth'})" style="align-items:center;justify-content:center;width:44px;height:44px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1M15 4v4M9 10v4M17 16v4"/></svg></button>
+          <button type="button" id="stTune" class="th-only" aria-label="প্রো সেটিংস" onclick="document.querySelector('#thPro,#dlNet,#lgFont').scrollIntoView({behavior:'smooth'})" style="align-items:center;justify-content:center;width:44px;height:44px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1M15 4v4M9 10v4M17 16v4"/></svg></button>
         </div>
         <div id="stBody"></div>
       </div>
@@ -6904,6 +6915,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       const root = document.documentElement;
       const acc = userPrefs.hue != null ? `hsl(${userPrefs.hue * 3.6} 68% 43%)` : userPrefs.accent;
       root.style.setProperty('--fz', (userPrefs.fontScale || 100) / 100);
+      root.dataset.font = userPrefs.font || '';
       if (acc) { root.dataset.accent = '1'; root.style.setProperty('--acc', acc); }
       else { delete root.dataset.accent; root.style.removeProperty('--acc'); }
       ['amoled', 'compact', 'dataSaver'].forEach(k => root.classList.toggle('st-' + k, !!userPrefs[k]));
@@ -7019,7 +7031,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       layout: ['হোম স্ক্রিন লেআউট', () => stCard(stToggle('compact', 'কমপ্যাক্ট কার্ড', 'এক স্ক্রিনে বেশি অ্যাপ', !!userPrefs.compact))
         + stCard(stToggle('hideHero', 'ব্যানার দেখান', '', !userPrefs.hideHero) + stToggle('hideCats', 'ক্যাটাগরি বার দেখান', '', !userPrefs.hideCats) + stToggle('hideTrending', 'ট্রেন্ডিং দেখান', '', !userPrefs.hideTrending) + stToggle('hideRecent', 'সম্প্রতি দেখা দেখান', '', !userPrefs.hideRecent), 'সেকশন')],
       sort: ['সাজানো ও ফিল্টার', () => stCard(Object.entries(ST_SORTS).map(([k, l]) => `<button type="button" class="st-row" data-act="set:sort:${k}"><span><b>${l}</b></span><em class="st-radio ${storeSortMode === k ? 'on' : ''}"></em></button>`).join(''), 'অ্যাপ সাজান')],
-      lang: ['ভাষা ও অঞ্চল', () => stCard(stChoice('lang', [['bn', 'বাংলা'], ['en', 'English']], currentLang), 'ভাষা')],
+      lang: ['ভাষা ও অঞ্চল', () => lgPage()],
       download: ['ডাউনলোড পছন্দ', () => dlPage()],
       network: ['নেটওয়ার্ক ব্যবহার', () => stCard(stToggle('dataSaver', 'ডাটা সেভার', 'ব্যানারের ভিডিও চলবে না, ট্রেন্ডিং লুকানো থাকবে', !!userPrefs.dataSaver) + stToggle('noAutoplay', 'ভিডিও অটো-প্লে', 'ব্যানারের ভিডিও নিজে নিজে চলবে', !userPrefs.noAutoplay))],
       storage: ['স্টোরেজ', () => {
@@ -7081,6 +7093,38 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         + stCard(row('M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7', 'ডাউনলোড হিস্ট্রি মুছুন', '', `<em class="dl-tag">${downloadHistory.length}টি জমা আছে</em>`, 'dl:ask'), 'হিস্ট্রি ও মেমোরি পরিষ্কার')
         + (dlAsk ? '<div class="dl-ask"><span>ডাউনলোড হিস্ট্রি মুছে ফেলবেন?</span><button type="button" data-act="dl:no">বাতিল</button><button type="button" class="del" data-act="dl:yes">মুছুন</button></div>' : '');
     }
+    function lgPage() {
+      const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+      const row = (icon, title, desc, act, extra = '<em class="dl-tag">শীঘ্রই</em>') => `<button type="button" class="dl-row" ${act ? `data-act="${act}"` : 'disabled'}>${icon}<span><b>${title}</b><small>${desc}</small></span>${extra}</button>`;
+      const go = `<i class="st-ch">${stIcon('next')}</i>`;
+      const cal = 'M4 6h16v15H4zM4 10h16M8 3v5m8-5v5';
+      const fz = userPrefs.fontScale || 100, now = new Date();
+      const time = now.toLocaleTimeString('bn-BD', { hour: 'numeric', minute: '2-digit', hour12: !userPrefs.h24 });
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      return stCard(`<div class="lg-box">${stChoice('lang', [['bn', 'বাংলা'], ['en', 'English']], currentLang)}<b>অ্যাপের ভাষা</b><small>অ্যাপ ও মেনু এই ভাষায় দেখাবে</small><input id="lgFind" class="lg-find" type="search" placeholder="ভাষা খুঁজুন…" aria-label="ভাষা খুঁজুন"></div>`
+          + row(ic('M12 5v14M5 12h14'), 'অন্যান্য ভাষা যোগ করুন', 'এখন বাংলা ও English আছে', '')
+          + `<div class="lg-box"><b>লেখার আকার (Text Size)</b><small>অ্যাপের লেখা ছোট বা বড় করুন</small><div class="lg-size">A<input id="lgFont" type="range" min="85" max="120" step="5" value="${fz}" aria-label="লেখার আকার"><big>A</big></div><div class="lg-sample">নমুনা লেখা: ফন্টের আকার এমন দেখাবে</div></div>`
+          + row(ic('M5 20 12 4l7 16M8 14h8'), 'ফন্ট শৈলী (Font Style)', userPrefs.font === 'serif' ? 'সেরিফ ফন্ট' : 'ডিফল্ট ফন্ট', 'lg:font', go), 'ভাষা ও লেখা')
+        + stCard(row('<i class="lg-flag"></i>', 'বাংলাদেশ', 'দেশ / অঞ্চল', 'lg:country', '')
+          + row(ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c-7 6-7 12 0 18 7-6 7-12 0-18'), 'সময় অঞ্চল (Time Zone)', `আপনার ফোনের: ${escapeHTML(zone)}`, 'lg:zone', ''), 'অঞ্চল ও সময় অঞ্চল')
+        + stCard(row(ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3 2'), '২৪-ঘণ্টা সময় ফরম্যাট', `নমুনা সময়: ${time}`, 'toggle:h24', stSwitch(!!userPrefs.h24))
+          + row(ic(cal), 'সপ্তাহের প্রথম দিন', 'রবিবার (Sunday)')
+          + row(ic(cal), 'ক্যালেন্ডার প্রকার', 'গ্রেগরিয়ান / বাংলা'), 'তারিখ ও সময়')
+        + stCard(row(ic('M3 5h18v14H3zM7 10l2-1v6m4-6h4l-4 6h4'), 'সংখ্যার শৈলী (Number Style)', '১,২,৩ / 1,2,3')
+          + row(ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 8l2 1v6c0 2 4 2 4-1M8 11h7'), 'স্থানীয় মুদ্রা (Currency)', 'টাকা (৳ - BDT)', 'lg:money', '')
+          + row(ic('m3 17 14-14 4 4L7 21zM8 12l2 2m1-5 2 2m1-5 2 2'), 'পরিমাপ পদ্ধতি (Units)', 'মেট্রিক (কি.মি., কেজি, সেমি)', 'lg:unit', ''), 'সংখ্যা, মুদ্রা ও পরিমাপ')
+        + stCard(row(ic('M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3'), 'ভয়েস টাইপিং ভাষা', 'ফোনের কিবোর্ড থেকে বদলান', 'lg:voice', go)
+          + row(ic('M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8'), 'কিবোর্ড ও ইনপুট পদ্ধতি', 'রিদ্মিক, অভ্র, Gboard', 'lg:voice', go), 'টাইপিং ও ইনপুট')
+        + stCard(row(ic('M3 5h10M8 3v2m3 0c-1 5-4 8-8 10m3-8c1 3 4 6 7 7m0 7 4-10 4 10m-7-3h6'), 'স্বয়ংক্রিয় অনুবাদ', 'অন্য ভাষার লেখা বাংলায় অনুবাদ'), 'স্মার্ট সেটিংস ও অনুবাদ')
+        + '<button type="button" class="lg-reset" data-act="lg:reset">ⓘ ডিফল্ট সেটিংসে রিসেট করুন</button><p class="lg-note">আপনার ব্যক্তিগত ডেটা মুছে যাবে না</p>';
+    }
+    document.addEventListener('input', e => {
+      if (e.target.id === 'lgFont') { userPrefs.fontScale = Number(e.target.value); stSavePrefs(); stApplyPrefs(); }
+      if (e.target.id === 'lgFind') {
+        const q = e.target.value.trim().toLowerCase();
+        e.target.closest('.lg-box').querySelectorAll('.st-seg button').forEach((b, i) => b.hidden = !!q && !['বাংলা bangla bengali', 'english ইংরেজি'][i].includes(q));
+      }
+    });
     function thSun() {
       if (!userPrefs.sunAuto) return;
       const h = new Date().getHours(), mode = h >= 18 || h < 6 ? 'dark' : 'light';
@@ -7102,7 +7146,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       document.getElementById('stSubtitle').textContent = stPage ? 'সেটিংস' : 'সবকিছু এক জায়গায়';
       document.getElementById('proSettingsModal').classList.toggle('rp-on', stPage === 'report');
       document.getElementById('proSettingsModal').classList.toggle('th-on', stPage === 'theme');
-      document.getElementById('proSettingsModal').classList.toggle('dl-on', stPage === 'download');
+      document.getElementById('proSettingsModal').classList.toggle('dl-on', stPage === 'download' || stPage === 'lang');
       body.innerHTML = stPage ? ST_PAGES[stPage][1]() : stMain();
     }
     function stOpen() { return !document.getElementById('proSettingsModal').classList.contains('hidden'); }
@@ -7141,6 +7185,12 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       const [type, key, value] = act.split(':');
       if (type === 'page') return stGo(key);
       if (type === 'rp') return rpAct(key, value);
+      if (type === 'lg') {
+        if (key === 'font') { userPrefs.font = userPrefs.font === 'serif' ? '' : 'serif'; }
+        else if (key === 'reset') { delete userPrefs.fontScale; delete userPrefs.font; delete userPrefs.h24; window.setAppLanguage('bn'); }
+        else return showToast({ country: 'এই স্টোর বাংলাদেশের জন্য', zone: 'সময় অঞ্চল ফোনের সেটিংস থেকে বদলায়', money: 'দাম টাকায় (BDT) দেখানো হয়', unit: 'মেট্রিক পদ্ধতি ব্যবহার করা হয়', voice: 'ফোনের Settings → Keyboard থেকে বদলান' }[key], 'info');
+        stSavePrefs(); stApplyPrefs(); return renderSettings();
+      }
       if (type === 'dl') {
         if (key === 'where') return showToast('ফাইল কোথায় জমা হবে তা ব্রাউজারের ডাউনলোড সেটিংস থেকে বদলানো যায়', 'info');
         dlAsk = key === 'ask';
