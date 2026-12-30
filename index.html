@@ -2037,6 +2037,20 @@
     .th-foot { position:sticky; bottom:0; z-index:5; display:flex; flex-direction:column; align-items:center; gap:8px; margin:20px -16px 0; padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px)); background:linear-gradient(145deg,var(--g1),var(--g2)); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
     .th-reset { padding:11px 38px; border-radius:30px; font-weight:800; font-size:14px; color:var(--tx); }
     .th-foot span { color:var(--mu); font-size:11.5px; }
+    /* ডাউনলোড পছন্দ */
+    #proSettingsModal.dl-on #stTune { display:flex; }
+    .dl-on #stBody h3 { margin:14px 6px 7px; }
+    .dl-on #stBody section { padding:0 12px; border-radius:18px; }
+    .dl-row { display:flex; width:100%; align-items:center; gap:11px; min-height:52px; padding:8px 0; text-align:left; }
+    .dl-row + .dl-row { border-top:1px solid var(--line); }
+    .dl-row > svg { flex:none; width:21px; height:21px; color:var(--sub); }
+    .dl-row > span { flex:1; min-width:0; } .dl-row small { display:block; font-size:11px; color:var(--sub); }
+    .dl-row .st-sw.on { background:#12966f; }
+    .dl-row:disabled > svg, .dl-row:disabled > .st-sw, .dl-row:disabled b { opacity:.55; }
+    .dl-tag { flex:none; font-style:normal; font-size:10.5px; font-weight:700; padding:4px 9px; border-radius:9px; background:var(--soft); color:var(--sub); }
+    .dl-bar { display:block; height:5px; margin:7px 0; border-radius:5px; overflow:hidden; background:var(--line); } .dl-bar i { display:block; height:100%; min-width:4px; background:linear-gradient(90deg,#2443b8,#2fbf7a); }
+    .dl-ask { position:sticky; bottom:calc(8px + env(safe-area-inset-bottom,0px)); z-index:5; display:flex; align-items:center; gap:8px; margin-top:12px; padding:11px 12px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:0 8px 28px rgba(10,20,60,.25); }
+    .dl-ask span { flex:1; font-size:13px; font-weight:700; } .dl-ask button { padding:8px 15px; border-radius:20px; font-weight:800; border:1px solid var(--line); } .dl-ask .del { background:#dc2626; color:#fff; }
   </style>
 <style id="pb-publish-style">
 /* Colours follow the app's theme (light, dark, AMOLED) and accent colour */
@@ -3484,7 +3498,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           <button type="button" id="stBack" aria-label="পেছনে"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
           <div><span class="rp-brand"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></svg>BD APP STORE</span><h2 id="stTitle">সেটিংস</h2><small id="stSubtitle">সবকিছু এক জায়গায়</small></div>
           <button type="button" id="stHelp" aria-label="সাহায্য"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17.5h.01"/></svg></button>
-          <button type="button" id="stTune" class="th-only" aria-label="প্রো সেটিংস" onclick="document.getElementById('thPro').scrollIntoView({behavior:'smooth'})" style="align-items:center;justify-content:center;width:44px;height:44px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1M15 4v4M9 10v4M17 16v4"/></svg></button>
+          <button type="button" id="stTune" class="th-only" aria-label="প্রো সেটিংস" onclick="document.querySelector('#thPro,#dlNet').scrollIntoView({behavior:'smooth'})" style="align-items:center;justify-content:center;width:44px;height:44px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1M15 4v4M9 10v4M17 16v4"/></svg></button>
         </div>
         <div id="stBody"></div>
       </div>
@@ -5347,6 +5361,9 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       if (!url) return showToast('এই অ্যাপের ডাউনলোড লিংক নেই', 'error');
       if (userPrefs.wifiOnly && navigator.connection?.type === 'cellular' && !(await askConfirm('আপনি মোবাইল ডাটায় আছেন। ডাউনলোড করবেন?'))) return;
       else if (userPrefs.confirmDl && !(await askConfirm(`${a.name} ডাউনলোড করবেন?`))) return;
+      const hr = new Date().getHours();
+      if (userPrefs.offPeak && hr >= 6 && !(await askConfirm('এখন অফ-পিক সময় নয়। এখনই ডাউনলোড করবেন?'))) return;
+      if (userPrefs.chargeOnly && navigator.getBattery && !(await navigator.getBattery()).charging && !(await askConfirm('ফোন চার্জে নেই। ডাউনলোড করবেন?'))) return;
       // Browsers block new tabs without a fresh tap (e.g. right after the login popup).
       if (navigator.userActivation && !navigator.userActivation.isActive) return showToast('ডাউনলোড শুরু করতে আবার ইনস্টল বাটনে চাপুন', 'info');
 
@@ -7003,8 +7020,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         + stCard(stToggle('hideHero', 'ব্যানার দেখান', '', !userPrefs.hideHero) + stToggle('hideCats', 'ক্যাটাগরি বার দেখান', '', !userPrefs.hideCats) + stToggle('hideTrending', 'ট্রেন্ডিং দেখান', '', !userPrefs.hideTrending) + stToggle('hideRecent', 'সম্প্রতি দেখা দেখান', '', !userPrefs.hideRecent), 'সেকশন')],
       sort: ['সাজানো ও ফিল্টার', () => stCard(Object.entries(ST_SORTS).map(([k, l]) => `<button type="button" class="st-row" data-act="set:sort:${k}"><span><b>${l}</b></span><em class="st-radio ${storeSortMode === k ? 'on' : ''}"></em></button>`).join(''), 'অ্যাপ সাজান')],
       lang: ['ভাষা ও অঞ্চল', () => stCard(stChoice('lang', [['bn', 'বাংলা'], ['en', 'English']], currentLang), 'ভাষা')],
-      download: ['ডাউনলোড পছন্দ', () => stCard(stToggle('confirmDl', 'ডাউনলোডের আগে জিজ্ঞেস করুন', '', !!userPrefs.confirmDl) + stToggle('wifiOnly', 'মোবাইল ডাটায় সতর্ক করুন', 'সব ব্রাউজারে নেটওয়ার্কের ধরন জানা যায় না', !!userPrefs.wifiOnly) + stToggle('noHistory', 'ডাউনলোড হিস্ট্রি রাখুন', '', !userPrefs.noHistory))
-        + stCard(stAction('clearHistory', 'ডাউনলোড হিস্ট্রি মুছুন', `${downloadHistory.length}টি জমা আছে`))],
+      download: ['ডাউনলোড পছন্দ', () => dlPage()],
       network: ['নেটওয়ার্ক ব্যবহার', () => stCard(stToggle('dataSaver', 'ডাটা সেভার', 'ব্যানারের ভিডিও চলবে না, ট্রেন্ডিং লুকানো থাকবে', !!userPrefs.dataSaver) + stToggle('noAutoplay', 'ভিডিও অটো-প্লে', 'ব্যানারের ভিডিও নিজে নিজে চলবে', !userPrefs.noAutoplay))],
       storage: ['স্টোরেজ', () => {
         let bytes = 0;
@@ -7035,6 +7051,36 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         + stCard(stToggle('sunAuto', 'সূর্যাস্ত থেকে সূর্যোদয়', 'সন্ধ্যা ৬টা–সকাল ৬টা ডার্ক থিম', !!userPrefs.sunAuto), 'স্বয়ংক্রিয় সময়সূচী')
         + `<div class="th-foot"><button type="button" class="th-reset" data-act="threset">ডিফল্ট এ রিসেট করুন</button><span>⭐ প্রিমিয়াম ইউজার এক্সপেরিয়েন্স • প্রো ফিচারস</span></div>`;
     }
+    let dlAsk = false, dlUsage = null;
+    function dlPage() {
+      const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+      const row = (d, title, desc, extra, act) => `<button type="button" class="dl-row" ${act ? `data-act="${act}"` : 'disabled'}>${ic(d)}<span><b>${title}</b><small>${desc}</small></span>${extra}</button>`;
+      const sw = (d, key, title, desc, on) => row(d, title, desc, stSwitch(on), 'toggle:' + key);
+      const soon = '<em class="dl-tag">শীঘ্রই</em>';
+      if (!dlUsage) navigator.storage?.estimate?.().then(e => { dlUsage = e; if (stPage === 'download') renderSettings(); });
+      const used = dlUsage?.usage || 0, quota = dlUsage?.quota || 0;
+      const size = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : (n / 1e6).toFixed(1) + ' MB';
+      return stCard(
+          sw('M12 3v12m-5-5 5 5 5-5M5 21h14', 'confirmDl', 'ডাউনলোডের আগে জিজ্ঞেস করুন', 'প্রতিটি ডাউনলোডের আগে নিশ্চিতকরণ বার্তা', !!userPrefs.confirmDl)
+          + sw('M12 12v9M8.5 15.5a5 5 0 1 1 7 0M5.5 18a9 9 0 1 1 13 0', 'wifiOnly', 'মোবাইল ডাটায় সতর্ক করুন', 'নেটওয়ার্কের ধরন জানা গেলে সতর্ক করবে', !!userPrefs.wifiOnly)
+          + sw('M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2', 'noHistory', 'ডাউনলোড হিস্ট্রি রাখুন', 'ডাউনলোড করা অ্যাপের তালিকা রাখুন', !userPrefs.noHistory)
+          + row('M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6zM9 12l2 2 4-4', 'স্মার্ট নিরাপত্তা স্ক্যান', 'ডাউনলোড করা ফাইল এখনো স্ক্যান হয় না', soon), 'সাধারণ ও নিরাপত্তা')
+        + '<div id="dlNet"></div>' + stCard(
+          row('M4 18a9 9 0 1 1 16 0M12 14l4-4', 'ডাউনলোড স্পিড লিমিট', 'গতি ব্রাউজার নিয়ন্ত্রণ করে', soon)
+          + row('M4 9h14l-4-4M20 15H6l4 4', 'একসাথে সর্বোচ্চ ডাউনলোড', 'ব্রাউজার নিয়ন্ত্রণ করে', soon)
+          + row('M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01', 'স্মার্ট ওয়াইফাই অটো-রিজিউম', 'ওয়াইফাই পেলে পুনরায় শুরু', soon)
+          + row('M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 20 11a3.5 3.5 0 0 1-2 7M12 12v8m-3-3 3 3 3-3', 'ব্যাকগ্রাউন্ড ডাউনলোড', 'ব্রাউজারের ডাউনলোড ম্যানেজারের ওপর নির্ভরশীল', soon), 'গতি ও নেটওয়ার্ক নিয়ন্ত্রণ')
+        + stCard(
+          row('M3 6h6l2 2h10v11H3z', 'ডাউনলোড লোকেশন', 'সাধারণত ফোনের Downloads ফোল্ডার', '', 'dl:where')
+          + row('M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0', 'স্মার্ট স্টোরেজ মনিটর', `<i class="dl-bar"><i style="width:${quota ? used / quota * 100 : 0}%"></i></i>${dlUsage ? `এই অ্যাপের ডাটা ${size(used)} (সীমা ${size(quota)})` : 'হিসাব পাওয়া যায়নি'} · পরিষ্কার করুন`, '', 'clearCache')
+          + row('M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7', 'অব্যবহৃত ফাইল অটো-ডিলিট', 'ওয়েব অ্যাপ ফোনের ফাইল মুছতে পারে না', soon)
+          + row('M3 6h6l2 2h10v11H3z', 'ফাইল ক্যাটাগরি বিন্যাস', 'অডিও, ভিডিও ও ডকুমেন্ট আলাদা ফোল্ডারে', soon), 'স্টোরেজ ও ফাইল ব্যবস্থাপনা')
+        + stCard(
+          sw('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3 2', 'offPeak', 'ডাউনলোড সময়সূচী', 'রাত ১২টা–ভোর ৬টার বাইরে হলে জিজ্ঞেস করবে', !!userPrefs.offPeak)
+          + sw('M3 7h15v10H3zM21 10v4M11 8l-3 5h4l-2 3', 'chargeOnly', 'চার্জিং অবস্থায় ডাউনলোড', 'চার্জে না থাকলে সতর্ক করবে (সমর্থিত ফোনে)', !!userPrefs.chargeOnly), 'সময়সূচী ও অটোমেশন')
+        + stCard(row('M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7', 'ডাউনলোড হিস্ট্রি মুছুন', '', `<em class="dl-tag">${downloadHistory.length}টি জমা আছে</em>`, 'dl:ask'), 'হিস্ট্রি ও মেমোরি পরিষ্কার')
+        + (dlAsk ? '<div class="dl-ask"><span>ডাউনলোড হিস্ট্রি মুছে ফেলবেন?</span><button type="button" data-act="dl:no">বাতিল</button><button type="button" class="del" data-act="dl:yes">মুছুন</button></div>' : '');
+    }
     function thSun() {
       if (!userPrefs.sunAuto) return;
       const h = new Date().getHours(), mode = h >= 18 || h < 6 ? 'dark' : 'light';
@@ -7056,10 +7102,11 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       document.getElementById('stSubtitle').textContent = stPage ? 'সেটিংস' : 'সবকিছু এক জায়গায়';
       document.getElementById('proSettingsModal').classList.toggle('rp-on', stPage === 'report');
       document.getElementById('proSettingsModal').classList.toggle('th-on', stPage === 'theme');
+      document.getElementById('proSettingsModal').classList.toggle('dl-on', stPage === 'download');
       body.innerHTML = stPage ? ST_PAGES[stPage][1]() : stMain();
     }
     function stOpen() { return !document.getElementById('proSettingsModal').classList.contains('hidden'); }
-    const stGo = (page) => { stPage = page; renderSettings(); document.getElementById('proSettingsPanel').scrollTop = 0; };
+    const stGo = (page) => { dlAsk = false; dlUsage = null; stPage = page; renderSettings(); document.getElementById('proSettingsPanel').scrollTop = 0; };
 
     function stExport() {
       const data = { app: 'bd-app-store', prefs: userPrefs, saved: savedIds, history: downloadHistory, theme: localStorage.getItem('bd_theme') || 'light', lang: currentLang };
@@ -7094,6 +7141,12 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       const [type, key, value] = act.split(':');
       if (type === 'page') return stGo(key);
       if (type === 'rp') return rpAct(key, value);
+      if (type === 'dl') {
+        if (key === 'where') return showToast('ফাইল কোথায় জমা হবে তা ব্রাউজারের ডাউনলোড সেটিংস থেকে বদলানো যায়', 'info');
+        dlAsk = key === 'ask';
+        if (key === 'yes') { downloadHistory = []; localStorage.setItem('bd_app_store_dl_history', '[]'); renderProfile(); showToast('ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে', 'info'); }
+        return renderSettings();
+      }
       if (type === 'toggle') {
         if (key === 'sunAuto') { userPrefs.sunAuto = !userPrefs.sunAuto; if (userPrefs.sunAuto) thSun(); else applyTheme(userPrefs.themeMode === 'dark' ? 'dark' : 'light'); }
         else if (key === 'push') await window.toggleBDPushNotifications();
