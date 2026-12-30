@@ -2163,6 +2163,15 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
     .rp-send3 i { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#fff; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap">
+  <style id="bd-skeleton-search-shadow-fix">
+    /* Remove only the unwanted dark shadow/overlay from the refresh skeleton search bar. */
+    #pageLoadingOverlay .page-skel-search {
+      box-shadow: none !important;
+      filter: none !important;
+      -webkit-filter: none !important;
+    }
+  </style>
+
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -2171,7 +2180,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
     <div class="page-loading-inner">
       <div class="page-skeleton-top">
         <div class="skeleton-box page-skel-logo"></div>
-        <div class="skeleton-box page-skel-search"></div>
+        <div class="skeleton-box page-skel-search"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg></i></div>
         <div class="skeleton-box page-skel-avatar"></div>
       </div>
       <div class="page-skeleton-categories">
@@ -2187,7 +2196,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       </div>
     </div>
     <div class="page-skeleton-bottom">
-      <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
+      <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
     </div>
   </div>
 
@@ -2239,7 +2248,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           </div>
         </button>
 
-        <div class="relative flex-1">
+        <div class="relative flex-1" id="bdSearchWrap">
           <button type="button" id="searchSubmitBtn" onclick="submitStoreSearch()" aria-label="Search apps" title="Search" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-blue-600 hover:bg-blue-50 active:scale-95 transition">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg>
           </button>
@@ -2255,9 +2264,10 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 p-1">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
+          <button type="button" id="bdMicBtn" aria-label="ভয়েস সার্চ" title="Voice search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         </div>
 
-        <button type="button" onclick="switchTab('profile')" aria-label="প্রোফাইল খুলুন" class="shrink-0 w-9 h-9 rounded-full overflow-hidden border-2 border-blue-500/30 bg-slate-800 flex items-center justify-center focus:outline-none">
+        <button type="button" id="bdAvatarBtn" onclick="switchTab('profile')" aria-label="প্রোফাইল খুলুন" class="shrink-0 rounded-full overflow-hidden flex items-center justify-center focus:outline-none">
           <img id="headerAvatar" src="" class="hidden w-full h-full object-cover" alt="User">
           <svg id="headerAvatarIcon" class="w-5 h-5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
@@ -5498,6 +5508,215 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       }
       window.handleSearch('');
     };
+    // ===== সার্চ ওভারলে: টাইপ করার জায়গা, সাম্প্রতিক সার্চ, ক্যাটাগরি ও লাইভ প্রিভিউ =====
+    const BD_SEARCH_HIST_KEY = 'bd_search_history';
+    let bdSearchHist = [];
+    try { bdSearchHist = JSON.parse(localStorage.getItem(BD_SEARCH_HIST_KEY) || '[]').filter(x => typeof x === 'string' && x.trim()).slice(0, 10); } catch { bdSearchHist = []; }
+    function bdSaveHist() { try { localStorage.setItem(BD_SEARCH_HIST_KEY, JSON.stringify(bdSearchHist)); } catch {} }
+    function bdPushHist(q) {
+      const v = (q || '').trim();
+      if (!v) return;
+      bdSearchHist = [v, ...bdSearchHist.filter(x => x.toLowerCase() !== v.toLowerCase())].slice(0, 10);
+      bdSaveHist();
+    }
+    const bdOv = document.createElement('div');
+    bdOv.id = 'bdSearchOverlay';
+    bdOv.className = 'hidden';
+    bdOv.innerHTML = `
+      <div class="bd-ov-top">
+        <button type="button" class="bd-ov-back" id="bdOvBack" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="bd-ov-field">
+          
+          <input id="bdOvInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="অ্যাপ, গেম বা টুলস খুঁজুন...">
+          <button type="button" class="bd-ov-mic" id="bdOvMic" aria-label="ভয়েস সার্চ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button type="button" class="bd-ov-x hidden" id="bdOvClear" aria-label="সার্চ মুছুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <button type="button" class="bd-ov-go" id="bdOvGo">SEARCH</button>
+      </div>
+      <div class="bd-ov-status hidden" id="bdOvStatus"></div>
+      <div class="bd-ov-body" id="bdOvBody"></div>`;
+    document.body.appendChild(bdOv);
+    const bdOvInput = document.getElementById('bdOvInput');
+    const bdOvClear = document.getElementById('bdOvClear');
+    const bdOvBody = document.getElementById('bdOvBody');
+
+    let bdOvSearched = false;
+    let bdTypeTimer = null;
+    let bdTyping = false;
+    // ক্লিয়ার (X) বাটন: ডিফল্টে লুকানো; শুধু সার্চ শেষ ও লেখা থাকলে দেখাবে
+    function bdUpdateClear() {
+      if (!bdOvClear) return;
+      bdOvClear.classList.toggle('hidden', !(!bdTyping && bdOvInput.value.trim()));
+    }
+    // ক্লোজ বাটন: শুধু তখনই দেখাবে যখন টাইপ/সার্চ শেষ এবং ইনপুট বক্সে লেখা আছে
+    function bdUpdateBack() {
+      const b = document.getElementById('bdOvBack');
+      if (b) b.classList.toggle('is-hidden', !(bdOvSearched && bdOvInput.value.trim()));
+    }
+
+    function bdRenderOv() {
+      const q = bdOvInput.value.trim();
+      let html = '';
+      if (!q) {
+        html += '<section class="bd-ov-sec"><div class="bd-ov-h"><b>সাম্প্রতিক সার্চ</b>' + (bdSearchHist.length ? '<button type="button" id="bdOvClearAll">সব মুছুন</button>' : '') + '</div>';
+        if (!bdSearchHist.length) html += '<p class="bd-ov-empty">এখনও কোনো সার্চ করা হয়নি</p>';
+        else html += bdSearchHist.map((h, i) => `<div class="bd-ov-row"><button type="button" class="bd-ov-hist" data-q="${i}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${escapeHTML(h)}</span></button><button type="button" class="bd-ov-del" data-d="${i}" aria-label="মুছুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('');
+        html += '</section>';
+        html += '<section class="bd-ov-sec"><div class="bd-ov-h"><b>ক্যাটাগরি দিয়ে খুঁজুন</b></div><div class="bd-ov-chips">' + CATEGORIES.map((c, i) => `<button type="button" class="bd-ov-chip" data-c="${i}">${escapeHTML(c)}</button>`).join('') + '</div></section>';
+      } else {
+        const ql = q.toLowerCase();
+        const list = allApps.filter(a => (a.name || '').toLowerCase().includes(ql) || (a.category || '').toLowerCase().includes(ql) || (a.description || '').toLowerCase().includes(ql));
+        html += '<section class="bd-ov-sec"><div class="bd-ov-h"><b>ফলাফল</b><span class="bd-ov-cnt">' + list.length + ' টি অ্যাপ</span></div>';
+        html += list.slice(0, 6).map(a => `<button type="button" class="bd-ov-app" data-app="${encodeURIComponent(a.id)}"><img src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" alt=""><span><b>${escapeHTML(a.name || '')}</b><small>${escapeHTML(a.category || '')} · ${escapeHTML(a.size || '—')}</small></span></button>`).join('');
+        if (!list.length) html += '<p class="bd-ov-empty">কিছু পাওয়া যায়নি, অন্য শব্দ দিয়ে চেষ্টা করুন</p>';
+        html += '<button type="button" class="bd-ov-all" id="bdOvAll">সব ফলাফল দেখুন →</button></section>';
+      }
+      bdOvBody.innerHTML = html;
+    }
+
+    function bdOpenOv(noFocus) {
+      const main = document.getElementById('searchInput');
+      if (main) { bdOvInput.value = main.value || ''; main.blur(); }
+      bdOv.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      bdOvSearched = false; bdTyping = false; clearTimeout(bdTypeTimer); bdUpdateBack();
+      bdRenderOv();
+      if (!noFocus) setTimeout(() => bdOvInput.focus(), 60);
+    }
+    function bdCloseOv() {
+      bdStopVoice();
+      bdOvInput.closest('.bd-ov-field')?.classList.remove('mic-away', 'is-active');
+      bdOv.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function bdApply(v) {
+      const q = (v || '').trim();
+      bdPushHist(q);
+      const si = document.getElementById('searchInput');
+      if (si) si.value = q;
+      bdOvInput.value = q;
+      bdStopVoice();
+      clearTimeout(bdTypeTimer);
+      if (typeof activeTab !== 'undefined' && activeTab !== 'store') window.switchTab('store');
+      window.handleSearch(q);
+      bdOvSearched = true; bdTyping = false; bdUpdateBack(); bdUpdateClear();
+      bdRenderOv();
+    }
+
+    // ===== ভয়েস সার্চ: ওয়েব স্পিচ এপিআই (ব্রাউজারের বিনামূল্যের সুবিধা) =====
+    const BD_SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let bdRec = null, bdListening = false, bdVoiceDone = false;
+    const bdMicMain = document.getElementById('bdMicBtn');
+    const bdOvMic = document.getElementById('bdOvMic');
+    const bdOvStatus = document.getElementById('bdOvStatus');
+    function bdSetListening(on, text) {
+      bdListening = on;
+      [bdMicMain, bdOvMic].forEach(b => b && b.classList.toggle('is-listening', on));
+      if (!bdOvStatus) return;
+      if (on) { bdOvStatus.classList.remove('hidden'); bdOvStatus.innerHTML = '<i></i><span>' + escapeHTML(text || 'শুনছি... কথা বলুন') + '</span>'; }
+      else { bdOvStatus.classList.add('hidden'); bdOvStatus.innerHTML = ''; }
+    }
+    function bdStopVoice() {
+      if (bdRec && bdListening) { try { bdRec.stop(); } catch {} }
+      bdSetListening(false, '');
+    }
+    function bdStartVoice() {
+      if (!BD_SR) { showToast('এই ব্রাউজারে ভয়েস সার্চ নেই। Chrome ব্যবহার করুন', 'info'); return; }
+      if (bdListening) return bdStopVoice();
+      if (bdOv.classList.contains('hidden')) bdOpenOv(true);
+      bdVoiceDone = false;
+      const rec = new BD_SR();
+      bdRec = rec;
+      rec.lang = currentLang === 'en' ? 'en-US' : 'bn-BD';
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      rec.onstart = () => bdSetListening(true, 'শুনছি... কথা বলুন');
+      rec.onresult = (ev) => {
+        let text = '', isFinal = false;
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          text += ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) isFinal = true;
+        }
+        text = text.trim();
+        bdOvInput.value = text;
+        bdOvSearched = false; bdUpdateBack();
+        bdOvSearched = false; bdUpdateBack(); bdTyping = true; bdUpdateClear();
+        bdRenderOv();
+        if (isFinal && text && !bdVoiceDone) {
+          bdVoiceDone = true;
+          bdSetListening(false, '');
+          bdApply(text);
+        }
+      };
+      rec.onerror = (ev) => {
+        bdSetListening(false, '');
+        if (ev.error === 'aborted') return;
+        const msg = (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') ? 'মাইক্রোফোনের অনুমতি দিন (ব্রাউজার সেটিংস)'
+          : ev.error === 'no-speech' ? 'কিছু শোনা যায়নি, আবার চেষ্টা করুন'
+          : ev.error === 'network' ? 'ইন্টারনেট সংযোগ দেখুন'
+          : 'ভয়েস সার্চ ব্যর্থ হয়েছে, আবার চেষ্টা করুন';
+        showToast(msg, 'info');
+      };
+      rec.onend = () => { if (!bdVoiceDone) bdSetListening(false, ''); };
+      try { rec.start(); }
+      catch (e) { bdSetListening(false, ''); showToast('ভয়েস সার্চ শুরু করা যায়নি', 'info'); }
+    }
+    bdMicMain?.addEventListener('click', e => { e.stopPropagation(); bdStartVoice(); });
+    bdOvMic?.addEventListener('click', e => { e.stopPropagation(); bdStartVoice(); });
+    document.getElementById('bdOvSearch')?.addEventListener('click', () => bdApply(bdOvInput.value));
+
+    // মাইক আইকন: বক্সে ফোকাস বা টাইপ করার সময় সরে যাবে; টাইপ থামলে বা বক্সের বাইরে ক্লিক করলে ফিরবে
+    const bdField = bdOvInput.closest('.bd-ov-field');
+    bdOvInput.addEventListener('focus', () => bdField.classList.add('is-active'));
+    bdOvInput.addEventListener('blur', () => { bdField.classList.remove('is-active'); bdField.classList.remove('mic-away'); });
+    bdOvInput.addEventListener('input', () => {
+      bdOvSearched = false; bdUpdateBack();
+      bdTyping = true; bdUpdateClear();
+      bdField.classList.add('mic-away');
+      clearTimeout(bdTypeTimer);
+      bdTypeTimer = setTimeout(() => {
+        bdTyping = false; bdOvSearched = true; bdUpdateBack(); bdUpdateClear();
+        bdField.classList.remove('mic-away');
+      }, 700);
+      bdRenderOv();
+    });
+    bdOvInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); bdApply(bdOvInput.value); } });
+    bdOvClear.addEventListener('click', () => { bdOvInput.value = ''; bdOvSearched = false; bdTyping = false; clearTimeout(bdTypeTimer); bdUpdateBack(); bdUpdateClear(); bdOvInput.focus(); bdRenderOv(); });
+    document.getElementById('bdOvGo').addEventListener('click', () => bdApply(bdOvInput.value));
+    document.getElementById('bdOvBack').addEventListener('click', bdCloseOv);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bdOv.classList.contains('hidden')) bdCloseOv(); });
+    bdOvBody.addEventListener('click', e => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      if (t.id === 'bdOvClearAll') { bdSearchHist = []; bdSaveHist(); bdRenderOv(); return; }
+      if (t.id === 'bdOvAll') return bdApply(bdOvInput.value);
+      if (t.classList.contains('bd-ov-del')) { bdSearchHist.splice(+t.dataset.d, 1); bdSaveHist(); bdRenderOv(); return; }
+      if (t.classList.contains('bd-ov-hist')) return bdApply(bdSearchHist[+t.dataset.q]);
+      if (t.classList.contains('bd-ov-chip')) {
+        selectedCategory = CATEGORIES[+t.dataset.c] || 'সব';
+        const si = document.getElementById('searchInput'); if (si) si.value = '';
+        bdCloseOv();
+        renderCategoryChips();
+        window.handleSearch('');
+        renderStore(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (t.classList.contains('bd-ov-app')) { bdCloseOv(); window.openAppModal(t.dataset.app); }
+    });
+
+    // মূল সার্চ বার ও আইকনে ক্লিক করলে ওভারলে খুলবে
+    window.handleSearchFocus = () => bdOpenOv();
+    const _bdOrigSubmit = window.submitStoreSearch;
+    window.submitStoreSearch = () => {
+      const si = document.getElementById('searchInput');
+      if (si) bdPushHist(si.value);
+      _bdOrigSubmit();
+    };
+    document.getElementById('bdSearchGoBtn')?.addEventListener('click', e => { e.stopPropagation(); bdOpenOv(); });
+    document.getElementById('searchSubmitBtn')?.addEventListener('click', e => { e.stopPropagation(); bdOpenOv(); });
+    document.getElementById('searchInput')?.addEventListener('click', () => bdOpenOv());
     window.toggleSave = (encId) => { const id = decodeURIComponent(encId); savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id]; localStorage.setItem('bd_app_store_saved_ids', JSON.stringify(savedIds)); if (currentOpenModalId === id) window.openAppModal(id, true); if (activeTab === 'saved') renderSaved(); renderProfile(); };
     // Ask before anything that cannot be undone
     function askConfirm(question) {
@@ -8524,6 +8743,235 @@ html:not(.light) #appForm details summary{color:#e2e8f0!important}
   #profileGuestCard .bdl-or::before,#profileGuestCard .bdl-or::after,#profileGuestCard .bdl-foot{border-color:#d5dde8}
   #profileGuestCard .bdl-or::before,#profileGuestCard .bdl-or::after{background:#d5dde8}
   #screenshotLightbox{overscroll-behavior:contain}
+</style>
+<style id="bd-search-avatar-ui">
+  /* সার্চ বার: পিল আকৃতি, গ্রেডিয়েন্ট বর্ডার, ভেতরে মাইক ও SEARCH বাটন */
+  #bdSearchWrap{position:relative;flex:1;min-width:0;height:52px;border-radius:9999px!important;border:2px solid transparent!important;background:linear-gradient(#ffffff,#ffffff) padding-box,linear-gradient(90deg,#38bdf8,#60a5fa,#8b5cf6)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;box-shadow:0 6px 18px rgba(37,99,235,.14)!important}
+  html:not(.light) #bdSearchWrap{background:linear-gradient(#0f172a,#0f172a) padding-box,linear-gradient(90deg,#38bdf8,#60a5fa,#8b5cf6)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important}
+  #bdSearchWrap #searchInput{width:100%;height:100%;min-width:0;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:9999px!important;padding:0 164px 0 46px!important;font-size:15px!important;color:#0f172a!important;font-weight:500}
+  html:not(.light) #bdSearchWrap #searchInput{color:#f1f5f9!important}
+  #bdSearchWrap #searchInput::placeholder{color:#64748b!important;opacity:1}
+  #bdSearchWrap #searchSubmitBtn{left:12px!important;width:30px!important;height:30px!important;color:#64748b!important;background:transparent!important}
+  #bdSearchWrap #clearSearchBtn{right:160px!important;top:50%!important;transform:translateY(-50%)}
+  #bdMicBtn{position:absolute;right:122px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:9999px;border:0;color:#64748b;background:transparent;-webkit-tap-highlight-color:transparent}
+  #bdMicBtn svg{width:19px;height:19px}
+  #bdSearchGoBtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:42px;padding:0 16px;display:flex;align-items:center;gap:6px;border-radius:9999px;border:0;color:#ffffff!important;font-size:14px;font-weight:800;letter-spacing:.06em;background:linear-gradient(90deg,#1d4ed8,#3b82f6 55%,#6366f1);box-shadow:0 6px 14px rgba(37,99,235,.35);-webkit-tap-highlight-color:transparent;transition:transform .16s ease}
+  #bdSearchGoBtn svg{width:16px;height:16px}
+  #bdSearchGoBtn:active{transform:translateY(-50%) scale(.96)}
+
+  /* প্রোফাইল আইকন: প্রিমিয়াম গ্র্যাডিয়েন্ট রিং */
+  #bdAvatarBtn{width:50px!important;height:50px!important;padding:0!important;border:3px solid transparent!important;background:linear-gradient(#ffffff,#ffffff) padding-box,conic-gradient(from 200deg,#f59e0b,#f97316,#ec4899,#8b5cf6,#3b82f6,#f59e0b) border-box!important;box-shadow:0 6px 16px rgba(236,72,153,.28),0 0 0 3px rgba(236,72,153,.10)!important;transition:transform .16s ease}
+  html:not(.light) #bdAvatarBtn{background:linear-gradient(#0f172a,#0f172a) padding-box,conic-gradient(from 200deg,#f59e0b,#f97316,#ec4899,#8b5cf6,#3b82f6,#f59e0b) border-box!important}
+  #bdAvatarBtn:active{transform:scale(.94)}
+  #bdAvatarBtn img{width:100%!important;height:100%!important;border-radius:9999px!important;object-fit:cover}
+  #bdAvatarBtn #headerAvatarIcon{width:22px!important;height:22px!important;color:#64748b!important}
+  html:not(.light) #bdAvatarBtn #headerAvatarIcon{color:#cbd5e1!important}
+  @media (max-width:380px){#bdSearchWrap{height:48px}#bdAvatarBtn{width:44px!important;height:44px!important}}
+</style>
+<style id="bd-search-overlay-ui">
+  #bdSearchOverlay{position:fixed;inset:0;z-index:200;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);background:radial-gradient(circle at 10% 0%,rgba(59,130,246,.14),transparent 40%),radial-gradient(circle at 90% 10%,rgba(139,92,246,.12),transparent 40%),#eef3fa;color:#0f172a}
+  #bdSearchOverlay.hidden{display:none!important}
+  html:not(.light) #bdSearchOverlay{background:radial-gradient(circle at 10% 0%,rgba(59,130,246,.18),transparent 40%),radial-gradient(circle at 90% 10%,rgba(139,92,246,.16),transparent 40%),#070b14;color:#f1f5f9}
+  .bd-ov-top{display:flex;align-items:center;gap:10px;max-width:32rem;margin:0 auto}
+  .bd-ov-back{flex:none;width:44px;height:44px;border-radius:9999px;background:#fff;border:1px solid #d5dde8;color:#0f172a;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(15,23,42,.08)}
+  html:not(.light) .bd-ov-back{background:#111a2e;border-color:rgba(255,255,255,.1);color:#f1f5f9}
+  .bd-ov-back svg,.bd-ov-x svg,.bd-ov-del svg,.bd-ov-ico svg{width:18px;height:18px}
+  .bd-ov-field{flex:1;min-width:0;position:relative;height:52px;border-radius:9999px;border:2px solid transparent;background:linear-gradient(#ffffff,#ffffff) padding-box,linear-gradient(90deg,#38bdf8,#60a5fa,#8b5cf6) border-box;box-shadow:0 8px 20px -10px rgba(37,99,235,.35)}
+  html:not(.light) .bd-ov-field{background:linear-gradient(#111a2e,#111a2e) padding-box,linear-gradient(90deg,#38bdf8,#60a5fa,#8b5cf6) border-box}
+  .bd-ov-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#64748b;display:flex}
+  .bd-ov-field input{width:100%;height:100%;background:transparent;border:0;outline:0;padding:0 38px 0 42px;font-size:15px;font-weight:500;color:inherit;border-radius:9999px}
+  .bd-ov-field input::placeholder{color:#64748b;opacity:1}
+  .bd-ov-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9999px;border:0;background:#e2e8f0;color:#334155;display:flex;align-items:center;justify-content:center}
+  .bd-ov-x.hidden{display:none}
+  .bd-ov-go{flex:none;height:44px;padding:0 14px;border-radius:9999px;border:0;color:#fff;font-size:13px;font-weight:800;letter-spacing:.06em;background:linear-gradient(90deg,#1d4ed8,#3b82f6 55%,#6366f1);box-shadow:0 6px 14px rgba(37,99,235,.35)}
+  .bd-ov-body{max-width:32rem;margin:18px auto 0;display:flex;flex-direction:column;gap:16px}
+  .bd-ov-sec{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:14px;box-shadow:0 10px 26px -14px rgba(15,23,42,.22)}
+  html:not(.light) .bd-ov-sec{background:#111a2e;border-color:rgba(255,255,255,.08)}
+  .bd-ov-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;color:inherit}
+  .bd-ov-h b{font-weight:800}
+  .bd-ov-h button{background:none;border:0;color:#2563eb;font-weight:700;font-size:12px}
+  html:not(.light) .bd-ov-h button{color:#93c5fd}
+  .bd-ov-row{display:flex;align-items:center;gap:6px}
+  .bd-ov-hist{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:12px;background:transparent;border:0;text-align:left;font-size:14px;font-weight:600;color:inherit}
+  .bd-ov-hist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bd-ov-hist:active{background:rgba(59,130,246,.10)}
+  .bd-ov-del{flex:none;width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:#94a3b8;display:flex;align-items:center;justify-content:center}
+  .bd-ov-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .bd-ov-chip{padding:9px 16px;border-radius:9999px;background:linear-gradient(135deg,#eff6ff,#eef2ff);border:1px solid #c7d7fb;color:#1d4ed8;font-weight:700;font-size:13px}
+  html:not(.light) .bd-ov-chip{background:rgba(59,130,246,.14);border-color:rgba(147,197,253,.3);color:#bfdbfe}
+  .bd-ov-app{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:14px;background:transparent;border:0;text-align:left;color:inherit}
+  .bd-ov-app:active{background:rgba(59,130,246,.10)}
+  .bd-ov-app img{flex:none;width:46px;height:46px;border-radius:13px;object-fit:cover;background:#e2e8f0}
+  .bd-ov-app b{display:block;font-size:14px;font-weight:800}
+  .bd-ov-app small{font-size:12px;color:#64748b}
+  html:not(.light) .bd-ov-app small{color:#94a3b8}
+  .bd-ov-cnt{font-size:12px;color:#1d4ed8;background:#eff6ff;padding:3px 10px;border-radius:9999px;font-weight:700}
+  html:not(.light) .bd-ov-cnt{background:rgba(59,130,246,.18);color:#bfdbfe}
+  .bd-ov-all{margin-top:8px;width:100%;padding:12px;border-radius:14px;border:0;background:linear-gradient(90deg,#1d4ed8,#6366f1);color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 16px rgba(79,70,229,.3)}
+  .bd-ov-empty{font-size:13px;color:#64748b;padding:6px 2px}
+</style>
+<style id="bd-voice-ui">
+  .bd-ov-mic{position:absolute;right:44px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:9999px;border:0;background:linear-gradient(135deg,#eff6ff,#eef2ff);color:#2563eb;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+  html:not(.light) .bd-ov-mic{background:rgba(59,130,246,.18);color:#bfdbfe}
+  .bd-ov-mic svg{width:17px;height:17px}
+  .bd-ov-field input{padding-right:84px!important}
+  .bd-ov-mic.is-listening,#bdMicBtn.is-listening{background:#fee2e2!important;color:#dc2626!important;animation:bdMicPulse 1.2s infinite}
+  @keyframes bdMicPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+  .bd-ov-status{max-width:32rem;margin:14px auto 0;padding:11px 14px;border-radius:14px;background:#fff;border:1px solid #c7d7fb;color:#1d4ed8;font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .bd-ov-status.hidden{display:none}
+  html:not(.light) .bd-ov-status{background:#111a2e;border-color:rgba(147,197,253,.3);color:#bfdbfe}
+  .bd-ov-status i{flex:none;width:10px;height:10px;border-radius:9999px;background:#ef4444;animation:bdMicPulse 1.2s infinite}
+</style>
+<style id="bd-icon-ring-ui">
+  /* সার্চ বার: মূল সার্চ বাটন সরানো, ডান পাশে দুটি ছোট গোল আইকন (সার্চ + মাইক) */
+  #bdSearchWrap #searchInput{padding:0 104px 0 18px!important}
+  #bdSearchWrap #searchSubmitBtn,
+  #bdMicBtn{
+    position:absolute!important;top:50%!important;transform:translateY(-50%)!important;
+    width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;margin:0!important;
+    border-radius:9999px!important;border:2px solid transparent!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    background:linear-gradient(#ffffff,#ffffff) padding-box,conic-gradient(from 180deg,#38bdf8,#8b5cf6,#ec4899,#38bdf8) border-box!important;
+    box-shadow:0 0 0 3px rgba(139,92,246,.10),0 4px 10px -3px rgba(37,99,235,.40)!important;
+    color:#2563eb!important;transition:transform .16s ease,box-shadow .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  html:not(.light) #bdSearchWrap #searchSubmitBtn,
+  html:not(.light) #bdMicBtn{
+    background:linear-gradient(#0f172a,#0f172a) padding-box,conic-gradient(from 180deg,#38bdf8,#8b5cf6,#ec4899,#38bdf8) border-box!important;
+    color:#93c5fd!important;
+  }
+  #bdSearchWrap #searchSubmitBtn{right:8px!important;left:auto!important}
+  #bdMicBtn{right:52px!important}
+  #bdSearchWrap #searchSubmitBtn:active,#bdMicBtn:active{transform:translateY(-50%) scale(.92)!important}
+  #bdSearchWrap #searchSubmitBtn svg,#bdMicBtn svg{width:16px!important;height:16px!important}
+  #bdMicBtn svg{width:16px!important;height:16px!important}
+  #bdMicBtn.is-listening{color:#dc2626!important;background:linear-gradient(#fee2e2,#fee2e2) padding-box,conic-gradient(from 180deg,#f87171,#ef4444,#f87171) border-box!important;animation:bdMicPulse 1.2s infinite}
+  #bdSearchWrap #clearSearchBtn{right:94px!important}
+  @media (max-width:380px){
+    #bdSearchWrap #searchSubmitBtn,#bdMicBtn{width:32px!important;height:32px!important;min-width:32px!important}
+    #bdMicBtn{right:46px!important}
+    #bdSearchWrap #searchInput{padding:0 90px 0 16px!important}
+    #bdSearchWrap #clearSearchBtn{right:82px!important}
+  }
+</style>
+<style id="bd-overlay-icons-ui">
+  /* ওভারলের ভেতরের আইকনগুলো হেডারের মতো ডান পাশে সারিবদ্ধ, একই গোল রিং ও ছায়া */
+  .bd-ov-field{overflow:visible}
+  .bd-ov-field input{padding:0 150px 0 18px!important}
+  .bd-ov-ico,.bd-ov-mic,.bd-ov-x{
+    position:absolute!important;top:50%!important;transform:translateY(-50%)!important;
+    width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;margin:0!important;
+    border-radius:9999px!important;border:2px solid transparent!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    background:linear-gradient(#ffffff,#ffffff) padding-box,conic-gradient(from 180deg,#38bdf8,#8b5cf6,#ec4899,#38bdf8) border-box!important;
+    box-shadow:0 0 0 3px rgba(139,92,246,.10),0 4px 10px -3px rgba(37,99,235,.40)!important;
+    color:#2563eb!important;-webkit-tap-highlight-color:transparent;transition:transform .16s ease;
+  }
+  html:not(.light) .bd-ov-ico,html:not(.light) .bd-ov-mic{background:linear-gradient(#0f172a,#0f172a) padding-box,conic-gradient(from 180deg,#38bdf8,#8b5cf6,#ec4899,#38bdf8) border-box!important;color:#93c5fd!important}
+  .bd-ov-ico{right:8px!important;left:auto!important}
+  .bd-ov-mic{right:52px!important}
+  .bd-ov-x{right:96px!important;width:28px!important;height:28px!important;min-width:28px!important;background:#e2e8f0!important;border:0!important;box-shadow:none!important;color:#334155!important}
+  html:not(.light) .bd-ov-x{background:#1e293b!important;color:#e2e8f0!important}
+  .bd-ov-ico:active,.bd-ov-mic:active{transform:translateY(-50%) scale(.92)!important}
+  .bd-ov-ico svg,.bd-ov-mic svg{width:16px!important;height:16px!important}
+  .bd-ov-mic.is-listening{color:#dc2626!important;background:linear-gradient(#fee2e2,#fee2e2) padding-box,conic-gradient(from 180deg,#f87171,#ef4444,#f87171) border-box!important;animation:bdMicPulse 1.2s infinite}
+  @media (max-width:380px){
+    .bd-ov-ico,.bd-ov-mic{width:32px!important;height:32px!important;min-width:32px!important}
+    .bd-ov-mic{right:46px!important}
+    .bd-ov-x{right:86px!important}
+    .bd-ov-field input{padding:0 136px 0 16px!important}
+  }
+</style>
+<style id="bd-overlay-mic-only-ui">
+  /* ওভারলে: শুধু ছোট মাইক আইকন, কোনো গোল রিং বা ব্যাকগ্রাউন্ড নেই */
+  .bd-ov-field input{padding:0 84px 0 18px!important}
+  .bd-ov-mic{
+    right:14px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;
+    width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;margin:0!important;
+    border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+    color:#2563eb!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  html:not(.light) .bd-ov-mic{background:transparent!important;color:#93c5fd!important}
+  .bd-ov-mic svg{width:20px!important;height:20px!important}
+  .bd-ov-mic:active{transform:translateY(-50%) scale(.9)!important}
+  .bd-ov-mic.is-listening{background:transparent!important;color:#dc2626!important;animation:none!important;box-shadow:none!important}
+  .bd-ov-x{right:50px!important}
+  @media (max-width:380px){
+    .bd-ov-field input{padding:0 76px 0 16px!important}
+    .bd-ov-x{right:44px!important}
+  }
+</style>
+<style id="bd-close-reveal-ui">
+  #bdOvBack{transition:opacity .2s ease,visibility .2s ease}
+  #bdOvBack.is-hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<style id="bd-clear-btn-ui">
+  /* ক্লিয়ার (X) বাটন: hidden ক্লাস সবসময় কাজ করবে */
+  #bdOvClear.hidden{display:none!important}
+</style>
+<style id="bd-mic-slide-ui">
+  .bd-ov-field .bd-ov-mic{transition:opacity .2s ease,transform .25s ease,visibility .2s ease}
+  .bd-ov-field.mic-away .bd-ov-mic{opacity:0!important;visibility:hidden!important;transform:translate(16px,-50%)!important;pointer-events:none}
+  .bd-ov-field.mic-away input{padding-right:50px!important}
+  @media (max-width:380px){ .bd-ov-field.mic-away input{padding-right:44px!important} }
+</style>
+<style id="bd-input-padding-ui">
+  /* সার্চ ইনপুট: উপরে-নিচে ও ভেতরে পর্যাপ্ত প্যাডিং, যাতে লেখা বর্ডারের নিচে না ঢাকে */
+  #bdSearchWrap{overflow:visible}
+  #bdSearchWrap #searchInput,
+  .bd-ov-field input{
+    box-sizing:border-box!important;
+    height:100%!important;
+    line-height:1.5!important;
+    padding-top:8px!important;
+    padding-bottom:8px!important;
+    overflow:visible!important;
+  }
+  #bdSearchWrap #searchInput{padding-left:18px!important}
+  .bd-ov-field input{padding-left:18px!important}
+  .bd-ov-field{overflow:visible}
+</style>
+<style id="bd-mic-active-ui">
+  /* ইনপুট সক্রিয় না থাকলে মাইক পুরোপুরি লুকানো (জায়গাও দখল করবে না) */
+  .bd-ov-field:not(.is-active) .bd-ov-mic{display:none!important}
+</style>
+<style id="bd-typing-icons-ui">
+  /* টাইপ করার সময় বা ইনপুট নিষ্ক্রিয় থাকলে মাইক লুকানো; শুধু ক্লিয়ার/ক্লোজ আইকন ডান দিকে থাকবে */
+  .bd-ov-field .bd-ov-mic{display:none!important}
+  .bd-ov-field .bd-ov-x{right:14px!important;left:auto!important}
+  .bd-ov-field input{padding-right:84px!important}
+  @media (max-width:380px){
+    .bd-ov-field .bd-ov-x{right:10px!important}
+    .bd-ov-field input{padding-right:76px!important}
+  }
+</style>
+<style id="bd-close-space-ui">
+  /* লেখা থাকলে ডানের ক্লোজ (✕) বাটনের জন্য জায়গা রাখা হয়, যাতে টেক্সট তার নিচে না যায় */
+  #bdSearchWrap #clearSearchBtn{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+  #bdSearchWrap #clearSearchBtn.hidden{display:none}
+  #bdSearchWrap #searchInput:not(:placeholder-shown){padding-right:126px!important}
+  #bdSearchWrap #searchInput,
+  .bd-ov-field input{overflow:hidden!important;text-overflow:ellipsis}
+  @media (max-width:380px){
+    #bdSearchWrap #searchInput:not(:placeholder-shown){padding-right:114px!important}
+  }
+</style>
+<style id="bd-focus-expand-ui">
+  /* টাইপ করার সময় লেখা পুরো বক্স জুড়ে; বাইরে ট্যাপ করলে ✕ বাটনের জায়গা ছেড়ে সংকুচিত হয় */
+  #bdSearchOverlay .bd-ov-field input{transition:padding-right .2s ease}
+  #bdSearchOverlay .bd-ov-field input:focus{padding-right:18px!important;text-overflow:clip}
+  #bdSearchOverlay .bd-ov-field input:focus ~ .bd-ov-x{display:none!important}
+  #bdSearchOverlay .bd-ov-field input:not(:focus):not(:placeholder-shown){padding-right:52px!important}
+</style>
+<style id="bd-skeleton-header-ui">
+  .page-skel-search{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:8px}
+  .page-skel-search i{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(148,163,184,.22);color:#64748b}
+  .page-skel-search i svg{width:16px;height:16px}
+  .page-skeleton-top .page-skel-logo{width:40px!important;height:40px!important;border-radius:50%!important}
+  .page-skeleton-top .page-skel-avatar{width:44px!important;height:44px!important;border-radius:50%!important}
+  .page-skeleton-bottom{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 </style>
 </body>
 </html>
