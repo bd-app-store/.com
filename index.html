@@ -2779,6 +2779,26 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
         #view-submissions .sb-ok{flex:1;min-width:120px;border:0;border-radius:12px;padding:11px;font-weight:700;font-size:14px;color:#fff;background:#059669}
         #view-submissions .sb-no{flex:1;min-width:120px;border:1px solid rgba(239,68,68,.4);border-radius:12px;padding:11px;font-weight:700;font-size:14px;color:#EF4444;background:rgba(239,68,68,.12)}
         #view-submissions .sb-no.armed{background:#EF4444;color:#fff;border-color:#EF4444}
+        #view-submissions .sb-pay{--acc:#3B82F6}
+        #view-submissions .sb-pay-bkash{--acc:#E2136E}
+        #view-submissions .sb-pay-nagad{--acc:#F97316}
+        #view-submissions .sb-pay-rocket{--acc:#8B5CF6}
+        #view-submissions .sb-sec{margin-top:12px;border-radius:16px;padding:12px;border:1px solid color-mix(in srgb,var(--acc,#3B82F6) 35%,transparent);background:color-mix(in srgb,var(--acc,#3B82F6) 7%,var(--sb-field))}
+        #view-submissions .sb-sec-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--sb-text)}
+        #view-submissions .sb-sec-ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--acc,#3B82F6);color:#fff;flex:none}
+        #view-submissions .sb-sec-ic svg{width:15px;height:15px}
+        #view-submissions .sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:10px}
+        #view-submissions .sb-kv{min-width:0}
+        #view-submissions .sb-kv.sb-full{grid-column:1 / -1}
+        #view-submissions .sb-kv span{display:block;font-size:11.5px;color:var(--sb-muted)}
+        #view-submissions .sb-kv b{display:block;font-size:13.5px;color:var(--sb-text);font-weight:700;overflow-wrap:anywhere}
+        #view-submissions .sb-warn{display:flex;align-items:center;gap:6px;color:#F59E0B;font-size:12.5px;font-weight:600}
+        #view-submissions .sb-warn svg{width:15px;height:15px;flex:none}
+        #view-submissions .sb-link-wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px;border-radius:14px;font-size:14px;font-weight:700;text-decoration:none;color:#3B82F6;background:color-mix(in srgb,#3B82F6 12%,transparent);border:1px solid color-mix(in srgb,#3B82F6 40%,transparent)}
+        #view-submissions .sb-link-wide svg{width:16px;height:16px}
+        #view-submissions .sb-muted-line{display:block;margin-top:12px;text-align:center;font-size:12.5px;color:var(--sb-muted)}
+        #view-submissions .sb-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+        #view-submissions .sb-desc{margin-top:12px}
         #view-submissions .sb-empty{text-align:center;color:var(--sb-muted);padding:40px 16px;font-size:14px;background:var(--sb-card);border:1px dashed var(--sb-line);border-radius:18px}
       </style>
 
@@ -5634,10 +5654,19 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
       });
     }
 
+    const SB_ICON = {
+      wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M16 14h2"/></svg>',
+      box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>',
+      warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>',
+      link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
+    };
+
     function renderSubCard(s) {
       const st = SUB_STATUS_LABEL[s.status] ? s.status : 'unknown';
       const label = SUB_STATUS_LABEL[st] || 'অজানা';
       const enc = encodeURIComponent(s.id);
+      const isArmed = subsArmed === s.id;
+
       const nameLetter = escapeHTML(String(s.name || '?').trim().charAt(0).toUpperCase() || '?');
       const icon = sanitizeHttpUrl(s.icon || '');
       const iconHTML = icon
@@ -5651,15 +5680,28 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
         ? `<img class="sb-avatar" data-sbfallback data-letter="${avatarLetter}" src="${escapeHTML(photo)}" alt="" referrerpolicy="no-referrer" loading="lazy">`
         : `<div class="sb-avatar">${avatarLetter}</div>`;
 
+      const payM = String(s.payMethod || '');
+      const payCls = /bkash/i.test(payM) ? 'sb-pay-bkash' : /nagad/i.test(payM) ? 'sb-pay-nagad' : /rocket/i.test(payM) ? 'sb-pay-rocket' : '';
+      const payTitle = escapeHTML(payM ? `${payM} পেমেন্ট তথ্য` : 'পেমেন্ট তথ্য');
+      const amount = s.amount ? `৳${escapeHTML(s.amount)}` : '-';
+      const when = escapeHTML(s.createdAt?.toDate ? s.createdAt.toDate().toLocaleString('bn-BD') : '-');
+
       const desc = String(s.description || '').trim();
       const apk = sanitizeHttpUrl(s.downloadUrl || '');
-      const amount = s.amount ? `৳${escapeHTML(s.amount)}` : '-';
+      const gmailValue = email
+        ? `<b>${escapeHTML(email)}</b>`
+        : `<b class="sb-warn">${SB_ICON.warn}<span>পুরনো সাবমিশন, Gmail সেভ হয়নি</span></b>`;
 
-      const actions = st === 'pending'
-        ? `${apk ? `<a class="sb-link" href="${escapeHTML(apk)}" target="_blank" rel="noopener noreferrer">APK লিংক যাচাই ↗</a>` : ''}
-           <button type="button" class="sb-ok" onclick="sbApprove('${enc}')">অনুমোদন করুন</button>
-           <button type="button" class="sb-no ${subsArmed === s.id ? 'armed' : ''}" onclick="sbReject('${enc}')">${subsArmed === s.id ? 'নিশ্চিত করে বাতিল করুন' : 'বাতিল'}</button>`
-        : (apk ? `<a class="sb-link" href="${escapeHTML(apk)}" target="_blank" rel="noopener noreferrer">APK লিংক যাচাই ↗</a>` : '<span class="sb-dev">APK লিংক নেই</span>');
+      const apkBtn = apk
+        ? `<a class="sb-link-wide" href="${escapeHTML(apk)}" target="_blank" rel="noopener noreferrer">APK লিংক যাচাই করুন ${SB_ICON.link}</a>`
+        : `<span class="sb-muted-line">APK লিংক নেই</span>`;
+
+      const decision = st === 'pending'
+        ? `<div class="sb-actions">
+             <button type="button" class="sb-ok" onclick="sbApprove('${enc}')">অনুমোদন করুন</button>
+             <button type="button" class="sb-no ${isArmed ? 'armed' : ''}" onclick="sbReject('${enc}')">${isArmed ? 'নিশ্চিত করে বাতিল করুন' : 'বাতিল'}</button>
+           </div>`
+        : '';
 
       return `
         <article class="sb-card">
@@ -5676,24 +5718,35 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
             ${avatarHTML}
             <div class="sb-who-txt">
               <b>${email ? escapeHTML(email) : 'Gmail তথ্য নেই'}</b>
-              <small>${email ? 'জমাদাতার Gmail' : 'পুরনো সাবমিশন, Gmail সেভ হয়নি'}</small>
+              <small>জমাদাতা</small>
             </div>
           </div>
 
-          <div class="sb-meta">
-            <div>TrxID: <b class="sb-mono">${escapeHTML(s.trxId || '-')}</b></div>
-            <div>পরিমাণ: <b>${amount}</b></div>
-            <div>মাধ্যম: <b>${escapeHTML(s.payMethod || '-')}</b></div>
-            <div>প্রেরক নম্বর: <b class="sb-mono">${escapeHTML(s.sender || '-')}</b></div>
-            <div>ভার্সন: <b>${escapeHTML(s.version || '-')}</b></div>
-            <div>সাইজ: <b>${escapeHTML(s.size || '-')}</b></div>
-            <div class="sb-full">জমার সময়: <b>${escapeHTML(s.createdAt?.toDate ? s.createdAt.toDate().toLocaleString('bn-BD') : '-')}</b></div>
-          </div>
+          <section class="sb-sec sb-pay ${payCls}">
+            <div class="sb-sec-h"><span class="sb-sec-ic">${SB_ICON.wallet}</span>${payTitle}</div>
+            <div class="sb-grid">
+              <div class="sb-kv"><span>TrxID</span><b class="sb-mono">${escapeHTML(s.trxId || '-')}</b></div>
+              <div class="sb-kv"><span>পরিমাণ</span><b>${amount}</b></div>
+              <div class="sb-kv"><span>প্রেরক নম্বর</span><b class="sb-mono">${escapeHTML(s.sender || '-')}</b></div>
+              <div class="sb-kv"><span>জমার সময়</span><b>${when}</b></div>
+            </div>
+          </section>
 
-          ${desc ? `<div class="sb-desc">${escapeHTML(desc)}</div>
-          <button type="button" class="sb-more" onclick="this.previousElementSibling.classList.toggle('open');this.textContent=this.textContent==='আরও দেখুন'?'কম দেখুন':'আরও দেখুন'">আরও দেখুন</button>` : ''}
+          <section class="sb-sec">
+            <div class="sb-sec-h"><span class="sb-sec-ic">${SB_ICON.box}</span>অ্যাপ ও সাবমিশন তথ্য</div>
+            <div class="sb-grid">
+              <div class="sb-kv"><span>ভার্সন</span><b>${escapeHTML(s.version || '-')}</b></div>
+              <div class="sb-kv"><span>সাইজ</span><b>${escapeHTML(s.size || '-')}</b></div>
+              <div class="sb-kv"><span>মাধ্যম</span><b>${escapeHTML(payM || '-')}</b></div>
+              <div class="sb-kv"><span>ক্যাটাগরি</span><b>${escapeHTML(s.category || '-')}</b></div>
+              <div class="sb-kv sb-full"><span>Gmail</span>${gmailValue}</div>
+            </div>
+            ${desc ? `<div class="sb-desc">${escapeHTML(desc)}</div>
+            <button type="button" class="sb-more" onclick="this.previousElementSibling.classList.toggle('open');this.textContent=this.textContent==='আরও পড়ুন'?'কম দেখুন':'আরও পড়ুন'">আরও পড়ুন</button>` : ''}
+          </section>
 
-          <div class="sb-actions">${actions}</div>
+          ${apkBtn}
+          ${decision}
         </article>`;
     }
 
