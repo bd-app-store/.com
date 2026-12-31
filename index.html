@@ -2806,6 +2806,30 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
           </div>
         </div>
 
+        <!-- Premium entry to the app submission reports page -->
+        <style>
+          .bd-sub-premium{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;background:linear-gradient(120deg,#1d4ed8 0%,#6366f1 45%,#9333ea 100%);box-shadow:0 14px 34px -12px rgba(99,102,241,.7),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+          .bd-sub-premium::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 92% 0%,rgba(255,255,255,.28),transparent 45%);pointer-events:none}
+          .bd-sub-premium:hover{transform:translateY(-2px);box-shadow:0 20px 42px -14px rgba(99,102,241,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+          .bd-sub-premium:active{transform:scale(.98)}
+          .bd-sub-premium:focus-visible{outline:2px solid #fff;outline-offset:3px}
+          .bd-sub-ico{position:relative;flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+          .bd-sub-ico svg{width:24px;height:24px}
+          .bd-sub-txt{position:relative;min-width:0;flex:1}
+          .bd-sub-txt b{display:block;font-size:15px;font-weight:800;letter-spacing:.2px}
+          .bd-sub-txt small{display:block;margin-top:3px;font-size:12px;opacity:.9;line-height:1.45}
+          .bd-sub-tag{position:relative;flex:none;font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;background:#fbbf24;color:#2b1d00}
+          .bd-sub-arrow{position:relative;flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#4f46e5}
+          .bd-sub-arrow svg{width:18px;height:18px}
+          @media (prefers-reduced-motion: reduce){.bd-sub-premium{transition:none}}
+        </style>
+        <a href="./admin-submissions.html" class="bd-sub-premium" aria-label="অ্যাপ সাবমিশন রিপোর্ট খুলুন">
+          <span class="bd-sub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+          <span class="bd-sub-txt"><b>অ্যাপ সাবমিশন রিপোর্ট</b><small>সব জমা, স্ট্যাটাস ও TrxID এক জায়গায়। খুঁজুন, অনুমোদন বা বাতিল করুন।</small></span>
+          <span class="bd-sub-tag">নতুন</span>
+          <span class="bd-sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+
         <div class="bg-slate-900/70 p-1 rounded-2xl grid grid-cols-5 gap-1 border border-white/10">
           <button type="button" id="adminTabBtnPending" onclick="switchAdminSubTab('pending')" class="mode-seg-active py-2.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1">
             <span>পেন্ডিং</span>
@@ -2831,7 +2855,6 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
               <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
               পাবলিক অ্যাপ অনুমোদন
             </h3>
-            <a href="./admin-submissions.html" class="text-[10px] font-bold text-blue-300 bg-blue-500/15 px-2 py-0.5 rounded-full">সব সাবমিশন রিপোর্ট ↗</a>
             <span class="text-[10px] text-slate-400">পেমেন্ট ও লিংক যাচাই</span>
           </div>
           <div id="adminPendingList" class="space-y-3 text-xs text-slate-400"></div>

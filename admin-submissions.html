@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -12,12 +12,24 @@
     :root {
       --bg: #070B14; --card: #0F172A; --card-2: #111C33; --line: rgba(255,255,255,.10);
       --text: #F8FAFC; --muted: #94A3B8; --accent: #3B82F6;
+      --icon-bg: #1E293B; --toast-bg: #1E293B; --toast-ink: #F8FAFC;
+      --glow-1: rgba(59,130,246,.14); --glow-2: rgba(139,92,246,.12);
       --ok: #10B981; --warn: #F59E0B; --bad: #EF4444;
+    }
+    html.light {
+      --bg: #F1F5F9; --card: #FFFFFF; --card-2: #F8FAFC; --line: rgba(15,23,42,.14);
+      --text: #0F172A; --muted: #334155; --accent: #2563EB;
+      --icon-bg: #E2E8F0; --toast-bg: #0F172A; --toast-ink: #F8FAFC;
+      --glow-1: rgba(37,99,235,.08); --glow-2: rgba(79,70,229,.06);
+      --ok: #047857; --warn: #B45309; --bad: #B91C1C;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
-      font-family: 'Hind Siliguri', system-ui, sans-serif; background: var(--bg); color: var(--text);
+      font-family: 'Hind Siliguri', system-ui, sans-serif; background-color: var(--bg); color: var(--text);
+      background-image: radial-gradient(circle at 15% 0%, var(--glow-1), transparent 35%),
+                        radial-gradient(circle at 85% 15%, var(--glow-2), transparent 35%);
+      background-attachment: fixed; transition: background-color .25s ease, color .25s ease;
       min-height: 100vh; padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
     }
     .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
@@ -64,7 +76,7 @@
     }
     .sub-top { display: flex; gap: 12px; align-items: flex-start; }
     .icon {
-      width: 52px; height: 52px; border-radius: 14px; flex: none; object-fit: cover; background: #1E293B;
+      width: 52px; height: 52px; border-radius: 14px; flex: none; object-fit: cover; background: var(--icon-bg);
       display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; color: var(--accent); overflow: hidden;
     }
     .info { min-width: 0; flex: 1; }
@@ -94,7 +106,7 @@
     .empty { text-align: center; color: var(--muted); padding: 40px 16px; font-size: 14px; background: var(--card); border: 1px dashed var(--line); border-radius: 18px; }
     .hidden { display: none !important; }
     .toast {
-      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #1E293B; color: var(--text);
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--toast-bg); color: var(--toast-ink);
       padding: 10px 16px; border-radius: 12px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.4); z-index: 10; max-width: 90%;
     }
   </style>
@@ -185,6 +197,20 @@
     const busyIds = new Set();  // ids with an action in progress
 
     const $ = (id) => document.getElementById(id);
+
+    // Theme sync with index.html: same localStorage key ('bd_theme') and same html class names.
+    function applyTheme(mode) {
+      const dark = mode === "dark";
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.classList.toggle("light", !dark);
+      document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    }
+    function readTheme() {
+      try { return localStorage.getItem("bd_theme") === "dark" ? "dark" : "light"; } catch { return "light"; }
+    }
+    applyTheme(readTheme());
+    // If the theme is changed in index.html in another tab, follow it here too.
+    window.addEventListener("storage", (e) => { if (e.key === "bd_theme") applyTheme(e.newValue === "dark" ? "dark" : "light"); });
 
     function isAdminUser(user) {
       return !!(user && user.email && ADMIN_EMAILS.some(e => e.toLowerCase() === user.email.toLowerCase()));
