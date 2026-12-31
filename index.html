@@ -2187,7 +2187,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
     <div class="page-loading-inner">
       <div class="page-skeleton-top">
         <div class="skeleton-box page-skel-logo"></div>
-        <div class="skeleton-box page-skel-search"><i class="skeleton-box"></i><i class="skeleton-box"></i></div>
+        <div class="skeleton-box page-skel-search"><i class="skeleton-box"></i></div>
         <div class="skeleton-box page-skel-avatar"></div>
       </div>
       <div class="page-skeleton-categories">
@@ -2262,7 +2262,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           <input
             type="text"
             id="searchInput"
-            placeholder="অ্যাপ, গেম বা টুলস খুঁজুন..."
+            placeholder="সার্চ"
             onfocus="handleSearchFocus()"
             oninput="handleSearch(this.value)"
             onkeydown="if(event.key==='Enter'){this.blur();submitStoreSearch();}"
@@ -2271,7 +2271,6 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 p-1">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
-          <button type="button" id="bdMicBtn" aria-label="ভয়েস সার্চ" title="Voice search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         </div>
 
         <button type="button" id="bdAvatarBtn" onclick="switchTab('profile')" aria-label="প্রোফাইল খুলুন" class="shrink-0 rounded-full overflow-hidden flex items-center justify-center focus:outline-none">
@@ -8365,6 +8364,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
     Object.assign(FULL_BN_TO_EN, {"Language / ভাষা": "Language", "ইমেইল — sobuj.islam.ofc@gmail.com": "Email — sobuj.islam.ofc@gmail.com", "(60% off from ৳5,000).": "(60% off from ৳5,000)."});
     Object.assign(FULL_BN_TO_EN, {"কুইক কন্ট্রোল": "Quick controls", "আপনার অভিজ্ঞতা আমাদের জানান": "Tell us about your experience", "এই ডিভাইসে জমা সেটিংস ও তালিকা:": "Saved settings and lists on this device:", "এটি শুধু অ্যাপের ভেতরের বার্তার জন্য। পুশ নোটিফিকেশনের শব্দ ফোনের সেটিংস থেকে ঠিক হয়।": "This applies only to in-app messages. Push notification sounds are set in your phone's settings.", "ফোনের পুশ নোটিফিকেশন বন্ধ রাখতে ফোনের Do Not Disturb ব্যবহার করুন।": "To silence push notifications, use Do Not Disturb on your phone.", "ডিফল্ট এ রিসেট করুন": "Reset to default", "⭐ প্রিমিয়াম ইউজার এক্সপেরিয়েন্স • প্রো ফিচারস": "⭐ Premium user experience • Pro features", "অ্যাপের ভাষা": "App language", "নমুনা লেখা: ফন্টের আকার এমন দেখাবে": "Sample text: this is how the font size looks", "ⓘ ডিফল্ট সেটিংসে রিসেট করুন": "ⓘ Reset to default settings", "আপনার ব্যক্তিগত ডেটা মুছে যাবে না": "Your personal data won't be deleted", "লোকাল স্টোরেজ:": "Local storage:", "✓ ডাউনলোড হয়েছে": "✓ Downloaded", "রিভিউ ও সাবমিশন তথ্য:": "Review & submission info:", "আপনার দেওয়া রেটিং, মতামত, রিপোর্ট এবং ডেভেলপার হিসেবে অ্যাপ সাবমিট করার সময় প্রদত্ত পেমেন্ট মেথড, নম্বর ও TrxID।": "Your ratings, reviews, reports, and the payment method, number, and TrxID you provided when submitting an app as a developer.", "থিম (ডার্ক/লাইট), ভাষা (বাংলা/ইংরেজি), সেভড অ্যাপস, ডাউনলোড হিস্ট্রি এবং ইনস্টলকৃত ভার্সনের স্ট্যাটাস আপনার ডিভাইসের লোকাল স্টোরেজে সংরক্ষিত থাকে।": "Your theme (dark/light), language (Bengali/English), saved apps, download history, and installed version status are kept in your device's local storage.", "এটি শুধু অ্যাপের ভেতরের বার্তার জন্য": "This applies only to in-app messages"});
     Object.assign(FULL_BN_TO_EN, {"গোপনীয়তা নীতি": "Privacy Policy", "ব্যবহারের শর্তাবলী": "Terms of Service", "গোপনীয়তা, শর্তাবলী, DMCA": "Privacy, Terms, DMCA", "গোপনীয়তা, DMCA, শর্তাবলী": "Privacy, DMCA, Terms", "শর্তাবলী": "Terms", "প্রো": "PRO", "ব্যক্তিগত তথ্য": "Personal information", "ব্যবহারের নির্দেশিকা": "Usage guidelines"});
+    FULL_BN_TO_EN["সার্চ"] = FULL_BN_TO_EN["সার্চ"] || "Search";
     const FULL_EN_TO_BN = {};
     Object.entries(FULL_BN_TO_EN).forEach(([bn, en]) => {
       if (bn && en && !FULL_EN_TO_BN[en]) {
@@ -9296,6 +9296,11 @@ html:not(.light) #bdSearchOverlay#bdSearchOverlay{--card:#111a2e;--ink:#f1f5f9;-
 .bd-vs-cancel{margin-top:16px;padding:11px 24px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-weight:700;font-size:14px}
 #bdSearchOverlay#bdSearchOverlay .bd-ov-field .bd-ov-mic{color:#6366f1!important}
 #bdSearchOverlay#bdSearchOverlay .bd-ov-field .bd-ov-mic svg{width:30px!important;height:23px!important}
+</style>
+<style id="bd-search-single-icon">
+  #bdSearchWrap #searchInput{padding:0 56px 0 20px!important}
+  #bdSearchWrap #searchInput:not(:placeholder-shown){padding-right:84px!important}
+  #bdSearchWrap #clearSearchBtn{right:50px!important}
 </style>
 </body>
 </html>
