@@ -2119,6 +2119,42 @@ html #view-submit #publicSubmitForm textarea.pb-in{height:140px;padding:14px 16p
 #view-submit #pbMoreShots:empty{display:none}
 #view-submit #submitPublicBtn{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--pb-acc)!important;color:#fff!important;font-weight:800;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 #view-submit #submitPublicBtn:disabled{opacity:.6}
+#view-submit .pb-offer-card{align-items:center;gap:12px}
+#view-submit .pb-offer-card b{font-size:30px;line-height:1.25}
+#view-submit .pb-offer-card s{font-size:12px!important}
+#view-submit .pb-offer-card span{white-space:nowrap;text-align:center}
+#view-submit .pb-offer-note{margin-top:-15px;padding:0 4px;color:var(--pb-sub);font-size:12px;line-height:1.65}
+#view-submit .pb-payment-options h3{flex-wrap:wrap}
+#view-submit .pb-later-tag{font-size:10px;font-weight:700;color:var(--pb-acc)!important;background:var(--pb-tint);border:1px solid var(--pb-dash);border-radius:999px;padding:4px 8px}
+#view-submit .pb-payment-hint,#view-submit .pb-section-tip{margin:0;color:var(--pb-sub);font-size:12px;line-height:1.6}
+#view-submit .pb-accordion{background:var(--pb-card);border:1px solid var(--pb-line);border-radius:18px;overflow:hidden}
+#view-submit .pb-accordion>summary{display:flex;align-items:center;gap:11px;min-height:76px;padding:13px 14px;cursor:pointer;list-style:none;user-select:none}
+#view-submit .pb-accordion>summary::-webkit-details-marker{display:none}
+#view-submit .pb-acc-number{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--pb-tint);color:var(--pb-acc);font-weight:800}
+#view-submit .pb-acc-title{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#view-submit .pb-acc-title b{font-size:15px}
+#view-submit .pb-acc-title small{font-size:11px;color:var(--pb-sub)}
+#view-submit .pb-acc-chevron{font-size:23px;color:var(--pb-sub);transition:transform .2s}
+#view-submit .pb-accordion[open]>summary{border-bottom:1px solid var(--pb-line)}
+#view-submit .pb-accordion[open] .pb-acc-chevron{transform:rotate(180deg)}
+#view-submit .pb-acc-content{padding:14px;display:flex;flex-direction:column;gap:13px}
+#view-submit .pb-acc-content>.pb-card{padding:14px}
+#view-submit .pb-help{font-size:11px;line-height:1.5;color:var(--pb-sub)}
+#view-submit .pb-preview-card{padding:15px;border-radius:16px;border:1px solid var(--pb-line);background:var(--pb-field);display:flex;flex-direction:column;gap:12px}
+#view-submit .pb-preview-top{display:flex;align-items:center;gap:12px;min-width:0}
+#view-submit .pb-preview-top img{width:54px;height:54px;flex:none;object-fit:cover;border-radius:14px;background:var(--pb-tint);border:1px solid var(--pb-line)}
+#view-submit .pb-preview-top>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+#view-submit .pb-preview-top b{font-size:15px;overflow-wrap:anywhere}
+#view-submit .pb-preview-top small,#view-submit .pb-preview-card>p{font-size:12px;line-height:1.6;color:var(--pb-sub)}
+#view-submit .pb-preview-links{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:9px;border-top:1px solid var(--pb-line);font-size:11px;color:var(--pb-acc);font-weight:700}
+#view-submit .pb-paid-heading{font-size:14px;font-weight:800}
+#view-submit .pb-submit-feedback{margin:0;padding:11px 12px;border-radius:12px;background:var(--pb-tint);color:var(--pb-sub);font-size:12px;line-height:1.6;border:1px solid var(--pb-dash)}
+#view-submit .pb-submit-feedback.is-working{color:#2563eb;border-color:#93c5fd;background:#eff6ff}
+#view-submit .pb-submit-feedback.is-success{color:#047857;border-color:#86efac;background:#ecfdf5}
+#view-submit .pb-submit-feedback.is-error{color:#b91c1c;border-color:#fca5a5;background:#fef2f2}
+#view-submit .pb-paid-fields[hidden],#view-submit #pbPaymentNumberRow[hidden]{display:none!important}
+#view-submit .pb-accordion .pb-self-fields.hidden,#view-submit #pbFileFields.hidden{display:none!important}
+@media(max-width:380px){#view-submit .pb-offer-card{align-items:flex-start;flex-direction:column}#view-submit .pb-offer-card b{font-size:28px}#view-submit .pb-pays{gap:7px}#view-submit .pb-pay{height:62px}}
 #view-submit .pb-subhead{display:flex;justify-content:space-between;align-items:center}
 #view-submit .pb-empty{background:var(--pb-card);border:1px solid var(--pb-line);border-radius:18px;padding:28px 16px;text-align:center;font-size:15px;color:var(--pb-sub)}
 #view-submit #mySubmissionsList > .flex{background:var(--pb-card)!important;border:1px solid var(--pb-line)!important;margin-bottom:8px}
@@ -2496,77 +2532,84 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
       </div>
 
       <div class="pb-body">
-        <div class="pb-fee">
-          <div><small>পাবলিশিং ফি</small><b>৳2,000</b><s>৳5,000</s></div>
-          <span>৳3,000 সাশ্রয়</span>
+        <div class="pb-fee pb-offer-card">
+          <div><small id="pbOfferEyebrow">সীমিত সময়ের বিশেষ অফার</small><b id="pbOfferPrice">সম্পূর্ণ ফ্রি</b><s id="pbOriginalFee">৳5,000</s></div>
+          <span id="pbOfferBadge">০ টাকা • এখনই সাবমিট</span>
         </div>
+        <p class="pb-offer-note" id="pbOfferNote">বর্তমানে সীমিত সময়ের জন্য অ্যাপ পাবলিশিং সম্পূর্ণ ফ্রি। ভবিষ্যতে পেইড সাবমিশন চালু হলে ফি ও পেমেন্টের নিয়ম এখান থেকেই পরিবর্তন করা যাবে।</p>
 
-        <div class="pb-sec">
-          <h3><i>1</i>পেমেন্ট মাধ্যম</h3>
+        <div class="pb-sec pb-payment-options">
+          <h3><i>৳</i>পেমেন্ট অপশন <small class="pb-later-tag">পরবর্তী পেইড অফারের জন্য</small></h3>
           <div class="pb-pays">
             <button type="button" onclick="selectPayMethod('bKash')" data-pay="bKash" aria-pressed="true" class="pay-method-btn pb-pay is-on"><em style="background:#d91f6a"></em>বিকাশ</button>
             <button type="button" onclick="selectPayMethod('Nagad')" data-pay="Nagad" aria-pressed="false" class="pay-method-btn pb-pay"><em style="background:#e8690b"></em>নগদ</button>
             <button type="button" onclick="selectPayMethod('Rocket')" data-pay="Rocket" aria-pressed="false" class="pay-method-btn pb-pay"><em style="background:#7c3aed"></em>রকেট</button>
           </div>
-          <div class="pb-num">
-            <div><small id="payMethodLabel">৳2,000 Send Money করুন (bKash)</small><strong id="payNumberDisplay">01906684756</strong></div>
+          <div class="pb-num" id="pbPaymentNumberRow" hidden>
+            <div><small id="payMethodLabel">পেমেন্ট নম্বর</small><strong id="payNumberDisplay">01906684756</strong></div>
             <button type="button" id="copyPayBtn" onclick="copyPayNumber()"><span id="copyPayBtnLabel">কপি</span></button>
           </div>
+          <p class="pb-payment-hint" id="pbPaymentHint">এখন কোনো টাকা পাঠাতে হবে না। পেমেন্ট মাধ্যম নির্বাচনটি ভবিষ্যতের পেইড সাবমিশনের জন্য রাখা হয়েছে।</p>
         </div>
 
         <form id="publicSubmitForm" onsubmit="handlePublicSubmit(event)">
-          <div class="pb-sec">
-            <h3><i>2</i>পেমেন্টের তথ্য</h3>
-            <div class="pb-card">
-              <div class="pb-f"><label for="sDevName">আপনার নাম *</label><input type="text" id="sDevName" required placeholder="যেমন: সবুজ ইসলাম" class="pb-in"></div>
-              <div class="pb-f"><label for="sSender">প্রেরকের নম্বর *</label><input type="tel" id="sSender" required inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" title="১১ সংখ্যার মোবাইল নম্বর দিন" placeholder="01XXXXXXXXX" class="pb-in"></div>
-              <div class="pb-f"><label for="sTrxId">ট্রানজেকশন আইডি *</label><input type="text" id="sTrxId" required style="text-transform:uppercase" placeholder="যেমন: BL45X9K2PQ" class="pb-in"></div>
-            </div>
-          </div>
+          <input type="hidden" id="sMode" value="self">
+          <input type="hidden" id="sPaymentStatus" value="free_offer">
 
-          <div class="pb-sec">
-            <h3><i>3</i>অ্যাপের তথ্য</h3>
-            <input type="hidden" id="sMode" value="self">
-            <div class="pb-seg">
-              <button type="button" id="modeBtnSelf" onclick="toggleSubmitMode('self')" aria-pressed="true" class="is-on">নিজে আপলোড</button>
-              <button type="button" id="modeBtnAssisted" onclick="toggleSubmitMode('assisted')" aria-pressed="false">অ্যাডমিনের সাহায্য</button>
-            </div>
-          </div>
-
-          <div id="selfUploadFields">
-            <div class="pb-card">
-              <div class="pb-f"><label for="sName">অ্যাপের নাম *</label><input type="text" id="sName" required placeholder="যেমন: SmartCalc Pro" class="pb-in"></div>
-              <div class="pb-f"><label for="sCategory">ক্যাটাগরি *</label>
-                <select id="sCategory" required class="pb-in">
-                  <option value="টুলস">টুলস</option>
-                  <option value="গেমস">গেমস</option>
-                  <option value="মিডিয়া">মিডিয়া</option>
-                  <option value="ইউটিলিটি">ইউটিলিটি</option>
-                  <option value="সোশ্যাল">সোশ্যাল</option>
-                </select>
+          <details class="pb-accordion" id="pbAppInfoSection" open>
+            <summary><span class="pb-acc-number">১</span><span class="pb-acc-title"><b>অ্যাপের তথ্য</b><small>নাম, ক্যাটাগরি, ডেভেলপার ও বিবরণ</small></span><span class="pb-acc-chevron">⌄</span></summary>
+            <div class="pb-acc-content">
+              <div class="pb-seg">
+                <button type="button" id="modeBtnSelf" onclick="toggleSubmitMode('self')" aria-pressed="true" class="is-on">নিজে আপলোড</button>
+                <button type="button" id="modeBtnAssisted" onclick="toggleSubmitMode('assisted')" aria-pressed="false">অ্যাডমিনের সাহায্য</button>
               </div>
-              <div class="pb-two">
-                <div class="pb-f"><label for="sVersion">ভার্সন *</label><input type="text" id="sVersion" required placeholder="v1.0.0" class="pb-in"></div>
-                <div class="pb-f"><label for="sSize">সাইজ *</label><input type="text" id="sSize" required placeholder="15 MB" class="pb-in"></div>
-              </div>
-            </div>
-
-            <div class="pb-sec">
-              <h3>ফাইল ও লিংক</h3>
               <div class="pb-card">
-                <div class="pb-row"><div class="pb-f"><label for="sIcon">আইকন URL *</label><input type="url" id="sIcon" required placeholder="https://..." class="pb-in"></div><div class="pb-thumb" id="pbIconThumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5L5 21"/></svg></div></div>
-                <div class="pb-f"><label for="sDownloadUrl">APK লিংক *</label><input type="url" id="sDownloadUrl" required placeholder="https://.../app.apk" class="pb-in"></div>
-                <div class="pb-f"><label for="sScreenshots">স্ক্রিনশট</label><input type="hidden" id="sScreenshots"></div>
+                <div class="pb-f"><label for="sDevName">আপনার নাম / ডেভেলপারের নাম *</label><input type="text" id="sDevName" required maxlength="200" autocomplete="name" placeholder="যেমন: সবুজ ইসলাম" class="pb-in"><small class="pb-help">অ্যাপের প্রকাশক বা যোগাযোগকারীর নাম লিখুন।</small></div>
+                <div id="selfUploadFields" class="pb-self-fields">
+                  <div class="pb-f"><label for="sName">অ্যাপের নাম *</label><input type="text" id="sName" required maxlength="300" placeholder="যেমন: SmartCalc Pro" class="pb-in"><small class="pb-help">স্টোরে যে নামে অ্যাপটি দেখাতে চান, সেই নাম দিন।</small></div>
+                  <div class="pb-f"><label for="sCategory">ক্যাটাগরি *</label><select id="sCategory" required class="pb-in"><option value="টুলস">টুলস</option><option value="গেমস">গেমস</option><option value="মিডিয়া">মিডিয়া</option><option value="ইউটিলিটি">ইউটিলিটি</option><option value="সোশ্যাল">সোশ্যাল</option></select><small class="pb-help">অ্যাপটির প্রধান কাজের সঙ্গে মেলে এমন একটি ক্যাটাগরি বেছে নিন।</small></div>
+                  <div class="pb-two">
+                    <div class="pb-f"><label for="sVersion">ভার্সন *</label><input type="text" id="sVersion" required maxlength="50" placeholder="যেমন: v1.0.0" class="pb-in"><small class="pb-help">সেম্যান্টিক ভার্সন লিখুন।</small></div>
+                    <div class="pb-f"><label for="sSize">সাইজ *</label><input type="text" id="sSize" required maxlength="50" placeholder="যেমন: 15 MB" class="pb-in"><small class="pb-help">APK ফাইলের আনুমানিক সাইজ দিন।</small></div>
+                  </div>
+                </div>
+                <div class="pb-f"><label for="sDesc">অ্যাপের বিবরণ *</label><textarea id="sDesc" required maxlength="5000" placeholder="অ্যাপটির কাজ, প্রধান ফিচার, ব্যবহারবিধি ও প্রয়োজনীয় Android ভার্সন লিখুন..." class="pb-in"></textarea><small class="pb-help">কমপক্ষে কয়েকটি বাক্যে অ্যাপটির কাজ ও গুরুত্বপূর্ণ ফিচার পরিষ্কারভাবে লিখুন।</small></div>
               </div>
+              <p class="pb-section-tip">সব প্রয়োজনীয় তথ্য পূরণ করে পরের অংশে যান।</p>
             </div>
-          </div>
+          </details>
 
-          <div class="pb-sec">
-            <h3><label for="sDesc">বিবরণ *</label></h3>
-            <textarea id="sDesc" required placeholder="অ্যাপের ফিচার ও ব্যবহারবিধি লিখুন..." class="pb-in"></textarea>
-          </div>
+          <details class="pb-accordion" id="pbFilesSection">
+            <summary><span class="pb-acc-number">২</span><span class="pb-acc-title"><b>ফাইল ও লিংক</b><small>আইকন, APK এবং স্ক্রিনশটের URL</small></span><span class="pb-acc-chevron">⌄</span></summary>
+            <div class="pb-acc-content">
+              <div class="pb-card" id="pbFileFields">
+                <div class="pb-row"><div class="pb-f"><label for="sIcon">অ্যাপ আইকন URL *</label><input type="url" id="sIcon" required maxlength="2000" placeholder="https://example.com/icon.png" class="pb-in"><small class="pb-help">সরাসরি PNG/JPG/WebP ছবির লিংক দিন; 512×512 px বর্গাকার আইকন ভালো।</small></div><div class="pb-thumb" id="pbIconThumb" aria-label="আইকন প্রিভিউ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5L5 21"/></svg></div></div>
+                <div class="pb-f"><label for="sDownloadUrl">APK ডাউনলোড লিংক *</label><input type="url" id="sDownloadUrl" required maxlength="2000" placeholder="https://.../app.apk" class="pb-in"><small class="pb-help">সরাসরি ডাউনলোড করা যায় এমন HTTPS APK লিংক দিন। লিংকটি লগইন বা পাসওয়ার্ড ছাড়া খোলা যেতে হবে।</small></div>
+                <div class="pb-f"><label for="sScreenshots">স্ক্রিনশট URL (ঐচ্ছিক)</label><input type="text" id="sScreenshots" maxlength="2000" placeholder="https://.../shot1.png, https://.../shot2.png" class="pb-in"><small class="pb-help">একাধিক ছবির Direct URL কমা দিয়ে আলাদা করুন।</small></div>
+              </div>
+              <p class="pb-section-tip">অ্যাডমিনের সাহায্য নিলে ফাইলের লিংকগুলো পরে টিমের সঙ্গে শেয়ার করতে পারবেন।</p>
+            </div>
+          </details>
 
-          <button type="submit" id="submitPublicBtn">রিভিউর জন্য সাবমিট করুন • ৳2,000</button>
+          <details class="pb-accordion" id="pbReviewSection">
+            <summary><span class="pb-acc-number">৩</span><span class="pb-acc-title"><b>প্রিভিউ ও সাবমিট</b><small>তথ্য যাচাই করে রিভিউয়ের জন্য পাঠান</small></span><span class="pb-acc-chevron">⌄</span></summary>
+            <div class="pb-acc-content">
+              <div class="pb-preview-card" id="pbSubmissionPreview">
+                <div class="pb-preview-top"><img id="pbPreviewIcon" alt="অ্যাপ আইকন প্রিভিউ"><div><b id="pbPreviewName">আপনার অ্যাপের নাম</b><small id="pbPreviewMeta">ক্যাটাগরি • ভার্সন • সাইজ</small></div></div>
+                <p id="pbPreviewDesc">অ্যাপের বিবরণ এখানে দেখা যাবে।</p>
+                <div class="pb-preview-links"><span id="pbPreviewFileState">APK লিংক যোগ করা হয়নি</span><span id="pbPreviewOfferState">সাবমিশন ফি: ফ্রি অফার</span></div>
+              </div>
+              <div class="pb-paid-fields" id="pbPaidFields" hidden>
+                <div class="pb-card">
+                  <p class="pb-paid-heading">পেমেন্টের তথ্য</p>
+                  <div class="pb-f"><label for="sSender">প্রেরকের নম্বর *</label><input type="tel" id="sSender" inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" title="ইংরেজি সংখ্যায় ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন" placeholder="01XXXXXXXXX" class="pb-in"><small class="pb-help">যে নম্বর থেকে Send Money করেছেন, সেটিই লিখুন।</small></div>
+                  <div class="pb-f"><label for="sTrxId">ট্রানজেকশন আইডি *</label><input type="text" id="sTrxId" maxlength="40" style="text-transform:uppercase" placeholder="যেমন: BL45X9K2PQ" class="pb-in"><small class="pb-help">পেমেন্টের কনফার্মেশন SMS থেকে TrxID লিখুন।</small></div>
+                </div>
+              </div>
+              <p class="pb-submit-feedback" id="pbSubmitFeedback" role="status" aria-live="polite">আপনার তথ্য রিভিউয়ের জন্য জমা হবে। অনুমোদনের আগে অ্যাপটি স্টোরে প্রকাশিত হবে না।</p>
+              <button type="submit" id="submitPublicBtn">ফ্রি রিভিউয়ের জন্য সাবমিট করুন</button>
+            </div>
+          </details>
         </form>
 
         <div class="pb-sec">
@@ -3952,6 +3995,8 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
 
     const ADMIN_EMAILS = ["sobuj.islam.ofc@gmail.com", "sobujislamofc@gmail.com"];
     const PAYMENT_CONFIG = {
+      // Change freeOfferActive to false when paid publishing is enabled later.
+      freeOfferActive: true,
       originalFee: 5000,
       fee: 2000,
       numbers: {
@@ -3970,6 +4015,7 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
     let selectedCategory = 'সব';
     let searchQuery = '';
     let selectedPayMethod = 'bKash';
+    window.addEventListener('DOMContentLoaded', applyPublishOfferState);
     let pendingDeleteId = null;
     let currentOpenModalId = null;
     let isDescriptionExpanded = false;
@@ -6454,64 +6500,122 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
       const isSelf = mode === 'self';
       [['modeBtnSelf', isSelf], ['modeBtnAssisted', !isSelf]].forEach(([id, on]) => {
         const el = document.getElementById(id);
-        el.classList.toggle('is-on', on);
-        el.setAttribute('aria-pressed', on);
+        if (el) { el.classList.toggle('is-on', on); el.setAttribute('aria-pressed', on); }
       });
-      document.getElementById('selfUploadFields').classList.toggle('hidden', !isSelf);
+      document.getElementById('selfUploadFields')?.classList.toggle('hidden', !isSelf);
+      document.getElementById('pbFileFields')?.classList.toggle('hidden', !isSelf);
       ['sName','sCategory','sVersion','sSize','sIcon','sDownloadUrl'].forEach(id => { const el = document.getElementById(id); if (el) el.required = isSelf; });
+      updatePublishPreview();
     };
+
+    function applyPublishOfferState() {
+      const free = !!PAYMENT_CONFIG.freeOfferActive;
+      const fee = PAYMENT_CONFIG.fee;
+      document.getElementById('pbOfferEyebrow').textContent = free ? 'সীমিত সময়ের বিশেষ অফার' : 'নিয়মিত পাবলিশিং ফি';
+      document.getElementById('pbOfferPrice').textContent = free ? 'সম্পূর্ণ ফ্রি' : `৳${fee.toLocaleString('bn-BD')}`;
+      document.getElementById('pbOriginalFee').textContent = free ? `নিয়মিত ফি ৳${PAYMENT_CONFIG.originalFee.toLocaleString('bn-BD')}` : '';
+      document.getElementById('pbOfferBadge').textContent = free ? '০ টাকা • এখনই সাবমিট' : 'পেমেন্ট প্রয়োজন';
+      document.getElementById('pbOfferNote').textContent = free
+        ? 'বর্তমানে সীমিত সময়ের জন্য অ্যাপ পাবলিশিং সম্পূর্ণ ফ্রি। ভবিষ্যতে পেইড সাবমিশন চালু হলে ফি ও পেমেন্টের নিয়ম এখান থেকেই পরিবর্তন করা যাবে।'
+        : `পাবলিশিং ফি ৳${fee.toLocaleString('bn-BD')}। নির্বাচিত পেমেন্ট মাধ্যমে Send Money করে তথ্য দিন।`;
+      document.getElementById('pbPaymentNumberRow').hidden = free;
+      document.getElementById('pbPaymentHint').textContent = free
+        ? 'এখন কোনো টাকা পাঠাতে হবে না। পেমেন্ট মাধ্যম নির্বাচনটি ভবিষ্যতের পেইড সাবমিশনের জন্য রাখা হয়েছে।'
+        : 'নির্বাচিত মাধ্যমে Send Money করে সঠিক প্রেরক নম্বর ও TrxID দিন।';
+      document.getElementById('pbPaidFields').hidden = free;
+      document.getElementById('sSender').required = !free;
+      document.getElementById('sTrxId').required = !free;
+      document.getElementById('sPaymentStatus').value = free ? 'free_offer' : 'payment_required';
+      document.getElementById('submitPublicBtn').textContent = free ? 'ফ্রি রিভিউয়ের জন্য সাবমিট করুন' : `পেমেন্ট করে রিভিউয়ের জন্য সাবমিট • ৳${fee.toLocaleString('bn-BD')}`;
+      updatePublishPreview();
+    }
+
+    function updatePublishPreview() {
+      const get = id => document.getElementById(id)?.value?.trim() || '';
+      const isSelf = get('sMode') !== 'assisted';
+      const name = isSelf ? get('sName') : (get('sDevName') ? `অ্যাডমিন সহায়তা • ${get('sDevName')}` : 'অ্যাডমিন সহায়তায় অ্যাপ');
+      const icon = get('sIcon');
+      const img = document.getElementById('pbPreviewIcon');
+      if (img) { img.src = icon || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="16" fill="%23e8eef8"/%3E%3Cpath d="M32 15l15 9v16l-15 9-15-9V24z" fill="none" stroke="%233b82f6" stroke-width="3"/%3E%3C/svg%3E'; img.onerror = () => { img.removeAttribute('src'); }; }
+      document.getElementById('pbPreviewName').textContent = name || 'আপনার অ্যাপের নাম';
+      document.getElementById('pbPreviewMeta').textContent = isSelf ? [get('sCategory') || 'ক্যাটাগরি', get('sVersion') || 'ভার্সন', get('sSize') || 'সাইজ'].join(' • ') : 'অ্যাডমিন সহায়তা';
+      document.getElementById('pbPreviewDesc').textContent = get('sDesc') || 'অ্যাপের বিবরণ এখানে দেখা যাবে।';
+      document.getElementById('pbPreviewFileState').textContent = isSelf ? (get('sDownloadUrl') ? 'APK লিংক যোগ করা হয়েছে' : 'APK লিংক যোগ করা হয়নি') : 'ফাইল অ্যাডমিন সহায়তায় যুক্ত হবে';
+      document.getElementById('pbPreviewOfferState').textContent = PAYMENT_CONFIG.freeOfferActive ? 'সাবমিশন ফি: ফ্রি অফার' : `সাবমিশন ফি: ৳${PAYMENT_CONFIG.fee.toLocaleString('bn-BD')}`;
+    }
+    document.getElementById('publicSubmitForm')?.addEventListener('input', updatePublishPreview);
+    document.getElementById('publicSubmitForm')?.addEventListener('change', updatePublishPreview);
 
     window.handlePublicSubmit = async (e) => {
       e.preventDefault();
       const mode = document.getElementById('sMode').value;
+      const freeOffer = !!PAYMENT_CONFIG.freeOfferActive;
       const btn = document.getElementById('submitPublicBtn');
       if (!btn) return;
       if (!currentUser?.uid) return window.openLoginScreen();
       btn.disabled = true; btn.textContent = 'সাবমিট হচ্ছে...';
+      const feedback = document.getElementById('pbSubmitFeedback');
+      if (feedback) { feedback.textContent = 'আপনার তথ্য যাচাই করে নিরাপদে জমা দেওয়া হচ্ছে…'; feedback.classList.add('is-working'); }
       try {
-        const trxId = document.getElementById('sTrxId').value.trim().toUpperCase();
-        if (!/^[A-Z0-9]{5,40}$/.test(trxId)) { showToast('সঠিক TrxID লিখুন (শুধু ইংরেজি অক্ষর ও সংখ্যা)', 'error'); return; }
-        if (!/^01[3-9]\d{8}$/.test(document.getElementById('sSender').value.trim())) { showToast('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (ইংরেজি সংখ্যায়)', 'error'); return; }
+        let trxId = '';
+        let sender = '';
+        if (freeOffer) {
+          // Unique offer reference; no payment or transaction ID is required during the free period.
+          trxId = 'FREE' + Date.now().toString(36).toUpperCase();
+          sender = 'FREE_OFFER';
+        } else {
+          trxId = document.getElementById('sTrxId').value.trim().toUpperCase();
+          sender = document.getElementById('sSender').value.trim();
+          if (!/^[A-Z0-9]{5,40}$/.test(trxId)) { showToast('সঠিক TrxID লিখুন (শুধু ইংরেজি অক্ষর ও সংখ্যা)', 'error'); return; }
+          if (!/^01[3-9]\d{8}$/.test(sender)) { showToast('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (ইংরেজি সংখ্যায়)', 'error'); return; }
+        }
         const downloadUrl = mode === 'self' ? sanitizeHttpUrl(document.getElementById('sDownloadUrl').value.trim()) : '';
-        if (mode === 'self' && !downloadUrl) { showToast('সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন', 'error'); return; }
-        const name = mode === 'self' ? document.getElementById('sName').value.trim() : `অ্যাডমিন সহায়তা (${document.getElementById('sDevName').value.trim()})`;
-        if (!name || !document.getElementById('sDevName').value.trim()) { showToast('অ্যাপের নাম ও ডেভেলপারের নাম পূরণ করুন', 'error'); return; }
+        const icon = mode === 'self' ? sanitizeHttpUrl(document.getElementById('sIcon').value.trim()) : '';
+        if (mode === 'self' && (!downloadUrl || !icon)) { showToast('সঠিক HTTPS আইকন ও APK ডাউনলোড লিংক দিন', 'error'); return; }
+        const devName = document.getElementById('sDevName').value.trim();
+        const name = mode === 'self' ? document.getElementById('sName').value.trim() : `অ্যাডমিন সহায়তা (${devName})`;
+        if (!name || !devName) { showToast('আপনার নাম ও অ্যাপের নাম পূরণ করুন', 'error'); return; }
+        const screenshots = mode === 'self' ? document.getElementById('sScreenshots').value.split(/[\s,]+/).map(s => sanitizeHttpUrl(s.trim())).filter(Boolean) : [];
         const submissionData = {
           ownerUid: currentUser.uid,
           ownerEmail: currentUser.email || '', ownerPhoto: sanitizeHttpUrl(currentUser.photoURL || '') || '',
-          mode, devName: document.getElementById('sDevName').value.trim(), payMethod: selectedPayMethod, amount: PAYMENT_CONFIG.fee,
-          sender: document.getElementById('sSender').value.trim(), trxId, name,
+          mode, devName, payMethod: selectedPayMethod, amount: freeOffer ? 0 : PAYMENT_CONFIG.fee,
+          paymentStatus: freeOffer ? 'free_offer' : 'pending_verification', sender, trxId, name,
           category: mode === 'self' ? document.getElementById('sCategory').value : 'টুলস',
           version: mode === 'self' ? document.getElementById('sVersion').value.trim() : 'v1.0.0',
           size: mode === 'self' ? document.getElementById('sSize').value.trim() : 'TBD',
-          icon: mode === 'self' ? sanitizeHttpUrl(document.getElementById('sIcon').value.trim()) : '',
-          downloadUrl,
-          screenshots: mode === 'self' ? document.getElementById('sScreenshots').value.split(/[\s,]+/).map(s => sanitizeHttpUrl(s.trim())).filter(Boolean) : [],
+          icon, downloadUrl, screenshots,
           description: document.getElementById('sDesc').value.trim(), status: 'pending', createdAt: serverTimestamp()
         };
         const d = submissionData;
         if (d.devName.length > 200 || d.name.length > 300 || d.version.length > 50 || d.size.length > 50 || d.icon.length > 2000 || d.downloadUrl.length > 2000 || d.screenshots.length > 20 || d.description.length > 5000) {
           showToast('কোনো ঘরে লেখা বা স্ক্রিনশট বেশি হয়ে গেছে। ছোট করে দিন।', 'error'); return;
         }
-        // Document ID is based on TrxID: the rules allow only admins to overwrite an existing one.
+        if (d.screenshots.some(url => !url)) { showToast('স্ক্রিনশটের প্রতিটি URL সঠিক HTTPS লিংক হতে হবে', 'error'); return; }
         const submissionRef = doc(db, 'app_submissions', 'trx_' + trxId);
-        if (isAdminUser(currentUser)) {
-          let exists = false;
-          try { exists = (await getDoc(submissionRef)).exists(); } catch {}
-          if (exists) throw new Error('DUPLICATE_TRX');
-        }
+        let exists = false;
+        try { exists = (await getDoc(submissionRef)).exists(); } catch {}
+        if (exists) throw new Error('DUPLICATE_TRX');
         await setDoc(submissionRef, submissionData);
         mySubmissions = [{ name, trxId, status: 'pending', time: new Date().toLocaleDateString('bn-BD') }, ...mySubmissions].slice(0, 10);
         localStorage.setItem('bd_app_store_my_subs', JSON.stringify(mySubmissions)); renderMySubmissions();
-        document.getElementById('publicSubmitForm').reset(); window.toggleSubmitMode('self');
-        showToast('সাবমিশন সফল! অ্যাডমিন যাচাই করে লাইভ করবেন।', 'success');
+        document.getElementById('publicSubmitForm').reset();
+        window.toggleSubmitMode('self');
+        document.querySelectorAll('#publicSubmitForm .pb-accordion').forEach((section, index) => { section.open = index === 0; });
+        if (feedback) { feedback.textContent = 'সফলভাবে জমা হয়েছে! আপনার সাবমিশন এখন পেন্ডিং রিভিউতে আছে। স্ট্যাটাস “আমার সাবমিশন” অংশে দেখতে পারবেন।'; feedback.classList.remove('is-working'); feedback.classList.add('is-success'); }
+        showToast('সাবমিশন সফল! অ্যাডমিন যাচাই করে অনুমোদন দেবেন।', 'success');
       } catch (err) {
-        if (err?.message === 'DUPLICATE_TRX') showToast('এই TrxID টি ইতিমধ্যেই ব্যবহার করা হয়েছে!', 'error');
-        else if (err?.code === 'permission-denied') { console.error('Submission denied:', err); showToast('সাবমিট করা যায়নি। এই TrxID আগে ব্যবহার হয়ে থাকতে পারে।', 'error'); }
+        if (err?.message === 'DUPLICATE_TRX') showToast('এই রেফারেন্স/TrxID ইতিমধ্যেই ব্যবহার করা হয়েছে। আবার চেষ্টা করুন।', 'error');
+        else if (err?.code === 'permission-denied') { console.error('Submission denied:', err); showToast('সাবমিট করা যায়নি। ডাটাবেসের অনুমতি বা সাবমিশন নীতিমালা যাচাই করতে হবে।', 'error'); }
         else { console.error('Submission error:', err); showToast('সাবমিট করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।', 'error'); }
+        if (feedback) { feedback.textContent = 'সাবমিট সম্পন্ন হয়নি। দেখানো ত্রুটিটি ঠিক করে আবার চেষ্টা করুন।'; feedback.classList.remove('is-working'); feedback.classList.add('is-error'); }
       } finally {
         btn.disabled = false;
-        btn.textContent = 'রিভিউর জন্য সাবমিট করুন • ৳2,000';
+        btn.textContent = freeOffer ? 'ফ্রি রিভিউয়ের জন্য সাবমিট করুন' : `পেমেন্ট করে রিভিউয়ের জন্য সাবমিট • ৳${PAYMENT_CONFIG.fee.toLocaleString('bn-BD')}`;
+        if (feedback?.classList.contains('is-working')) {
+          feedback.classList.remove('is-working');
+          feedback.textContent = 'সাবমিট সম্পন্ন হয়নি। প্রয়োজনীয় তথ্য ঠিক আছে কি না দেখে আবার চেষ্টা করুন।';
+        }
       }
     };
 
