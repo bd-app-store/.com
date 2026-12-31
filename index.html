@@ -2179,6 +2179,62 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
   .page-skeleton-top .page-skel-avatar{width:44px!important;height:44px!important;border-radius:50%!important}
   .page-skeleton-bottom{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 </style>
+<style id="bd-home-sections">
+#trendingSection,#recentlyViewedSection,#categoryHead{--ink:#111a33;--sub:#5b6680;--card:#fff;--line:#e6eaf3;--blue:#2457c5}
+html:not(.light) #trendingSection,html:not(.light) #recentlyViewedSection,html:not(.light) #categoryHead{--ink:#f1f5f9;--sub:#94a3b8;--card:#131b2e;--line:rgba(148,163,184,.18);--blue:#7ab0ff}
+#view-store .bd-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#view-store .bd-sec-title{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;line-height:22px;font-weight:700;color:var(--ink)}
+#view-store .bd-spark{width:17px;height:17px;color:#f5a115}
+#view-store .bd-bar{width:6px;height:16px;border-radius:9px;background:linear-gradient(#a855f7,#7c3aed)}
+#view-store .bd-link{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--blue);white-space:nowrap}
+#view-store .bd-link svg{width:13px;height:13px}
+#view-store .bd-count{font-size:10.5px;font-weight:500;color:var(--sub)}
+#view-store .bd-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:1px 16px 8px;margin:0 -16px -4px;scroll-padding:0 16px}
+#view-store .bd-rail>button{scroll-snap-align:start;flex:none;min-width:0;text-align:left;border:1px solid var(--line);box-shadow:0 4px 12px rgba(30,50,100,.09);transition:transform .15s ease}
+#view-store .bd-rail>button:active{transform:scale(.96)}
+#view-store .bd-rail b{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:700}
+#view-store .bd-rail small{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--sub)}
+#view-store .bd-pop{width:calc((100vw - 62px)/3.45);max-width:104px;min-width:86px;padding:7px 6px 8px;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(180deg,var(--t1),var(--t2))}
+#view-store .bd-pop img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#fff;box-shadow:0 5px 11px rgba(30,50,100,.18);margin-bottom:8px}
+#view-store .bd-pop b{font-size:10px;line-height:15px;letter-spacing:-.1px}
+#view-store .bd-pop small{font-size:9.5px;line-height:14px}
+#view-store .bd-pop em{display:inline-flex;align-items:center;gap:3px;margin-top:6px;padding:0 6px;border-radius:99px;font-style:normal;font-size:9.5px;line-height:15px;font-weight:700;background:#fdf0d5;color:#8a5a00}
+#view-store .bd-pop em i{font-style:normal;color:#f5a300;font-size:11px}
+#view-store .bd-tint-0{--t1:#edf5ff;--t2:#f7faff}
+#view-store .bd-tint-1{--t1:#f7eefe;--t2:#fbf4fd}
+#view-store .bd-tint-2{--t1:#e8f8f8;--t2:#f4fcfb}
+#view-store .bd-tint-3{--t1:#fdf0ee;--t2:#fff8f6}
+html:not(.light) #view-store .bd-tint-0{--t1:#16294a;--t2:#111b30}
+html:not(.light) #view-store .bd-tint-1{--t1:#2a1d48;--t2:#171a30}
+html:not(.light) #view-store .bd-tint-2{--t1:#0f3238;--t2:#101e2c}
+html:not(.light) #view-store .bd-tint-3{--t1:#3a1f29;--t2:#181a2b}
+html:not(.light) #view-store .bd-pop em{background:rgba(245,163,0,.16);color:#fcd34d}
+#view-store #recentlyViewedContainer>button{position:relative;width:calc((100vw - 58px)/3.3);max-width:112px;min-width:90px;min-height:0;padding:8px 8px 7px;border-radius:13px;background:var(--card)}
+#view-store .bd-recent img{display:block;width:30px;height:30px;border-radius:9px;object-fit:cover;box-shadow:0 3px 7px rgba(30,50,100,.16);margin-bottom:6px}
+#view-store .bd-play{position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(120,134,165,.16);color:var(--sub)}
+#view-store .bd-play svg{width:9px;height:9px}
+#view-store .bd-recent b{font-size:10px;line-height:15px}
+#view-store .bd-recent small{font-size:8.5px;line-height:13px}
+#categoryHead,#trendingSection{scroll-margin-top:150px}
+#view-store .bd-cat-title{display:flex;align-items:center;gap:10px}
+#view-store .bd-cat-title h2{margin:0;font-size:14px;line-height:18px;font-weight:700;color:var(--ink)}
+#view-store .bd-cat-title p{margin:0;font-size:10px;line-height:14px;color:var(--sub)}
+#view-store .bd-cat-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--card);color:#3b6fe0;box-shadow:0 4px 12px rgba(30,50,100,.12)}
+#view-store .bd-cat-icon svg{width:18px;height:18px}
+#view-store .bd-pill{padding:3px 9px;border-radius:99px;background:rgba(59,111,224,.09);border:1px solid rgba(59,111,224,.22)}
+#view-store #sortChipsBar{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 4px;margin:0 -16px}
+html #view-store #sortChipsBar>.sort-chip{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:31px;padding:0 9px!important;border-radius:99px!important;font-size:10.5px!important;font-weight:700!important;white-space:nowrap;color:#3d3a55!important;background:linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(var(--b),var(--b)) border-box!important;border:1.5px solid transparent!important;box-shadow:0 3px 9px rgba(30,50,100,.08)!important}
+html #view-store #sortChipsBar>.sort-chip svg{width:13px;height:13px;flex:none}
+#sortChipsBar>[data-sort="downloads"]{--c:#ffede6;--b:#f8d3c5}
+#sortChipsBar>[data-sort="rating"]{--c:#fff3db;--b:#f7e2b4}
+#sortChipsBar>[data-sort="newest"]{--c:#efecfd;--b:#dcd6f8}
+#sortChipsBar>[data-sort="size"]{--c:#e2f7ef;--b:#c2ebdc}
+#sortChipsBar>[data-sort="newest"] svg{color:#5b5bd6}
+#sortChipsBar>[data-sort="size"] svg{color:#10946c}
+html #view-store #sortChipsBar>.sort-chip.is-active-sort{background:linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(100deg,#f97345,#4f7df0) border-box!important;box-shadow:0 4px 12px rgba(79,125,240,.24)!important}
+html:not(.light) #view-store #sortChipsBar>.sort-chip{color:#e2e8f0!important;--c:#161f34;--b:rgba(148,163,184,.22)}
+html:not(.light) #view-store #sortChipsBar>.sort-chip.is-active-sort{--c:#232c46}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -2331,33 +2387,41 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         </div>
       </div>
 
-      <div id="trendingSection" class="hidden space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold flex items-center gap-2">
-            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            জনপ্রিয় অ্যাপস
+      <div id="trendingSection" class="hidden">
+        <div class="bd-sec-head">
+          <h2 class="bd-sec-title">
+            <svg class="bd-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4l2.1 6L18 12.2l-5.9 2.2L10 20.5l-2.1-6.100L2 12.2 7.9 10z"/><path d="M18.5 1.5l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+            <span>জনপ্রিয় অ্যাপস</span>
           </h2>
-          <span class="text-[11px] text-slate-400">সর্বাধিক ডাউনলোড</span>
+          <button type="button" class="bd-link" onclick="showAllPopular()"><span>সব দেখুন</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <div id="trendingContainer" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="trendingContainer" class="bd-rail no-scrollbar"></div>
       </div>
 
-      <section id="recentlyViewedSection" class="hidden space-y-2.5" aria-label="সম্প্রতি দেখা অ্যাপ">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-violet-500"></span>সম্প্রতি দেখা</h2>
-          <button type="button" onclick="clearRecentlyViewed()" class="text-[11px] font-semibold text-blue-500 hover:underline">মুছুন</button>
+      <section id="recentlyViewedSection" class="hidden" aria-label="সম্প্রতি দেখা অ্যাপ">
+        <div class="bd-sec-head">
+          <h2 class="bd-sec-title"><i class="bd-bar" aria-hidden="true"></i><span>সম্প্রতি দেখা</span></h2>
+          <button type="button" id="recentCount" class="bd-count" onclick="clearRecentlyViewed()" title="তালিকা মুছুন"></button>
         </div>
-        <div id="recentlyViewedContainer" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="recentlyViewedContainer" class="bd-rail no-scrollbar"></div>
       </section>
 
-      <div class="flex items-center justify-between pt-1">
-        <h1 id="storeHeading" class="store-heading-icon" aria-label="সব অ্যাপস" title="সব অ্যাপস">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
-            <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
-          </svg><span class="sr-only">সব অ্যাপস</span>
-        </h1>
-        <span id="appCountBadge" class="text-[11px] font-semibold text-blue-300 bg-blue-500/15 px-2.5 py-0.5 rounded-full border border-blue-500/20">0 টি</span>
+      <div id="categoryHead" class="bd-cat">
+        <div class="bd-sec-head bd-cat-head">
+          <div class="bd-cat-title">
+            <span class="bd-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.500"/><rect x="13" y="3" width="8" height="8" rx="2.500"/><rect x="3" y="13" width="8" height="8" rx="2.500"/><rect x="13" y="13" width="8" height="8" rx="2.500"/></svg></span>
+            <div><h2>ক্যাটাগরি</h2><p>অ্যাপ ফিল্টার</p></div>
+          </div>
+          <button type="button" class="bd-link bd-pill" onclick="showAllCategories()"><span>সব দেখুন</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <h1 id="storeHeading" class="sr-only">সব অ্যাপস</h1>
+        <span id="appCountBadge" class="hidden">0 টি</span>
+        <div id="sortChipsBar" class="no-scrollbar">
+        <button type="button" data-sort="downloads" onclick="setStoreSort('downloads')" class="sort-chip is-active-sort" aria-pressed="true"><svg viewBox="0 0 24 24" fill="#f4623a" aria-hidden="true"><path d="M13.5 1.5c.6 3.600-1.200 5.400-3 7.200C8.600 10.600 6 12.600 6 16a6.500 6.500 0 0013 0c0-2.600-1.200-4.600-2.600-6-.2 1.400-.9 2.300-2 2.800.9-4.200-.2-8.700-.9-11.3z"/></svg><span>জনপ্রিয়</span></button>
+        <button type="button" data-sort="rating" onclick="setStoreSort('rating')" class="sort-chip" aria-pressed="false"><svg viewBox="0 0 24 24" fill="#f5a300" aria-hidden="true"><path d="M12 2l3 6.3 6.900.9-5 4.800 1.300 6.800L12 17.500l-6.200 3.300L7.100 14l-5-4.800L9 8.300z"/></svg><span>সেরা রেটিং</span></button>
+        <button type="button" data-sort="newest" onclick="setStoreSort('newest')" class="sort-chip" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.500-4.500L4 8m0-5v5h5M4 13a8 8 0 0014.500 4.500L20 16m0 5v-5h-5"/></svg><span>নতুন আপডেট</span></button>
+        <button type="button" data-sort="size" onclick="setStoreSort('size')" class="sort-chip" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M5 21h14"/></svg><span>কম সাইজ</span></button>
+        </div>
       </div>
 
       <div id="loadingState" class="space-y-3 py-1" aria-live="polite">
@@ -2388,13 +2452,6 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           </div>
           <div class="w-20 h-9 rounded-xl skeleton-box shrink-0"></div>
         </div>
-      </div>
-
-      <div id="sortChipsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-sort="downloads" onclick="setStoreSort('downloads')" class="sort-chip is-active-sort px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0">জনপ্রিয়</button>
-        <button type="button" data-sort="rating" onclick="setStoreSort('rating')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">সেরা রেটিং</button>
-        <button type="button" data-sort="newest" onclick="setStoreSort('newest')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">নতুন আপডেট</button>
-        <button type="button" data-sort="size" onclick="setStoreSort('size')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">কম সাইজ</button>
       </div>
 
       <div id="appsContainer" class="space-y-3"></div>
@@ -4954,7 +5011,10 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       if (!searchQuery && selectedCategory === 'সব' && allApps.length >= 2) {
         const top = [...allApps].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 6);
         trendingSec.classList.remove('hidden');
-        trendingBox.innerHTML = top.map(a => `<div onclick="openAppModal('${encodeURIComponent(a.id)}')" class="glass-card rounded-2xl p-3 w-32 shrink-0 cursor-pointer flex flex-col items-center text-center gap-2"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10" alt=""><div class="w-full min-w-0"><h4 class="text-xs font-bold truncate">${escapeHTML(a.name)}</h4><p class="text-[10px] text-slate-400 truncate">${escapeHTML(a.size || '—')}</p></div></div>`).join('');
+        trendingBox.innerHTML = top.map((a, i) => {
+          const r = getAverageRating(a);
+          return `<button type="button" onclick="openAppModal('${encodeURIComponent(a.id)}')" class="bd-pop bd-tint-${i % 4}"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" alt=""><b>${escapeHTML(a.name)}</b><small>${escapeHTML([a.category, a.size].filter(Boolean).join(' • ') || '—')}</small><em>${r.count ? `<span>${r.avg}</span><i>★</i>` : '<span>নতুন</span><i>★</i>'}</em></button>`;
+        }).join('');
       } else trendingSec.classList.add('hidden');
 
       const filtered = allApps
@@ -4993,9 +5053,26 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       if (!section || !box) return;
       const list = recentlyViewedIds.map(id => allApps.find(a => a.id === id)).filter(Boolean).slice(0, 8);
       section.classList.toggle('hidden', list.length === 0 || activeTab !== 'store');
-      box.innerHTML = list.map(a => `<button type="button" onclick="openAppModal('${encodeURIComponent(a.id)}')" class="glass-card rounded-2xl p-3 w-28 shrink-0 flex flex-col items-center gap-2 text-center"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-12 h-12 rounded-2xl object-cover" alt=""><span class="text-[11px] font-bold truncate w-full">${escapeHTML(a.name)}</span></button>`).join('');
+      const count = document.getElementById('recentCount');
+      if (count) count.textContent = `${toBnDigits(list.length)}টি দেখা হয়েছে`;
+      const times = readViewTimes();
+      box.innerHTML = list.map(a => `<button type="button" onclick="openAppModal('${encodeURIComponent(a.id)}')" class="bd-recent"><img loading="lazy" decoding="async" src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" alt=""><span class="bd-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span><b>${escapeHTML(a.name)}</b><small>${escapeHTML([a.size, timeAgoBn(times[a.id])].filter(Boolean).join(' • '))}</small></button>`).join('');
     }
-    window.clearRecentlyViewed = async () => { if (!(await askConfirm('সম্প্রতি দেখা তালিকা মুছে ফেলবেন?'))) return; recentlyViewedIds = []; localStorage.removeItem('bd_recently_viewed'); renderRecentlyViewed(); showToast('সম্প্রতি দেখা তালিকা মুছে ফেলা হয়েছে', 'success'); };
+    function toBnDigits(n) { return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+    function readViewTimes() { try { return JSON.parse(localStorage.getItem('bd_recently_viewed_at') || '{}') || {}; } catch { return {}; } }
+    function timeAgoBn(ts) {
+      if (!ts) return '';
+      const min = Math.floor((Date.now() - ts) / 60000);
+      if (min < 1) return 'এইমাত্র';
+      if (min < 60) return `${toBnDigits(min)} মিনিট আগে`;
+      if (min < 1440) return `${toBnDigits(Math.floor(min / 60))} ঘণ্টা আগে`;
+      return `${toBnDigits(Math.floor(min / 1440))} দিন আগে`;
+    }
+    setInterval(() => { if (!document.hidden && activeTab === 'store') renderRecentlyViewed(); }, 60000);
+    function scrollToStoreBlock(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    window.showAllPopular = () => { window.setStoreSort('downloads'); scrollToStoreBlock('categoryHead'); };
+    window.showAllCategories = () => { selectedCategory = 'সব'; searchQuery = ''; const si = document.getElementById('searchInput'); if (si) si.value = ''; renderCategoryChips(); renderStore(true); scrollToStoreBlock('categoryHead'); };
+    window.clearRecentlyViewed = async () => { if (!(await askConfirm('সম্প্রতি দেখা তালিকা মুছে ফেলবেন?'))) return; recentlyViewedIds = []; localStorage.removeItem('bd_recently_viewed'); localStorage.removeItem('bd_recently_viewed_at'); renderRecentlyViewed(); showToast('সম্প্রতি দেখা তালিকা মুছে ফেলা হয়েছে', 'success'); };
 
     function renderSaved() {
       const box = document.getElementById('savedContainer');
@@ -5212,7 +5289,12 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       if (isNewOpen) {
         isDescriptionExpanded = false; selectedReviewStars = 0; reviewDraft = ''; clearReviewDraftStore();
         recentlyViewedIds = [id, ...recentlyViewedIds.filter(x => x !== id)].slice(0, 12);
-        try { localStorage.setItem('bd_recently_viewed', JSON.stringify(recentlyViewedIds)); } catch {}
+        try {
+          localStorage.setItem('bd_recently_viewed', JSON.stringify(recentlyViewedIds));
+          const times = readViewTimes(); times[id] = Date.now();
+          localStorage.setItem('bd_recently_viewed_at', JSON.stringify(Object.fromEntries(recentlyViewedIds.map(x => [x, times[x]]))));
+        } catch {}
+        renderRecentlyViewed();
         pushNavState({ modal: 'appDetail', appId: id });
       }
       currentOpenModalId = id;
@@ -6919,9 +7001,8 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
       storeSortMode = mode;
       document.querySelectorAll('.sort-chip').forEach(btn => {
         const active = btn.dataset.sort === mode;
-        btn.className = active
-          ? 'sort-chip is-active-sort px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0'
-          : 'sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0';
+        btn.classList.toggle('is-active-sort', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
       renderStore(true);
     };
@@ -7012,7 +7093,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
 
     window.clearAppCaches = async () => {
       sessionStorage.clear();
-      ['bd_bridge_packages','bd_app_store_device_scan_ts','bd_recently_viewed','bd_known_app_ids'].forEach(k => localStorage.removeItem(k));
+      ['bd_bridge_packages','bd_app_store_device_scan_ts','bd_recently_viewed','bd_recently_viewed_at','bd_known_app_ids'].forEach(k => localStorage.removeItem(k));
       recentlyViewedIds = []; bridgeInstalledPackages.clear();
       try { if (window.caches) await Promise.all((await caches.keys()).map(k => caches.delete(k))); } catch {}
       renderStore(true);
@@ -8391,6 +8472,7 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
         if (exact) return val.replace(trimmed, exact);
         // Text built from data: translate only the fixed words, keep names and descriptions.
         const word = w => (w === 'নতুন' ? 'New' : FULL_BN_TO_EN[w] || FULL_BN_TO_EN[w.normalize('NFC')] || w);
+        const enDigits = v => v.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
         const rules = [
           [/^(\S+) রিভিউ$/, m => `${m[1]} reviews`],
           [/^ইনস্টল করুন \((.+)\)$/, m => `Install (${m[1]})`],
@@ -8401,7 +8483,14 @@ html:not(.light) #view-submit .pb-guide,html:not(.light) #view-submit .pb-seg bu
           [/^কল করুন \((.+)\)$/, m => `Call (${m[1]})`],
           [/^স্ক্রিনশট গ্যালারি \((\d+)\)$/, m => `Screenshot Gallery (${m[1]})`],
           [/^(\d+)টি অ্যাপের আপডেট আছে$/, m => `${m[1]} app update(s) available`],
-          [/^নতুন অ্যাপ এসেছে: (.+)$/, m => `New app: ${m[1]}`]
+          [/^নতুন অ্যাপ এসেছে: (.+)$/, m => `New app: ${m[1]}`],
+          [/^সব দেখুন$/, () => 'See all'],
+          [/^অ্যাপ ফিল্টার$/, () => 'App filters'],
+          [/^তালিকা মুছুন$/, () => 'Clear list'],
+          [/^নতুন$/, () => 'New'],
+          [/^([০-৯]+)টি দেখা হয়েছে$/, m => `${enDigits(m[1])} viewed`],
+          [/^(?:(.*) • )?এইমাত্র$/, m => `${m[1] ? m[1] + ' • ' : ''}Just now`],
+          [/^(?:(.*) • )?([০-৯]+) (মিনিট|ঘণ্টা|দিন) আগে$/, m => `${m[1] ? m[1] + ' • ' : ''}${enDigits(m[2])} ${{ 'মিনিট': 'min', 'ঘণ্টা': 'hr', 'দিন': 'd' }[m[3]]} ago`]
         ];
         for (const [re, build] of rules) { const m = trimmed.match(re); if (m) return val.replace(trimmed, build(m)); }
       }
