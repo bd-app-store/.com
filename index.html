@@ -2538,7 +2538,7 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
         </div>
         <p class="pb-offer-note" id="pbOfferNote">বর্তমানে সীমিত সময়ের জন্য অ্যাপ পাবলিশিং সম্পূর্ণ ফ্রি। ভবিষ্যতে পেইড সাবমিশন চালু হলে ফি ও পেমেন্টের নিয়ম এখান থেকেই পরিবর্তন করা যাবে।</p>
 
-        <div class="pb-sec pb-payment-options">
+        <div class="pb-sec pb-payment-options" id="pbPaymentSection">
           <h3><i>৳</i>পেমেন্ট অপশন <small class="pb-later-tag">পরবর্তী পেইড অফারের জন্য</small></h3>
           <div class="pb-pays">
             <button type="button" onclick="selectPayMethod('bKash')" data-pay="bKash" aria-pressed="true" class="pay-method-btn pb-pay is-on"><em style="background:#d91f6a"></em>বিকাশ</button>
@@ -2607,7 +2607,7 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
                 </div>
               </div>
               <p class="pb-submit-feedback" id="pbSubmitFeedback" role="status" aria-live="polite">আপনার তথ্য রিভিউয়ের জন্য জমা হবে। অনুমোদনের আগে অ্যাপটি স্টোরে প্রকাশিত হবে না।</p>
-              <button type="submit" id="submitPublicBtn">ফ্রি রিভিউয়ের জন্য সাবমিট করুন</button>
+              <button type="submit" id="submitPublicBtn" disabled>সাবমিশন সেটিংস লোড হচ্ছে…</button>
             </div>
           </details>
         </form>
@@ -2982,6 +2982,21 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
         </div>
 
         <div id="adminSubPending" class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-extrabold text-slate-100">সাবমিশন মোড</p>
+                <p class="text-[10px] text-slate-400 mt-1">Firebase থেকে পুরো সাইটে Free / Paid নিয়ন্ত্রণ করুন</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="adminSubmissionModeToggle" type="checkbox" class="sr-only peer" disabled onchange="updateSubmissionModeFromAdmin(this.checked)">
+                <span class="w-12 h-7 rounded-full bg-slate-600 peer-checked:bg-blue-600 transition-colors"></span>
+                <span class="absolute left-1 top-1 w-5 h-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5"></span>
+              </label>
+            </div>
+            <p id="adminSubmissionModeStatus" class="text-[11px] text-slate-300" aria-live="polite">সাবমিশন সেটিংস লোড হচ্ছে…</p>
+            <p class="text-[10px] leading-relaxed text-slate-500">বন্ধ = Free (৳০, পেমেন্ট লুকানো) • চালু = Paid (৳2,000, পেমেন্ট চালু)</p>
+          </div>
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -3995,14 +4010,59 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
 
     const ADMIN_EMAILS = ["sobuj.islam.ofc@gmail.com", "sobujislamofc@gmail.com"];
     const PAYMENT_CONFIG = {
-      // Change freeOfferActive to false when paid publishing is enabled later.
       freeOfferActive: true,
       originalFee: 5000,
-      fee: 2000,
-      numbers: {
-        bKash: "01906684756",
-        Nagad: "01906684756",
-        Rocket: "01906684756"
+      paidFee: 2000,
+      fee: 0,
+      numbers: { bKash: "01906684756", Nagad: "01906684756", Rocket: "01906684756" }
+    };
+    // Firestore document: store_config/submission_mode
+    let submissionModeConfig = { mode: 'free', fee: PAYMENT_CONFIG.paidFee };
+    let submissionModeReady = false;
+    let submissionModeError = false;
+
+    function syncSubmissionModeUI() {
+      const free = submissionModeConfig.mode !== 'paid';
+      PAYMENT_CONFIG.freeOfferActive = free;
+      PAYMENT_CONFIG.fee = free ? 0 : Math.max(0, Number(submissionModeConfig.fee) || PAYMENT_CONFIG.paidFee);
+      const toggle = document.getElementById('adminSubmissionModeToggle');
+      const status = document.getElementById('adminSubmissionModeStatus');
+      if (toggle) { toggle.checked = !free; toggle.disabled = !submissionModeReady; }
+      if (status) status.textContent = submissionModeError
+        ? 'সেটিংস লোড হয়নি — Firebase Rules পরীক্ষা করুন'
+        : (free ? 'Free mode: কোনো ফি বা পেমেন্ট লাগবে না' : `Paid mode: ফি ৳${PAYMENT_CONFIG.fee.toLocaleString('bn-BD')}`);
+      const paymentSection = document.getElementById('pbPaymentSection');
+      if (paymentSection) paymentSection.hidden = free;
+      const submitBtn = document.getElementById('submitPublicBtn');
+      if (submitBtn) {
+        submitBtn.disabled = !submissionModeReady || submissionModeError;
+        submitBtn.textContent = !submissionModeReady || submissionModeError
+          ? 'সাবমিশন সেটিংস পাওয়া যাচ্ছে না'
+          : (free ? 'ফ্রি রিভিউয়ের জন্য সাবমিট করুন' : `পেমেন্ট করে রিভিউয়ের জন্য সাবমিট • ৳${PAYMENT_CONFIG.fee.toLocaleString('bn-BD')}`);
+      }
+      applyPublishOfferState();
+    }
+
+    window.updateSubmissionModeFromAdmin = async (paid) => {
+      if (!isAdminUser(currentUser)) {
+        showToast('শুধু অ্যাডমিন সাবমিশন মোড পরিবর্তন করতে পারবেন।', 'error');
+        syncSubmissionModeUI();
+        return;
+      }
+      const toggle = document.getElementById('adminSubmissionModeToggle');
+      if (toggle) toggle.disabled = true;
+      const mode = paid ? 'paid' : 'free';
+      try {
+        await setDoc(doc(db, 'store_config', 'submission_mode'), {
+          mode, fee: PAYMENT_CONFIG.paidFee, updatedAt: serverTimestamp(), updatedBy: currentUser.uid
+        }, { merge: true });
+        showToast(mode === 'free' ? 'সাবমিশন মোড Free করা হয়েছে।' : 'সাবমিশন মোড Paid করা হয়েছে।', 'success');
+      } catch (err) {
+        console.error('Submission mode update failed:', err);
+        showToast('মোড পরিবর্তন করা যায়নি। Firebase Rules ও সংযোগ পরীক্ষা করুন।', 'error');
+        syncSubmissionModeUI();
+      } finally {
+        if (toggle) toggle.disabled = !submissionModeReady;
       }
     };
 
@@ -6541,7 +6601,7 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
       document.getElementById('pbPreviewMeta').textContent = isSelf ? [get('sCategory') || 'ক্যাটাগরি', get('sVersion') || 'ভার্সন', get('sSize') || 'সাইজ'].join(' • ') : 'অ্যাডমিন সহায়তা';
       document.getElementById('pbPreviewDesc').textContent = get('sDesc') || 'অ্যাপের বিবরণ এখানে দেখা যাবে।';
       document.getElementById('pbPreviewFileState').textContent = isSelf ? (get('sDownloadUrl') ? 'APK লিংক যোগ করা হয়েছে' : 'APK লিংক যোগ করা হয়নি') : 'ফাইল অ্যাডমিন সহায়তায় যুক্ত হবে';
-      document.getElementById('pbPreviewOfferState').textContent = PAYMENT_CONFIG.freeOfferActive ? 'সাবমিশন ফি: ফ্রি অফার' : `সাবমিশন ফি: ৳${PAYMENT_CONFIG.fee.toLocaleString('bn-BD')}`;
+      document.getElementById('pbPreviewOfferState').textContent = PAYMENT_CONFIG.freeOfferActive ? 'সাবমিশন ফি: ৳০ (Free)' : `সাবমিশন ফি: ৳${PAYMENT_CONFIG.fee.toLocaleString('bn-BD')}`;
     }
     document.getElementById('publicSubmitForm')?.addEventListener('input', updatePublishPreview);
     document.getElementById('publicSubmitForm')?.addEventListener('change', updatePublishPreview);
@@ -6549,10 +6609,28 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
     window.handlePublicSubmit = async (e) => {
       e.preventDefault();
       const mode = document.getElementById('sMode').value;
-      const freeOffer = !!PAYMENT_CONFIG.freeOfferActive;
       const btn = document.getElementById('submitPublicBtn');
       if (!btn) return;
       if (!currentUser?.uid) return window.openLoginScreen();
+      if (!submissionModeReady || submissionModeError) {
+        showToast('সাবমিশন সেটিংস লোড হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।', 'error');
+        return;
+      }
+      // Refresh the central Firestore flag before accepting payment or free submissions.
+      try {
+        const modeSnap = await getDoc(doc(db, 'store_config', 'submission_mode'));
+        const remote = modeSnap.exists() ? modeSnap.data() : {};
+        submissionModeConfig = {
+          mode: remote.mode === 'paid' ? 'paid' : 'free',
+          fee: Math.max(0, Number(remote.fee) || PAYMENT_CONFIG.paidFee)
+        };
+        syncSubmissionModeUI();
+      } catch (configErr) {
+        console.error('Could not verify submission mode:', configErr);
+        showToast('সাবমিশন মোড যাচাই করা যায়নি। আবার চেষ্টা করুন।', 'error');
+        return;
+      }
+      const freeOffer = submissionModeConfig.mode !== 'paid';
       btn.disabled = true; btn.textContent = 'সাবমিট হচ্ছে...';
       const feedback = document.getElementById('pbSubmitFeedback');
       if (feedback) { feedback.textContent = 'আপনার তথ্য যাচাই করে নিরাপদে জমা দেওয়া হচ্ছে…'; feedback.classList.add('is-working'); }
@@ -6579,7 +6657,7 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
         const submissionData = {
           ownerUid: currentUser.uid,
           ownerEmail: currentUser.email || '', ownerPhoto: sanitizeHttpUrl(currentUser.photoURL || '') || '',
-          mode, devName, payMethod: selectedPayMethod, amount: freeOffer ? 0 : PAYMENT_CONFIG.fee,
+          mode, submissionMode: freeOffer ? 'free' : 'paid', devName, payMethod: selectedPayMethod, amount: freeOffer ? 0 : PAYMENT_CONFIG.fee,
           paymentStatus: freeOffer ? 'free_offer' : 'pending_verification', sender, trxId, name,
           category: mode === 'self' ? document.getElementById('sCategory').value : 'টুলস',
           version: mode === 'self' ? document.getElementById('sVersion').value.trim() : 'v1.0.0',
@@ -7785,6 +7863,23 @@ html #view-store .bd-recent img[data-appicon]{padding:2px!important}
     renderProfile();
     renderMySubmissions();
     updateGuideProgressUI();
+
+    onSnapshot(doc(db, 'store_config', 'submission_mode'), (snap) => {
+      const remote = snap.exists() ? snap.data() : {};
+      submissionModeConfig = {
+        mode: remote.mode === 'paid' ? 'paid' : 'free',
+        fee: Math.max(0, Number(remote.fee) || PAYMENT_CONFIG.paidFee)
+      };
+      submissionModeReady = true;
+      submissionModeError = false;
+      syncSubmissionModeUI();
+    }, (err) => {
+      console.error('Submission mode config listener error:', err);
+      submissionModeReady = false;
+      submissionModeError = true;
+      syncSubmissionModeUI();
+      showToast('সাবমিশন মোড লোড হয়নি। Firebase Rules-এ store_config/submission_mode read অনুমতি দিন।', 'error');
+    });
 
     onSnapshot(doc(db, 'store_config', 'official_app'), (snap) => {
       if (snap.exists()) {
