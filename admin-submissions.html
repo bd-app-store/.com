@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>অ্যাপ সাবমিশন রিপোর্ট — BD App Store অ্যাডমিন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070B14; --card: #0F172A; --card-2: #111C33; --line: rgba(255,255,255,.10);
+      --text: #F8FAFC; --muted: #94A3B8; --accent: #3B82F6;
+      --ok: #10B981; --warn: #F59E0B; --bad: #EF4444;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', system-ui, sans-serif; background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    h1 { font-size: 18px; margin: 0; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 13px; }
+    button { font-family: inherit; cursor: pointer; }
+    .btn {
+      border: 1px solid var(--line); background: var(--card); color: var(--text);
+      padding: 9px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: linear-gradient(90deg, #2563eb, #7c3aed); border: 0; color: #fff; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .login-card { max-width: 380px; margin: 60px auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+    .login-card h2 { margin: 0 0 4px; font-size: 18px; }
+    .field {
+      width: 100%; height: 46px; padding: 0 14px; margin-top: 10px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 15px; font-family: inherit; outline: none;
+    }
+    .field:focus { border-color: var(--accent); }
+    .stack > * + * { margin-top: 10px; }
+    .full { width: 100%; }
+    .msg { font-size: 13px; min-height: 18px; margin-top: 10px; color: var(--bad); }
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .search {
+      width: 100%; height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line);
+      background: var(--card); color: var(--text); font-size: 15px; font-family: inherit; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+    .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chip small { opacity: .85; margin-left: 4px; }
+    .summary { font-size: 13px; color: var(--muted); }
+    .list { display: grid; gap: 12px; }
+    .sub-card {
+      background: linear-gradient(145deg, var(--card-2), var(--card)); border: 1px solid var(--line);
+      border-radius: 18px; padding: 14px;
+    }
+    .sub-top { display: flex; gap: 12px; align-items: flex-start; }
+    .icon {
+      width: 52px; height: 52px; border-radius: 14px; flex: none; object-fit: cover; background: #1E293B;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; color: var(--accent); overflow: hidden;
+    }
+    .info { min-width: 0; flex: 1; }
+    .name { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dev { font-size: 12.5px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+    .badge { flex: none; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid currentColor; }
+    .s-pending { color: var(--warn); }
+    .s-approved { color: var(--ok); }
+    .s-rejected { color: var(--bad); }
+    .s-unknown { color: var(--muted); }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .meta b { color: var(--text); font-weight: 600; }
+    .meta .full-row { grid-column: 1 / -1; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
+    .desc { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.6; white-space: pre-line; max-height: 4.8em; overflow: hidden; }
+    .desc.open { max-height: none; }
+    .more { background: none; border: 0; color: var(--accent); font-size: 12.5px; padding: 6px 0 0; font-weight: 600; }
+    .actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .link-btn {
+      text-decoration: none; color: var(--accent); font-size: 13px; font-weight: 600;
+      border: 1px solid var(--line); padding: 8px 12px; border-radius: 10px;
+    }
+    .act-ok { flex: 1; min-width: 120px; border: 0; border-radius: 12px; padding: 11px; font-weight: 700; font-size: 14px; color: #fff; background: #059669; }
+    .act-no { flex: 1; min-width: 120px; border: 1px solid rgba(239,68,68,.4); border-radius: 12px; padding: 11px; font-weight: 700; font-size: 14px; color: var(--bad); background: rgba(239,68,68,.12); }
+    .act-no.armed { background: var(--bad); color: #fff; border-color: var(--bad); }
+    .act-ok:disabled, .act-no:disabled { opacity: .5; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 16px; font-size: 14px; background: var(--card); border: 1px dashed var(--line); border-radius: 18px; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #1E293B; color: var(--text);
+      padding: 10px 16px; border-radius: 12px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.4); z-index: 10; max-width: 90%;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loginView" class="hidden">
+    <div class="login-card stack">
+      <h2>অ্যাডমিন লগইন</h2>
+      <p class="muted">শুধু অ্যাডমিন অ্যাকাউন্ট এই পেজ দেখতে পারবে।</p>
+      <form id="loginForm" class="stack">
+        <input id="loginEmail" class="field" type="email" placeholder="ইমেইল" autocomplete="username" required>
+        <input id="loginPass" class="field" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" required>
+        <button type="submit" class="btn btn-primary full" id="loginBtn">লগইন করুন</button>
+      </form>
+      <button type="button" class="btn full" id="googleBtn">Google দিয়ে লগইন</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <div id="deniedView" class="hidden">
+    <div class="login-card stack">
+      <h2>অ্যাডমিন অ্যাক্সেস নেই</h2>
+      <p class="muted">এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে নিবন্ধিত নয়।</p>
+      <button type="button" class="btn full" id="deniedLogoutBtn">লগআউট করুন</button>
+    </div>
+  </div>
+
+  <div id="mainView" class="hidden wrap">
+    <header>
+      <div>
+        <h1>অ্যাপ সাবমিশন রিপোর্ট</h1>
+        <div class="muted" id="adminEmail"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a class="btn" href="./index.html">← অ্যাপ স্টোর</a>
+        <button type="button" class="btn" id="logoutBtn">লগআউট</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input id="searchInput" class="search" type="search" placeholder="অ্যাপের নাম, ডেভেলপার, TrxID বা প্রেরকের নম্বর দিয়ে খুঁজুন..." autocomplete="off">
+      <div class="chips" id="filterChips">
+        <button type="button" class="chip on" data-filter="all">সব <small id="cnt-all">0</small></button>
+        <button type="button" class="chip" data-filter="pending">অপেক্ষমাণ <small id="cnt-pending">0</small></button>
+        <button type="button" class="chip" data-filter="approved">অনুমোদিত <small id="cnt-approved">0</small></button>
+        <button type="button" class="chip" data-filter="rejected">বাতিল <small id="cnt-rejected">0</small></button>
+      </div>
+      <div class="summary" id="summary">লোড হচ্ছে...</div>
+    </div>
+
+    <div id="list" class="list"></div>
+    <div id="emptyMsg" class="empty hidden">কোনো সাবমিশন পাওয়া যায়নি।</div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Same Firebase project as index.html. Client config is public; security comes from Firestore Rules.
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPdpyMW6j04oNk2ZMooZxpq9RsLxM8MII",
+      authDomain: "bd-app-stor.firebaseapp.com",
+      projectId: "bd-app-stor",
+      storageBucket: "bd-app-stor.firebasestorage.app",
+      messagingSenderId: "936283112657",
+      appId: "1:936283112657:web:b05ba289e86121eb17b1f0",
+      measurementId: "G-RFY67QK6R7"
+    };
+
+    // Same admin list as index.html. Keep both lists in sync.
+    const ADMIN_EMAILS = ["sobuj.islam.ofc@gmail.com", "sobujislamofc@gmail.com"];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const STATUS_LABEL = { pending: "অপেক্ষমাণ", approved: "অনুমোদিত", rejected: "বাতিল" };
+
+    let submissions = [];
+    let currentFilter = "all";
+    let searchText = "";
+    let unsubscribeSubs = null;
+    let armedRejectId = null;   // reject needs two taps: first arms, second confirms
+    const busyIds = new Set();  // ids with an action in progress
+
+    const $ = (id) => document.getElementById(id);
+
+    function isAdminUser(user) {
+      return !!(user && user.email && ADMIN_EMAILS.some(e => e.toLowerCase() === user.email.toLowerCase()));
+    }
+
+    function escapeHTML(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function safeHttpUrl(url) {
+      try {
+        const u = new URL(String(url || "").trim());
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch { return ""; }
+    }
+
+    function showToast(text) {
+      const t = $("toast");
+      t.textContent = text;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function setView(name) {
+      $("loginView").classList.toggle("hidden", name !== "login");
+      $("deniedView").classList.toggle("hidden", name !== "denied");
+      $("mainView").classList.toggle("hidden", name !== "main");
+    }
+
+    function timeValue(s) {
+      const t = s.createdAt;
+      return (t && typeof t.toMillis === "function") ? t.toMillis() : 0;
+    }
+
+    function formatDate(s) {
+      const t = s.createdAt;
+      return (t && typeof t.toDate === "function") ? t.toDate().toLocaleString("bn-BD") : "-";
+    }
+
+    function statusOf(s) {
+      return STATUS_LABEL[s.status] ? s.status : "unknown";
+    }
+
+    function matchesSearch(s, q) {
+      if (!q) return true;
+      const hay = [s.name, s.devName, s.trxId, s.sender, s.version]
+        .map(v => String(v || "").toLowerCase()).join(" ");
+      return hay.includes(q);
+    }
+
+    function render() {
+      const q = searchText.trim().toLowerCase();
+
+      const counts = { all: submissions.length, pending: 0, approved: 0, rejected: 0 };
+      submissions.forEach(s => { if (counts[s.status] !== undefined) counts[s.status]++; });
+      ["all", "pending", "approved", "rejected"].forEach(k => { $("cnt-" + k).textContent = counts[k]; });
+
+      const filtered = submissions
+        .filter(s => currentFilter === "all" || s.status === currentFilter)
+        .filter(s => matchesSearch(s, q))
+        .sort((a, b) => timeValue(b) - timeValue(a));
+
+      $("summary").textContent = `${filtered.length}টি সাবমিশন দেখানো হচ্ছে (মোট ${submissions.length}টি)`;
+      $("emptyMsg").classList.toggle("hidden", filtered.length > 0);
+      $("list").innerHTML = filtered.map(renderCard).join("");
+
+      document.querySelectorAll("img[data-icon]").forEach(img => {
+        img.addEventListener("error", () => {
+          const span = document.createElement("div");
+          span.className = "icon";
+          span.textContent = img.dataset.letter || "?";
+          img.replaceWith(span);
+        });
+      });
+    }
+
+    function renderActions(s) {
+      if (s.status !== "pending") {
+        const apk = safeHttpUrl(s.downloadUrl);
+        return apk ? `<a class="link-btn" href="${escapeHTML(apk)}" target="_blank" rel="noopener noreferrer">APK লিংক যাচাই করুন ↗</a>` : `<span class="muted">APK লিংক নেই</span>`;
+      }
+      const id = escapeHTML(s.id);
+      const busy = busyIds.has(s.id);
+      const armed = armedRejectId === s.id;
+      const apk = safeHttpUrl(s.downloadUrl);
+      return `
+        ${apk ? `<a class="link-btn" href="${escapeHTML(apk)}" target="_blank" rel="noopener noreferrer">APK লিংক যাচাই ↗</a>` : ""}
+        <button type="button" class="act-ok" data-approve="${id}" ${busy ? "disabled" : ""}>অনুমোদন করুন</button>
+        <button type="button" class="act-no ${armed ? "armed" : ""}" data-reject="${id}" ${busy ? "disabled" : ""}>${armed ? "নিশ্চিত করে বাতিল করুন" : "বাতিল"}</button>`;
+    }
+
+    function renderCard(s) {
+      const st = statusOf(s);
+      const label = STATUS_LABEL[st] || "অজানা";
+      const icon = safeHttpUrl(s.icon);
+      const letter = escapeHTML(String(s.name || "?").trim().charAt(0).toUpperCase() || "?");
+      const iconHTML = icon
+        ? `<img class="icon" data-icon data-letter="${letter}" src="${escapeHTML(icon)}" alt="" loading="lazy">`
+        : `<div class="icon">${letter}</div>`;
+      const desc = String(s.description || "").trim();
+      const amount = s.amount ? `৳${escapeHTML(s.amount)}` : "-";
+
+      return `
+        <article class="sub-card">
+          <div class="sub-top">
+            ${iconHTML}
+            <div class="info">
+              <div class="name">${escapeHTML(s.name || "নাম নেই")}</div>
+              <div class="dev">ডেভেলপার: ${escapeHTML(s.devName || "-")}</div>
+            </div>
+            <span class="badge s-${st}">${escapeHTML(label)}</span>
+          </div>
+
+          <div class="meta">
+            <div>TrxID: <b class="mono">${escapeHTML(s.trxId || "-")}</b></div>
+            <div>পরিমাণ: <b>${amount}</b></div>
+            <div>মাধ্যম: <b>${escapeHTML(s.payMethod || "-")}</b></div>
+            <div>প্রেরক: <b class="mono">${escapeHTML(s.sender || "-")}</b></div>
+            <div>ভার্সন: <b>${escapeHTML(s.version || "-")}</b></div>
+            <div>সাইজ: <b>${escapeHTML(s.size || "-")}</b></div>
+            <div class="full-row">জমার সময়: <b>${escapeHTML(formatDate(s))}</b></div>
+          </div>
+
+          ${desc ? `<div class="desc">${escapeHTML(desc)}</div><button type="button" class="more" data-toggle>আরও দেখুন</button>` : ""}
+
+          <div class="actions">${renderActions(s)}</div>
+        </article>`;
+    }
+
+    // Approve: same rules as index.html. Creates apps/submission_<id> and marks the submission approved.
+    async function approveSubmission(id) {
+      const s = submissions.find(x => x.id === id);
+      if (!s || !isAdminUser(auth.currentUser)) return showToast("অনুমোদনের অনুমতি নেই বা সাবমিশন পাওয়া যায়নি");
+      if (!safeHttpUrl(s.downloadUrl)) return showToast("এই সাবমিশনে বৈধ APK লিংক নেই। মূল পেজে গিয়ে যাচাই করুন।");
+
+      busyIds.add(id); render();
+      try {
+        const submissionRef = doc(db, "app_submissions", id);
+        const appRef = doc(db, "apps", "submission_" + id);
+        const created = await runTransaction(db, async (tx) => {
+          const snap = await tx.get(submissionRef);
+          if (!snap.exists()) throw new Error("SUBMISSION_NOT_FOUND");
+          const live = snap.data();
+          if (live.status === "approved") return false;
+          if (live.status !== "pending") throw new Error("NOT_PENDING");
+          const appSnap = await tx.get(appRef);
+          if (!appSnap.exists()) {
+            tx.set(appRef, {
+              name: live.name,
+              category: live.category || "টুলস",
+              version: live.version || "v1.0.0",
+              size: live.size === "TBD" ? "" : (live.size || ""),
+              icon: safeHttpUrl(live.icon) || "",
+              downloadUrl: safeHttpUrl(live.downloadUrl) || "",
+              screenshots: Array.isArray(live.screenshots) ? live.screenshots : [],
+              description: live.description || "",
+              downloads: 0, ratingSum: 0, ratingCount: 0, featured: false,
+              createdAt: serverTimestamp(), sourceSubmissionId: id
+            });
+          }
+          tx.update(submissionRef, { status: "approved", appId: appRef.id, approvedAt: serverTimestamp() });
+          return true;
+        });
+        showToast(created ? "অ্যাপটি অনুমোদিত ও লাইভ হয়েছে!" : "এই সাবমিশনটি আগেই অনুমোদিত হয়েছে");
+      } catch (err) {
+        console.error("Approval error:", err);
+        showToast("অনুমোদন ব্যর্থ হয়েছে। Firebase Rules ও সংযোগ পরীক্ষা করুন।");
+      } finally {
+        busyIds.delete(id); render();
+      }
+    }
+
+    // Reject: same rule as index.html (status becomes 'rejected'), only from 'pending'.
+    async function rejectSubmission(id) {
+      if (!isAdminUser(auth.currentUser)) return showToast("শুধু অ্যাডমিন রিকোয়েস্ট বাতিল করতে পারবেন");
+      busyIds.add(id); armedRejectId = null; render();
+      try {
+        const submissionRef = doc(db, "app_submissions", id);
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(submissionRef);
+          if (!snap.exists()) throw new Error("SUBMISSION_NOT_FOUND");
+          if (snap.data().status !== "pending") throw new Error("NOT_PENDING");
+          tx.update(submissionRef, { status: "rejected", rejectedAt: serverTimestamp() });
+        });
+        showToast("রিকোয়েস্ট বাতিল করা হয়েছে");
+      } catch (err) {
+        console.error("Reject error:", err);
+        showToast("রিকোয়েস্ট বাতিল করা যায়নি। আবার চেষ্টা করুন।");
+      } finally {
+        busyIds.delete(id); render();
+      }
+    }
+
+    $("list").addEventListener("click", (e) => {
+      const toggle = e.target.closest("[data-toggle]");
+      if (toggle) {
+        const desc = toggle.previousElementSibling;
+        const open = desc.classList.toggle("open");
+        toggle.textContent = open ? "কম দেখুন" : "আরও দেখুন";
+        return;
+      }
+      const ok = e.target.closest("[data-approve]");
+      if (ok) { armedRejectId = null; approveSubmission(ok.dataset.approve); return; }
+      const no = e.target.closest("[data-reject]");
+      if (no) {
+        const id = no.dataset.reject;
+        if (armedRejectId !== id) { armedRejectId = id; render(); return; }
+        rejectSubmission(id);
+      }
+    });
+
+    $("searchInput").addEventListener("input", (e) => { searchText = e.target.value; render(); });
+
+    $("filterChips").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-filter]");
+      if (!chip) return;
+      currentFilter = chip.dataset.filter;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === chip));
+      render();
+    });
+
+    function startListening() {
+      stopListening();
+      unsubscribeSubs = onSnapshot(
+        collection(db, "app_submissions"),
+        (snap) => {
+          submissions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          render();
+        },
+        (err) => {
+          console.error("Submissions listener error:", err);
+          $("summary").textContent = "সাবমিশন লোড হয়নি। Firebase Rules পরীক্ষা করুন।";
+          showToast("সাবমিশন লোড হয়নি। Firebase Rules পরীক্ষা করুন।");
+        }
+      );
+    }
+
+    function stopListening() {
+      if (unsubscribeSubs) { unsubscribeSubs(); unsubscribeSubs = null; }
+    }
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("loginBtn");
+      btn.disabled = true;
+      $("loginMsg").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPass").value);
+      } catch (err) {
+        console.error(err);
+        $("loginMsg").textContent = "ইমেইল বা পাসওয়ার্ড ভুল!";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("googleBtn").addEventListener("click", async () => {
+      $("loginMsg").textContent = "";
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (err) {
+        console.error(err);
+        $("loginMsg").textContent = "Google লগইন ব্যর্থ হয়েছে।";
+      }
+    });
+
+    const logout = async () => { await signOut(auth); };
+    $("logoutBtn").addEventListener("click", logout);
+    $("deniedLogoutBtn").addEventListener("click", logout);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) { stopListening(); submissions = []; setView("login"); return; }
+      if (!isAdminUser(user)) { stopListening(); submissions = []; setView("denied"); return; }
+      $("adminEmail").textContent = user.email;
+      setView("main");
+      startListening();
+    });
+  </script>
+</body>
+</html>
