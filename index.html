@@ -1385,6 +1385,49 @@ html #view-store .bd-pop.bd-pop { background: var(--surface); border: 1px solid 
 /* ---------- Search bar: hides on scroll down, returns on scroll up ---------- */
 #bdSearchWrap { transition: height .22s ease, margin-top .22s ease, opacity .2s ease, padding-top .22s ease, padding-bottom .22s ease, border-width .22s ease; overflow: hidden; }
 header.bd-sh #bdSearchWrap { height: 0 !important; margin-top: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; opacity: 0; pointer-events: none; }
+          /* ---------- Loading skeleton: single consolidated block ---------- */
+.page-loading-overlay { display: block !important; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: none; background: var(--bg) !important; padding: 0 !important; }
+.page-loading-overlay::-webkit-scrollbar { display: none; }
+html:has(#pageLoadingOverlay:not(.is-hidden)), body:has(#pageLoadingOverlay:not(.is-hidden)) { overflow-x: hidden !important; }
+.page-loading-overlay .bdsk { box-sizing: border-box; width: 100%; max-width: 520px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 20px) 16px 120px; overflow: hidden; }
+.page-loading-overlay .bdsk * { box-sizing: border-box; }
+.page-loading-overlay .skeleton-box { background: linear-gradient(90deg, rgba(100,116,139,.10) 25%, rgba(100,116,139,.18) 50%, rgba(100,116,139,.10) 75%); background-size: 240% 100%; animation: bdskSweep 1.5s ease-in-out infinite; box-shadow: none; }
+html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradient(90deg, rgba(148,163,184,.08) 25%, rgba(148,163,184,.16) 50%, rgba(148,163,184,.08) 75%); background-size: 240% 100%; }
+@keyframes bdskSweep { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+.bdsk-top { display: flex; align-items: center; gap: 12px; }
+.bdsk-logo { width: 44px; height: 44px; border-radius: 13px; flex: none; }
+.bdsk-titles { flex: 1; min-width: 0; display: grid; gap: 7px; }
+.bdsk-l1 { display: block; width: 52%; height: 15px; border-radius: 6px; }
+.bdsk-l2 { display: block; width: 34%; height: 10px; border-radius: 5px; }
+.bdsk-bell { width: 40px; height: 40px; border-radius: 50%; flex: none; }
+.bdsk-avatar { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.bdsk-search { height: 48px; border-radius: 999px; margin-top: 18px; }
+.bdsk-cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); justify-items: center; margin: 22px 0 24px; }
+.bdsk-cat { display: grid; justify-items: center; gap: 7px; }
+.bdsk-cico { width: 26px; height: 26px; border-radius: 8px; }
+.bdsk-clbl { width: 30px; height: 7px; border-radius: 4px; }
+.bdsk-hero { height: 186px; border-radius: 22px; }
+@media (min-width: 768px) { .bdsk-hero { height: 204px; } }
+.bdsk-sech { display: flex; align-items: center; justify-content: space-between; margin: 28px 0 16px; }
+.bdsk-t { width: 140px; height: 18px; border-radius: 6px; }
+.bdsk-a { width: 56px; height: 10px; border-radius: 5px; }
+.bdsk-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; width: 100%; }
+.bdsk-app { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+.bdsk-aico { width: 100%; max-width: 76px; aspect-ratio: 1 / 1; height: auto; border-radius: 18px; }
+.bdsk-al1 { display: block; width: 74%; height: 11px; border-radius: 6px; }
+.bdsk-al2 { display: block; width: 50%; height: 9px; border-radius: 5px; }
+.bdsk-list { display: grid; gap: 10px; width: 100%; }
+.bdsk-row { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+.bdsk-rico { width: 52px; height: 52px; border-radius: 14px; flex: none; }
+.bdsk-rtxt { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.bdsk-rtxt .bdsk-al1 { width: 60%; }
+.bdsk-rtxt .bdsk-al2 { width: 40%; }
+.bdsk-bottom { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); height: 64px; max-width: 520px; margin: 0 auto; box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center; padding: 0 8px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+.bdsk-bottom > span { width: 24px; height: 24px; border-radius: 8px; }
+/* Mute button inside the video banner: small, tucked into one corner */
+#heroVideoControls { bottom: 10px !important; right: 10px !important; }
+#heroVideoSoundBtn { width: 28px !important; height: 28px !important; }
+#heroVideoSoundBtn svg { width: 13px !important; height: 13px !important; }
 </style>
   <script>
     (function() {
@@ -1426,27 +1469,36 @@ header.bd-sh #bdSearchWrap { height: 0 !important; margin-top: 0 !important; pad
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
-  <!-- FULL PAGE INITIAL LOADING SKELETON -->
+  <!-- FULL PAGE INITIAL LOADING SKELETON (mirrors the real store layout) -->
   <div id="pageLoadingOverlay" class="page-loading-overlay" role="status" aria-live="polite" aria-label="পেজ লোড হচ্ছে">
-    <div class="page-loading-inner">
-      <div class="page-skeleton-top">
-        <div class="skeleton-box page-skel-logo"></div>
-        <div class="skeleton-box page-skel-search"><i class="skeleton-box"></i></div>
-        <div class="skeleton-box page-skel-avatar"></div>
+    <div class="bdsk">
+      <div class="bdsk-top">
+        <span class="skeleton-box bdsk-logo"></span>
+        <span class="bdsk-titles"><span class="skeleton-box bdsk-l1"></span><span class="skeleton-box bdsk-l2"></span></span>
+        <span class="skeleton-box bdsk-bell"></span>
+        <span class="skeleton-box bdsk-avatar"></span>
       </div>
-      <div class="page-skeleton-categories">
-        <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
+      <div class="skeleton-box bdsk-search"></div>
+      <div class="bdsk-cats">
+        <div class="bdsk-cat"><span class="skeleton-box bdsk-cico"></span><span class="skeleton-box bdsk-clbl"></span></div>
+        <div class="bdsk-cat"><span class="skeleton-box bdsk-cico"></span><span class="skeleton-box bdsk-clbl"></span></div>
+        <div class="bdsk-cat"><span class="skeleton-box bdsk-cico"></span><span class="skeleton-box bdsk-clbl"></span></div>
+        <div class="bdsk-cat"><span class="skeleton-box bdsk-cico"></span><span class="skeleton-box bdsk-clbl"></span></div>
+        <div class="bdsk-cat"><span class="skeleton-box bdsk-cico"></span><span class="skeleton-box bdsk-clbl"></span></div>
+        <div class="bdsk-cat"><span class="skeleton-box bdsk-cico"></span><span class="skeleton-box bdsk-clbl"></span></div>
       </div>
-      <div class="skeleton-box page-skel-hero"></div>
-      <div class="page-skeleton-heading"><span class="skeleton-box"></span><span class="skeleton-box"></span></div>
-      <div class="page-skeleton-list">
-        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
-        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
-        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
-        <div class="page-skeleton-card"><span class="skeleton-box page-skel-icon"></span><div class="page-skel-lines"><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span></div><span class="skeleton-box page-skel-action"></span></div>
+      <div class="skeleton-box bdsk-hero"></div>
+      <div class="bdsk-sech"><span class="skeleton-box bdsk-t"></span><span class="skeleton-box bdsk-a"></span></div>
+      <div class="bdsk-grid2">
+        <div class="bdsk-app"><span class="skeleton-box bdsk-aico"></span><span class="skeleton-box bdsk-al1"></span><span class="skeleton-box bdsk-al2"></span></div>
+        <div class="bdsk-app"><span class="skeleton-box bdsk-aico"></span><span class="skeleton-box bdsk-al1"></span><span class="skeleton-box bdsk-al2"></span></div>
+      </div>
+      <div class="bdsk-sech"><span class="skeleton-box bdsk-t"></span><span class="skeleton-box bdsk-a"></span></div>
+      <div class="bdsk-list">
+        <div class="bdsk-row"><span class="skeleton-box bdsk-rico"></span><div class="bdsk-rtxt"><span class="skeleton-box bdsk-al1"></span><span class="skeleton-box bdsk-al2"></span></div></div>
       </div>
     </div>
-    <div class="page-skeleton-bottom">
+    <div class="bdsk-bottom">
       <span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span><span class="skeleton-box"></span>
     </div>
   </div>
@@ -3166,7 +3218,7 @@ header.bd-sh #bdSearchWrap { height: 0 !important; margin-top: 0 !important; pad
       document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden');
       document.getElementById('loadingState')?.classList.add('hidden');
       window.bdShowNetFail();
-    }, 4000);
+    }, 3000);
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
