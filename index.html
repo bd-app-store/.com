@@ -1349,6 +1349,23 @@ html #view-store .bd-pop.bd-pop { background: var(--surface); border: 1px solid 
 }
 @media (max-width: 340px) { #heroCarouselWrapper.hero-fixed-frame { min-height: 244px; } }
 
+
+/* ---------- Hero banner: compact size, side entrance, minimal controls ---------- */
+#heroCarouselWrapper.hero-fixed-frame { box-sizing: border-box !important; aspect-ratio: auto !important; height: 158px !important; min-height: 0 !important; max-height: none !important; padding: 14px 16px 12px !important; }
+@media (min-width: 768px) { #heroCarouselWrapper.hero-fixed-frame { height: 176px !important; max-height: none !important; } }
+#heroCarouselWrapper .hero-slide-stage { min-height: 0 !important; flex: 1; }
+#heroCarouselWrapper #heroSlidePrevBtn, #heroCarouselWrapper #heroSlideNextBtn, #heroCarouselWrapper #heroSlideCounter,
+#heroCarouselWrapper button[aria-label="ব্যানার বন্ধ করুন"] { display: none !important; }
+#heroCarouselWrapper .hero-cta-row { padding-top: 4px; }
+#heroCarouselWrapper #heroSlideTitle { font-size: 17px; }
+#heroCarouselWrapper #heroSlideDesc { font-size: 12px; }
+.hero-slide-anim { animation: bdHeroFromRight .5s cubic-bezier(.2,.8,.2,1) both; }
+.hero-slide-anim[data-dir="prev"] { animation-name: bdHeroFromLeft; }
+@keyframes bdHeroFromRight { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes bdHeroFromLeft { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: translateX(0); } }
+.page-skel-hero { aspect-ratio: auto !important; height: 158px !important; min-height: 0 !important; }
+@media (min-width: 768px) { .page-skel-hero { height: 176px !important; } }
+@media (prefers-reduced-motion: reduce) { .hero-slide-anim { animation: none !important; } }
 </style>
   <script>
     (function() {
@@ -4236,6 +4253,11 @@ html #view-store .bd-pop.bd-pop { background: var(--surface); border: 1px solid 
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', !_heroAdmin);
       });
+      const _prevHero = window.__heroLastIdx;
+      const _n = slides.length;
+      const _forward = _prevHero == null || (heroSlideIndex > _prevHero && !(_prevHero === _n - 1 && heroSlideIndex === 0)) || (_prevHero === 0 && heroSlideIndex === _n - 1);
+      window.__heroLastIdx = heroSlideIndex;
+      track.dataset.dir = _forward ? 'next' : 'prev';
       track.classList.remove('hero-slide-anim'); void track.offsetWidth; track.classList.add('hero-slide-anim');
       const dots = document.getElementById('heroSlideDots');
       if (dots) {
