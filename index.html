@@ -2812,7 +2812,7 @@ html #view-store .bd-pop.bd-pop { background: var(--surface); border: 1px solid 
         notice.innerHTML = '<strong>ডেটা লোড হতে সমস্যা হচ্ছে।</strong><br>ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। সমস্যা থাকলে Firebase সংযোগ বা ব্রাউজারের Console পরীক্ষা করতে হবে। <button type="button" onclick="location.reload()" class="underline font-bold ml-1">আবার লোড করুন</button>';
         document.querySelector('main')?.prepend(notice);
       }
-    }, 18000);
+    }, 4000);
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -7374,7 +7374,8 @@ html #view-store .bd-pop.bd-pop { background: var(--surface); border: 1px solid 
     onSnapshot(collection(db, 'apps'), (snap) => {
       window.__bdAppBootResolved = true;
       document.getElementById('loadingState')?.classList.add('hidden');
-      document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden');
+      // Skeleton stays for a fixed 2 seconds, then the page is shown
+      setTimeout(() => document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden'), 2000);
       allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderStore(true); renderHeroSlide(heroSlideIndex);
       if (activeTab === 'saved') renderSaved(); if (activeTab === 'admin') renderAdminDashboard();
