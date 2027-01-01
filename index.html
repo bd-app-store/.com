@@ -2801,17 +2801,184 @@ html #view-store .bd-pop.bd-pop { background: var(--surface); border: 1px solid 
     // Startup watchdog: prevent an endless skeleton if a remote module or Firebase
     // request fails before the app's realtime listener can complete.
     window.__bdAppBootResolved = false;
+    window.__bdLastError = '';
+    window.bdShowNetFail = function () {
+      if (document.getElementById('bdBootFallbackNotice')) return;
+      if (!document.getElementById('bdNetFailStyle')) {
+        const st = document.createElement('style');
+        st.id = 'bdNetFailStyle';
+        st.textContent = `
+          @property --bdnf-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+          #bdBootFallbackNotice { --nf-warn: #B45309; --nf-warn-tint: rgba(180,83,9,.10); --nf-ok: #15803D; --nf-bad: #B91C1C; --nf-ink-soft: #475569; }
+          html:not(.light) #bdBootFallbackNotice { --nf-warn: #FBBF24; --nf-warn-tint: rgba(251,191,36,.12); --nf-ok: #4ADE80; --nf-bad: #F87171; --nf-ink-soft: #94A3B8; }
+          body.bd-net-fail main > * { display: none !important; }
+          body.bd-net-fail #bdSearchWrap { display: none !important; }
+          body.bd-net-fail::before { content: ""; position: fixed; inset: 0; z-index: 29; background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); animation: bdNfFade .4s ease-out; }
+          #bdBootFallbackNotice { position: fixed; left: 50%; top: calc(50% + 20px); transform: translate(-50%, -50%); width: calc(100% - 40px); max-width: 360px; max-height: calc(100dvh - 240px); overflow-y: auto; z-index: 30; padding: 26px 20px 20px; background: var(--surface); color: var(--ink); border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(15,23,42,.45), 0 0 0 1px var(--border); font-family: 'Hind Siliguri', Inter, sans-serif; text-align: center; animation: bdNfIn .45s cubic-bezier(.2,.8,.2,1); scrollbar-width: none; }
+          #bdBootFallbackNotice::-webkit-scrollbar { display: none; }
+          #bdBootFallbackNotice, #bdBootFallbackNotice * { box-sizing: border-box; }
+          #bdBootFallbackNotice::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--bdnf-a), transparent 0deg, color-mix(in srgb, var(--accent-fill) 70%, transparent) 60deg, transparent 130deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; animation: bdNfSpin 6s linear infinite; }
+          #bdBootFallbackNotice .bdnf-orb { position: relative; width: 72px; height: 72px; margin: 2px auto 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--nf-warn-tint); color: var(--nf-warn); }
+          #bdBootFallbackNotice .bdnf-orb::before, #bdBootFallbackNotice .bdnf-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--nf-warn) 35%, transparent); animation: bdNfRipple 2.6s ease-out infinite; }
+          #bdBootFallbackNotice .bdnf-orb::after { animation-delay: 1.3s; }
+          #bdBootFallbackNotice .bdnf-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; background: var(--nf-warn-tint); color: var(--nf-warn); font-size: 11.5px; font-weight: 700; margin-bottom: 12px; }
+          #bdBootFallbackNotice .bdnf-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: bdNfBlink 1.8s ease-in-out infinite; }
+          #bdBootFallbackNotice h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--ink); }
+          #bdBootFallbackNotice .bdnf-desc { margin: 0 auto 20px; max-width: 290px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+          #bdBootFallbackNotice .bdnf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+          #bdBootFallbackNotice .bdnf-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 14px 10px 13px; min-height: 132px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); min-width: 0; animation: bdNfUp .5s ease both; }
+          #bdBootFallbackNotice .bdnf-tile + .bdnf-tile { animation-delay: .08s; }
+          #bdBootFallbackNotice .bdnf-ico { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+          #bdBootFallbackNotice .bdnf-tk { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+          #bdBootFallbackNotice .bdnf-tv { font-size: 14px; font-weight: 700; color: var(--nf-bad); }
+          #bdBootFallbackNotice .bdnf-tv.is-ok { color: var(--nf-ok); }
+          #bdBootFallbackNotice .bdnf-foot-tile { margin-top: auto; padding-top: 10px; }
+          #bdBootFallbackNotice .bdnf-sub { font-size: 11px; line-height: 1.45; color: var(--nf-ink-soft); }
+          #bdBootFallbackNotice .bdnf-link { padding: 7px 14px; border: 1px solid var(--accent-fill); border-radius: 999px; background: var(--accent-fill); color: #FFFFFF; font: 700 12px 'Hind Siliguri', Inter, sans-serif; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+          #bdBootFallbackNotice .bdnf-link:hover { opacity: .92; }
+          #bdBootFallbackNotice .bdnf-link:active { transform: scale(.96); }
+          #bdBootFallbackNotice .bdnf-hint { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; line-height: 1.55; color: var(--muted); text-align: left; }
+          #bdBootFallbackNotice.bdnf-hinted .bdnf-hint { display: block; }
+          #bdBootFallbackNotice .bdnf-count { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 8px; font-size: 12px; color: var(--muted); }
+          #bdBootFallbackNotice .bdnf-count b { color: var(--ink); font-weight: 700; }
+          #bdBootFallbackNotice .bdnf-bar { height: 3px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin-bottom: 16px; }
+          #bdBootFallbackNotice .bdnf-bar i { display: block; height: 100%; width: 100%; background: var(--accent-fill); transform-origin: left; }
+          #bdBootFallbackNotice .bdnf-retry { width: 100%; padding: 14px; border: 0; border-radius: 14px; background: var(--accent-fill); color: #FFFFFF; font: 700 14.5px 'Hind Siliguri', Inter, sans-serif; cursor: pointer; box-shadow: 0 10px 20px -14px rgba(37,99,235,.7); transition: transform .15s ease, opacity .15s ease; }
+          #bdBootFallbackNotice .bdnf-retry:hover { opacity: .94; }
+          #bdBootFallbackNotice .bdnf-retry:active { transform: scale(.98); }
+          #bdBootFallbackNotice .bdnf-foot { display: flex; justify-content: center; gap: 18px; margin-top: 12px; }
+          #bdBootFallbackNotice .bdnf-text { background: none; border: 0; padding: 4px 0; color: var(--muted); font: 600 12px 'Hind Siliguri', Inter, sans-serif; cursor: pointer; }
+          #bdBootFallbackNotice .bdnf-text:hover { color: var(--ink); }
+          #bdBootFallbackNotice .bdnf-text[hidden] { display: none; }
+          #bdBootFallbackNotice .bdnf-details { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font: 11.5px/1.6 'JetBrains Mono', monospace; color: var(--muted); word-break: break-all; text-align: left; }
+          #bdBootFallbackNotice.bdnf-open .bdnf-details { display: block; }
+          @keyframes bdNfIn { from { opacity: 0; transform: translate(-50%, -46%) scale(.97); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+          @keyframes bdNfUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+          @keyframes bdNfFade { from { opacity: 0; } to { opacity: 1; } }
+          @keyframes bdNfSpin { to { --bdnf-a: 360deg; } }
+          @keyframes bdNfRipple { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
+          @keyframes bdNfBlink { 50% { opacity: .35; } }
+          @media (prefers-reduced-motion: reduce) {
+            #bdBootFallbackNotice, #bdBootFallbackNotice *, #bdBootFallbackNotice::before, body.bd-net-fail::before { animation: none !important; }
+          }
+        `;
+        document.head.appendChild(st);
+      }
+      document.body.classList.add('bd-net-fail');
+
+      const wifiOff = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>';
+      const server = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>';
+      const wifi16 = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>';
+
+      const box = document.createElement('div');
+      box.id = 'bdBootFallbackNotice';
+      box.setAttribute('role', 'alert');
+      box.innerHTML =
+        '<div class="bdnf-orb" aria-hidden="true">' + wifiOff + '</div>' +
+        '<span class="bdnf-chip" id="bdnfChip">অফলাইন</span>' +
+        '<h3>অ্যাপের তালিকা লোড হচ্ছে না</h3>' +
+        '<p class="bdnf-desc">মোবাইল ডাটা বা ওয়াই-ফাই যাচাই করুন। সংযোগ ঠিক হলে তালিকা নিজে থেকেই আসবে।</p>' +
+        '<div class="bdnf-grid">' +
+          '<div class="bdnf-tile">' +
+            '<div class="bdnf-ico">' + wifi16 + '</div>' +
+            '<div class="bdnf-tk">ইন্টারনেট</div>' +
+            '<div class="bdnf-tv" id="bdnfNetState">সংযোগ নেই</div>' +
+            '<div class="bdnf-foot-tile"><button type="button" class="bdnf-link" id="bdnfNet">সংযোগ করুন</button></div>' +
+          '</div>' +
+          '<div class="bdnf-tile">' +
+            '<div class="bdnf-ico">' + server + '</div>' +
+            '<div class="bdnf-tk">অ্যাপ সার্ভার</div>' +
+            '<div class="bdnf-tv">সাড়া নেই</div>' +
+            '<div class="bdnf-foot-tile"><span class="bdnf-sub">সাময়িক সমস্যা হতে পারে</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bdnf-hint" id="bdnfHint">সেটিংস খোলা না গেলে ফোনের Settings → Network & internet থেকে মোবাইল ডাটা বা ওয়াই-ফাই চালু করুন।</div>' +
+        '<div class="bdnf-count"><span id="bdnfTimer"></span><b id="bdnfLeft"></b></div>' +
+        '<div class="bdnf-bar"><i id="bdnfBar"></i></div>' +
+        '<button type="button" class="bdnf-retry" id="bdnfRetry">আবার চেষ্টা করুন</button>' +
+        '<div class="bdnf-foot"><button type="button" class="bdnf-text" id="bdnfStop">স্বয়ংক্রিয় চেষ্টা থামান</button>' +
+        '<button type="button" class="bdnf-text" id="bdnfMore">তথ্য</button></div>' +
+        '<div class="bdnf-details" id="bdnfDetails"></div>';
+      document.body.appendChild(box);
+
+      const $ = (id) => document.getElementById(id);
+      const setNet = () => {
+        const on = navigator.onLine;
+        const v = $('bdnfNetState');
+        v.textContent = on ? 'ঠিক আছে' : 'সংযোগ নেই';
+        v.className = 'bdnf-tv' + (on ? ' is-ok' : '');
+        $('bdnfChip').textContent = on ? 'সার্ভার সমস্যা' : 'অফলাইন';
+      };
+      setNet();
+
+      // Opens the phone's network & data settings (Chrome on Android).
+      // Shows a short written hint if the page is still visible afterwards.
+      const openDataSettings = () => {
+        if (/Android/i.test(navigator.userAgent || '')) {
+          window.location.href = 'intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end';
+          setTimeout(() => {
+            if (document.visibilityState === 'visible') box.classList.add('bdnf-hinted');
+          }, 900);
+        } else {
+          box.classList.add('bdnf-hinted');
+        }
+      };
+      $('bdnfNet').onclick = openDataSettings;
+
+      const TOTAL = 10;
+      let left = TOTAL;
+      let timer = null;
+      const bar = $('bdnfBar');
+      bar.style.transition = 'transform ' + TOTAL + 's linear';
+      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transform = 'scaleX(0)'; }));
+      const showLeft = () => { $('bdnfLeft').textContent = left + ' সেকেন্ড'; };
+      $('bdnfTimer').textContent = 'স্বয়ংক্রিয়ভাবে আবার চেষ্টা';
+      showLeft();
+      const tick = () => {
+        left--;
+        if (left <= 0) { clearInterval(timer); location.reload(); return; }
+        showLeft();
+      };
+      const stopAuto = () => {
+        clearInterval(timer);
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(1)';
+        $('bdnfTimer').textContent = 'স্বয়ংক্রিয় চেষ্টা বন্ধ';
+        $('bdnfLeft').textContent = '';
+        $('bdnfStop').hidden = true;
+      };
+      const onOnline = () => { setNet(); setTimeout(() => location.reload(), 800); };
+      const onOffline = () => setNet();
+
+      $('bdnfRetry').onclick = () => location.reload();
+      $('bdnfStop').onclick = stopAuto;
+      $('bdnfMore').onclick = () => {
+        box.classList.toggle('bdnf-open');
+        const open = box.classList.contains('bdnf-open');
+        $('bdnfDetails').textContent = 'ত্রুটি: ' + (window.__bdLastError || 'পাওয়া যায়নি') + '\nসময়: ' + new Date().toLocaleTimeString('bn-BD');
+        $('bdnfMore').textContent = open ? 'তথ্য লুকান' : 'তথ্য';
+      };
+      window.addEventListener('online', onOnline);
+      window.addEventListener('offline', onOffline);
+      window.__bdNetFailCleanup = () => {
+        clearInterval(timer);
+        window.removeEventListener('online', onOnline);
+        window.removeEventListener('offline', onOffline);
+      };
+      timer = setInterval(tick, 1000);
+    };
+
+    window.bdClearNetFail = function () {
+      if (window.__bdNetFailCleanup) window.__bdNetFailCleanup();
+      document.getElementById('bdBootFallbackNotice')?.remove();
+      document.body.classList.remove('bd-net-fail');
+    };
+
     window.setTimeout(() => {
       if (window.__bdAppBootResolved) return;
       document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden');
       document.getElementById('loadingState')?.classList.add('hidden');
-      if (!document.getElementById('bdBootFallbackNotice')) {
-        const notice = document.createElement('div');
-        notice.id = 'bdBootFallbackNotice';
-        notice.className = 'max-w-lg mx-auto mx-4 my-3 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 p-3 text-xs';
-        notice.innerHTML = '<strong>ডেটা লোড হতে সমস্যা হচ্ছে।</strong><br>ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। সমস্যা থাকলে Firebase সংযোগ বা ব্রাউজারের Console পরীক্ষা করতে হবে। <button type="button" onclick="location.reload()" class="underline font-bold ml-1">আবার লোড করুন</button>';
-        document.querySelector('main')?.prepend(notice);
-      }
+      window.bdShowNetFail();
     }, 4000);
   </script>
   <script type="module">
@@ -7376,6 +7543,8 @@ html #view-store .bd-pop.bd-pop { background: var(--surface); border: 1px solid 
       document.getElementById('loadingState')?.classList.add('hidden');
       // Skeleton stays for a fixed 2 seconds, then the page is shown
       setTimeout(() => document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden'), 2000);
+      // Data arrived after the startup watchdog showed a warning: remove the stale warning
+      window.bdClearNetFail && window.bdClearNetFail();
       allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderStore(true); renderHeroSlide(heroSlideIndex);
       if (activeTab === 'saved') renderSaved(); if (activeTab === 'admin') renderAdminDashboard();
@@ -7388,7 +7557,7 @@ html #view-store .bd-pop.bd-pop { background: var(--surface); border: 1px solid 
           setTimeout(() => window.openAppModal(deepAppId, true), 180);
         }
       }
-    }, (err) => { window.__bdAppBootResolved = true; console.error('Apps listener error:', err); document.getElementById('loadingState')?.classList.add('hidden'); document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden'); showToast('অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); });
+    }, (err) => { window.__bdAppBootResolved = true; console.error('Apps listener error:', err); window.__bdLastError = (err && (err.code || err.message)) || 'unknown'; window.bdShowNetFail && window.bdShowNetFail(); document.getElementById('loadingState')?.classList.add('hidden'); document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden'); showToast('অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); });
 
     // ==================== FULL PAGE BN <-> EN TRANSLATOR ====================
     const I18N_MAP = {
