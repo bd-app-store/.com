@@ -47,6 +47,12 @@
     ]
   }
   </script>
+  <!-- কঙ্কালের সাথে সাথেই Firebase লোড শুরু -->
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1433,6 +1439,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     (function() {
       var t = null;
       try { t = localStorage.getItem('bd_theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       if (t !== 'dark') {
         document.documentElement.classList.add('light');
         document.documentElement.classList.remove('dark');
@@ -2171,7 +2178,8 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
             <svg class="w-4 h-4 text-slate-400 ml-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input type="text" id="adminSearchInput" oninput="renderAdminDashboard()" placeholder="আপলোড করা অ্যাপ খুঁজুন..." class="w-full bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none py-1">
           </div>
-          <div id="adminAppsList" class="space-y-2.5"></div>
+          <div id="adminSourceTabs" class="grid grid-cols-3 gap-2"></div>
+<div id="adminAppsList" class="space-y-2.5"></div>
           <p id="adminEmptyMsg" class="hidden text-xs text-slate-400 text-center py-8 glass-card rounded-2xl">কোনো অ্যাপ পাওয়া যায়নি।</p>
         </div>
 
@@ -4765,7 +4773,30 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       }).join('');
     }
 
+    var mySubDocs = null, adminSource = 'all';
+    function renderMyHistory() {
+      const el = document.getElementById('mySubmissionsList');
+      if (!mySubDocs.length) { el.innerHTML = '<div class="pb-empty">এখনো কোনো অ্যাপ জমা দেওয়া হয়নি</div>'; return; }
+      const E = (v) => escapeHTML(String(v ?? ''));
+      const day = (t) => t?.toDate ? t.toDate().toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+      const LOOK = { pending: ['যাচাই চলছে', '#f59e0b'], approved: ['অনুমোদিত', '#10b981'], rejected: ['বাতিল', '#f43f5e'], removed: ['ডিলিট করা হয়েছে', '#ef4444'] };
+      const count = (k) => mySubDocs.filter(d => (d.status || 'pending') === k).length;
+      const summary = Object.entries(LOOK).map(([k, [label, color]]) => `<div class="rounded-xl border border-white/10 py-2 text-center"><b style="color:${color}">${count(k).toLocaleString('bn-BD')}</b><div class="text-[10px] text-slate-400">${label}</div></div>`).join('');
+      const cards = [...mySubDocs].sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).map(d => {
+        const [label, color] = LOOK[d.status] || LOOK.pending;
+        const row = (k, v) => v ? `<div class="flex justify-between gap-3"><span class="text-slate-400">${k}</span><span class="text-right">${E(v)}</span></div>` : '';
+        const reason = d.status === 'removed' ? d.removedReason : d.status === 'rejected' ? d.rejectedReason : '';
+        return `<div class="rounded-2xl border border-white/10 p-3 space-y-2 text-xs" style="border-left:4px solid ${color}">
+          <div class="flex items-center justify-between gap-2"><p class="font-bold text-sm truncate">${E(d.name)}</p><span class="shrink-0 font-bold" style="color:${color}">${label}</span></div>
+          ${row('ক্যাটাগরি', d.category)}${row('ভার্সন', d.version)}${row('জমা দিয়েছেন', day(d.createdAt))}${row('অনুমোদন', day(d.approvedAt))}${row('বাতিল', day(d.rejectedAt))}${row('ডিলিট', day(d.removedAt))}
+          ${reason ? `<div class="rounded-xl p-2" style="background:${color}1a"><b style="color:${color}">অ্যাডমিনের কারণ</b><p class="whitespace-pre-wrap">${E(reason)}</p></div>` : ''}
+        </div>`;
+      }).join('');
+      el.innerHTML = `<div class="space-y-2.5"><div class="grid grid-cols-4 gap-1.5">${summary}</div>${cards}</div>`;
+    }
+
     function renderMySubmissions() {
+      if (mySubDocs) return renderMyHistory();
       const el = document.getElementById('mySubmissionsList');
       if (!mySubmissions.length) { el.innerHTML = '<div class="pb-empty">এখনো কোনো অ্যাপ জমা দেওয়া হয়নি</div>'; return; }
       el.innerHTML = mySubmissions.map(s => {
@@ -4886,10 +4917,15 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
         : pendingSubmissions.map(s => `<div class="bg-slate-900/60 border border-white/10 rounded-2xl p-3.5 space-y-3"><div class="flex items-start gap-3"><img data-appicon src="${escapeHTML(normalizeImageUrl(s.icon || '') || FALLBACK_ICON)}" class="w-12 h-12 rounded-xl object-cover shrink-0" alt=""><div class="min-w-0 flex-1"><p class="font-bold text-sm text-white truncate">${escapeHTML(s.name)}</p><p class="text-[11px] text-emerald-400 font-semibold">৳${escapeHTML(s.amount || 2000)} • ${escapeHTML(s.payMethod)} • TrxID: <span class="font-mono">${escapeHTML(s.trxId)}</span></p><p class="text-[10px] text-slate-400 truncate mt-0.5">Dev: ${escapeHTML(s.devName || '-')} • Sender: <span class="font-mono">${escapeHTML(s.sender || '-')}</span> • Mode: ${escapeHTML(s.mode || 'self')}</p>${s.downloadUrl ? `<a href="${escapeHTML(sanitizeHttpUrl(s.downloadUrl))}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[10px] text-blue-400 underline">APK লিংক যাচাই করুন ↗</a>` : ''}</div></div><div class="grid grid-cols-2 gap-2"><button type="button" onclick="approveSubmission('${encodeAttr(s.id)}')" class="py-2 rounded-xl bg-emerald-600 text-white font-bold">অনুমোদন করুন</button><button type="button" onclick="rejectSubmission('${encodeAttr(s.id)}')" class="py-2 rounded-xl bg-red-500/20 text-red-400 font-bold">বাতিল</button></div></div>`).join('');
 
       const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
-      const filteredApps = allApps.filter(a => !q || (a.name || '').toLowerCase().includes(q) || (a.category || '').toLowerCase().includes(q));
+      const isPublic = (a) => !!a.sourceSubmissionId;
+      const inSource = (a, k) => k === 'all' || (k === 'public') === isPublic(a);
+      document.getElementById('adminSourceTabs').innerHTML = [['all', 'সব'], ['admin', 'অ্যাডমিন আপলোড'], ['public', 'পাবলিক আপলোড']].map(([k, label]) => `<button type="button" onclick="setAdminSource('${k}')" class="rounded-xl border py-2 text-xs font-semibold ${adminSource === k ? 'bg-blue-600 text-white border-blue-600' : 'border-white/15 text-slate-400'}">${label} (${allApps.filter(a => inSource(a, k)).length.toLocaleString('bn-BD')})</button>`).join('');
+      const filteredApps = allApps.filter(a => inSource(a, adminSource)).filter(a => !q || (a.name || '').toLowerCase().includes(q) || (a.category || '').toLowerCase().includes(q));
       document.getElementById('adminEmptyMsg').classList.toggle('hidden', filteredApps.length > 0);
       document.getElementById('adminAppsList').innerHTML = filteredApps.map(a => `<div class="glass-card rounded-2xl p-3 flex items-center gap-3"><img data-appicon src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" class="w-12 h-12 rounded-xl object-cover shrink-0" alt=""><div class="flex-1 min-w-0"><h4 class="text-sm font-bold truncate">${escapeHTML(a.name)}</h4><p class="text-[11px] text-slate-400">${escapeHTML(a.category)} • ${escapeHTML(a.version)} • ${formatNumber(a.downloads || 0)} DL</p></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="editApp('${encodeAttr(a.id)}')" class="p-2 rounded-xl bg-blue-500/15 text-blue-400 text-xs font-bold">✎</button><button type="button" onclick="askDelete('${encodeAttr(a.id)}')" class="p-2 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold">🗑</button></div></div>`).join('');
     }
+
+    window.setAdminSource = (k) => { adminSource = k; renderAdminDashboard(); };
 
     // ==================== REVIEWS ====================
     function formatReviewDate(ts) { if (!ts) return 'এইমাত্র'; try { return (ts.toDate ? ts.toDate() : new Date(ts)).toLocaleDateString('bn-BD', { year: 'numeric', month: 'short', day: 'numeric' }); } catch { return 'সম্প্রতি'; } }
@@ -6199,15 +6235,31 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       }
     };
 
+    function askReason(title) {
+      return new Promise((resolve) => {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.75)';
+        wrap.innerHTML = '<div style="background:#fff;color:#111827;border-radius:16px;padding:18px;width:100%;max-width:340px"><b></b><textarea rows="3" maxlength="500" placeholder="কারণ লিখুন" style="width:100%;margin:12px 0;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827"></textarea><div style="display:flex;gap:10px"><button type="button" style="flex:1;padding:10px;border-radius:10px;background:#e2e8f0">ফিরে যান</button><button type="button" style="flex:1;padding:10px;border-radius:10px;background:#dc2626;color:#fff">নিশ্চিত</button></div></div>';
+        wrap.querySelector('b').textContent = title;
+        const box = wrap.querySelector('textarea');
+        const [back, ok] = wrap.querySelectorAll('button');
+        back.onclick = () => { wrap.remove(); resolve(null); };
+        ok.onclick = () => { const v = box.value.trim(); if (!v) return box.focus(); wrap.remove(); resolve(v); };
+        document.body.append(wrap);
+      });
+    }
+
     window.rejectSubmission = async (encId) => {
       if (!isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন রিকোয়েস্ট বাতিল করতে পারবেন', 'error');
+      const reason = await askReason('বাতিলের কারণ');
+      if (!reason) return;
       try {
         const submissionRef = doc(db, 'app_submissions', decodeURIComponent(encId));
         await runTransaction(db, async (tx) => {
           const snap = await tx.get(submissionRef);
           if (!snap.exists()) throw new Error('SUBMISSION_NOT_FOUND');
           if (snap.data().status !== 'pending') throw new Error('NOT_PENDING');
-          tx.update(submissionRef, { status: 'rejected', rejectedAt: serverTimestamp() });
+          tx.update(submissionRef, { status: 'rejected', rejectedReason: reason, rejectedAt: serverTimestamp() });
         });
         showToast('রিকোয়েস্ট বাতিল করা হয়েছে', 'info');
       } catch (err) {
@@ -6974,8 +7026,10 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     onAuthStateChanged(auth, (user) => {
       if (removalUnsub) { removalUnsub(); removalUnsub = null; }
       document.querySelectorAll('[id^="bd_removed_seen_"]').forEach(el => el.remove());
+      mySubDocs = null; renderMySubmissions();
       if (!user) return;
       removalUnsub = onSnapshot(query(collection(db, 'app_submissions'), where('ownerUid', '==', user.uid)), (snap) => {
+        mySubDocs = snap.docs.map(d => d.data()); renderMySubmissions();
         snap.docs.forEach(d => { const data = d.data(); if (data.status === 'removed') showRemovalNotice(d.id, data); });
       }, (err) => console.warn('Removal notice:', err));
     });
@@ -7373,7 +7427,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     // ==================== BOOTSTRAP & REALTIME ====================
     initHistoryGuard();
     const savedTheme = localStorage.getItem('bd_theme');
-    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     renderCategoryChips();
     renderHeroSlide(0);
     initHeroSwipe();
@@ -7515,7 +7569,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
         </button>
         <h3>কুইক কন্ট্রোল</h3>
         <div class="st-tiles">${tile('dark', 'moon', 'ডার্ক মোড', 'রাতে আরামদায়ক', dark)}${tile('push', 'bell', 'নোটিফিকেশন', state(stPushOn()), stPushOn())}${tile('dataSaver', 'zap', 'ডাটা সেভার', state(userPrefs.dataSaver), !!userPrefs.dataSaver)}${tile('autoUpdate', 'sync', 'অটো আপডেট', state(userPrefs.autoUpdate), !!userPrefs.autoUpdate)}</div>
-        ${stCard(stRow('page:theme', 'sun', 'থিম ও রং', 'মোড, অ্যাকসেন্ট রং, AMOLED', `<em class="st-v">${{ light: 'লাইট', dark: 'ডার্ক', system: 'সিস্টেম' }[stThemeMode()]}</em>`)
+        ${stCard(stRow('page:theme', 'sun', 'থিম ও রং', 'মোড, অ্যাকসেন্ট রং, AMOLED', `<em class="st-v">${{ light: 'লাইট', dark: 'ডার্ক', system: document.documentElement.classList.contains('light') ? 'লাইট' : 'ডার্ক' }[stThemeMode()]}</em>`)
           + stRow('page:layout', 'grid', 'হোম স্ক্রিন লেআউট', 'কার্ডের ঘনত্ব ও সেকশন')
           + stRow('page:sort', 'sort', 'সাজানো ও ফিল্টার', 'জনপ্রিয়, রেটিং, নতুন, সাইজ')
           + stRow('page:lang', 'globe', 'ভাষা ও অঞ্চল', 'বাংলা বা English', `<em class="st-v">${currentLang === 'en' ? 'English' : 'বাংলা'}</em>`), 'ব্যক্তিগতকরণ')}
@@ -7624,7 +7678,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     const TH_ICONS = { light: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5', dark: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z', system: 'M7 3h10v18H7zM11 18h2' };
     function thPage() {
       const mode = stThemeMode(), hue = userPrefs.hue ?? 65, fz = userPrefs.fontScale || 100;
-      const seg = [['light', 'লাইট'], ['dark', 'ডার্ক'], ['system', 'সিস্টেম']].map(([v, l]) => `<button type="button" class="${v === mode && !userPrefs.sunAuto ? 'a' : ''}" data-act="set:theme:${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${TH_ICONS[v]}"/></svg>${l}</button>`).join('');
+      const seg = [['light', 'লাইট'], ['dark', 'ডার্ক']].map(([v, l]) => `<button type="button" class="${v === (document.documentElement.classList.contains('light') ? 'light' : 'dark') && !userPrefs.sunAuto ? 'a' : ''}" data-act="set:theme:${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${TH_ICONS[v]}"/></svg>${l}</button>`).join('');
       const dots = ST_ACCENTS.map((c, i) => `<button type="button" aria-label="রং ${i + 1}" style="--c:${c}" class="${userPrefs.hue == null && (userPrefs.accent || ST_ACCENTS[0]) === c ? 'a' : ''}" data-act="set:accent:${i}"></button>`).join('');
       return stCard(`<div class="st-seg">${seg}</div>`, 'থিম মোড')
         + stCard(`<div class="st-dots">${dots}</div>`, 'অ্যাকসেন্ট রং')
@@ -7771,13 +7825,13 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       if (type === 'toggle') {
         if (key === 'sunAuto') { userPrefs.sunAuto = !userPrefs.sunAuto; if (userPrefs.sunAuto) thSun(); else applyTheme(userPrefs.themeMode === 'dark' ? 'dark' : 'light'); }
         else if (key === 'push') await window.toggleBDPushNotifications();
-        else if (key === 'dark') { userPrefs.sunAuto = false; userPrefs.themeMode = document.documentElement.classList.contains('light') ? 'dark' : 'light'; applyTheme(userPrefs.themeMode); }
+        else if (key === 'dark') { userPrefs.sunAuto = false; userPrefs.themeMode = document.documentElement.classList.contains('light') ? 'dark' : 'light'; userPrefs.themeSys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; applyTheme(userPrefs.themeMode); }
         else userPrefs[key] = !userPrefs[key];
         stSavePrefs(); stApplyPrefs();
         if (key === 'sound' || key === 'vibrate') stToastFeedback();
         if (key === 'dataSaver' || key === 'noAutoplay') { const v = document.getElementById('heroSlideVideo'); if (userPrefs.dataSaver || userPrefs.noAutoplay) v?.pause(); }
       } else if (type === 'set') {
-        if (key === 'theme') { userPrefs.sunAuto = false; userPrefs.themeMode = value; applyTheme(value === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : value); }
+        if (key === 'theme') { userPrefs.sunAuto = false; userPrefs.themeMode = value; userPrefs.themeSys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; applyTheme(value === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : value); }
         if (key === 'accent') { delete userPrefs.hue; if (value === '0') delete userPrefs.accent; else userPrefs.accent = ST_ACCENTS[value]; }
         if (key === 'sort') window.setStoreSort(value);
         if (key === 'lang') window.setAppLanguage(value);
@@ -7817,11 +7871,11 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
         return;
       } else if (type === 'threset') {
         ['accent', 'hue', 'fontScale', 'sunAuto', 'amoled'].forEach(k => delete userPrefs[k]);
-        userPrefs.themeMode = 'light'; stSavePrefs(); stApplyPrefs(); applyTheme('light');
+        userPrefs.themeMode = 'system'; stSavePrefs(); stApplyPrefs(); applyTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         showToast('থিম ডিফল্টে ফিরেছে', 'success');
       } else if (type === 'reset') {
         if (!(await askConfirm('সব সেটিংস ডিফল্টে ফিরিয়ে নেবেন?'))) return;
-        userPrefs = stDefaults(); stSavePrefs(); stApplyPrefs(); applyTheme('light'); applyLanguageToDOM('bn'); window.setStoreSort('downloads');
+        userPrefs = stDefaults(); stSavePrefs(); stApplyPrefs(); applyTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); applyLanguageToDOM('bn'); window.setStoreSort('downloads');
         showToast('সেটিংস রিসেট হয়েছে', 'success');
       }
       renderSettings();
@@ -7849,9 +7903,20 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       document.getElementById('stHelp').addEventListener('click', () => stGo('support'));
       const video = document.getElementById('heroSlideVideo');
       video?.addEventListener('play', () => { if (userPrefs.dataSaver || (userPrefs.noAutoplay && heroBannerManualMute)) video.pause(); });
-      matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => { if (userPrefs.themeMode === 'system') applyTheme(e.matches ? 'dark' : 'light'); });
+      // ফোনের মোড অনুযায়ী অটোমেটিক; হাতে বাছলে ফোনের মোড বদলানো পর্যন্ত থাকবে
+      const sysQuery = matchMedia('(prefers-color-scheme: dark)');
+      const sysMode = () => sysQuery.matches ? 'dark' : 'light';
+      const followSystem = () => { userPrefs.themeMode = 'system'; stSavePrefs(); applyTheme(sysMode()); };
+      const pinTheme = (mode) => { userPrefs.sunAuto = false; userPrefs.themeMode = mode; userPrefs.themeSys = sysMode(); stSavePrefs(); };
+      sysQuery.addEventListener?.('change', () => { if (!userPrefs.sunAuto) followSystem(); });
+      const baseSet = window.setThemeMode, baseToggle = window.toggleTheme;
+      window.setThemeMode = (mode) => { pinTheme(mode); baseSet(mode); };
+      window.toggleTheme = () => { baseToggle(); pinTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark'); };
+      if (!userPrefs.sunAuto) {
+        if (userPrefs.themeMode !== 'system' && userPrefs.themeSys === sysMode()) applyTheme(userPrefs.themeMode);
+        else followSystem();
+      }
       thSun();
-      if (userPrefs.themeMode === 'system') applyTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       stApplyPrefs();
       if (ST_SORTS[userPrefs.sort]) window.setStoreSort(userPrefs.sort);
     })();
