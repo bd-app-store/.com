@@ -2,7 +2,7 @@
 <html lang="bn" class="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
   <title>BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড</title>
@@ -1473,6 +1473,18 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 
 
 
+  <style id="bd-viewport-fix">
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+    body { min-height: 100vh; min-height: 100dvh; }
+    @supports (height: 100dvh) {
+      .pf-sheet { max-height: 80dvh; }
+      #modalPanel { max-height: 90dvh !important; }
+      #editProfilePanel, #uploadGuidePanel, #proSettingsPanel { height: 100dvh !important; max-height: 100dvh !important; }
+      #legalDocModal .max-h-\[85vh\] { max-height: 85dvh !important; }
+      #installLoginModal [style*="max-height:92vh"] { max-height: 92dvh !important; }
+    }
+  </style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -7046,7 +7058,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       wrap.id = key;
       wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.75)';
       const card = document.createElement('div');
-      card.style.cssText = 'background:#fff;color:#111827;border-radius:16px;padding:20px;max-width:340px;width:100%;max-height:80vh;overflow:auto';
+      card.style.cssText = 'background:#fff;color:#111827;border-radius:16px;padding:20px;max-width:340px;width:100%;max-height:80vh;max-height:80dvh;overflow:auto';
       const title = document.createElement('h3');
       title.style.cssText = 'font-weight:700;margin-bottom:8px';
       title.textContent = 'আপনার অ্যাপটি ডিলিট করা হয়েছে';
