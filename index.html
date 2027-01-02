@@ -1484,7 +1484,22 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       #legalDocModal .max-h-\[85vh\] { max-height: 85dvh !important; }
       #installLoginModal [style*="max-height:92vh"] { max-height: 92dvh !important; }
     }
-  </style>
+  
+/* login after logout */
+.st-btns button.go { background: var(--solid); border-color: var(--solid); color: #fff; }
+.lo-login { display: block; width: 100%; padding: 12px; border-radius: 12px; background: #1d4ed8; color: #fff; font-size: 13px; font-weight: 800; }
+.lo-close { display: block; width: 100%; padding: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+html body #installLoginModal { z-index: 96; }
+/* settings guest avatar */
+#proSettingsModal .st-who u { box-shadow: 0 0 0 4px rgba(255,255,255,.14), 0 8px 18px rgba(3,10,40,.4); }
+#proSettingsModal .st-who u svg.st-av { width: 100%; height: 100%; }
+/* upload plus: round border + animation */
+html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { width: 22px; height: 22px; padding: 3px; border: 2px solid var(--accent-ink); border-radius: 50%; color: var(--accent-ink); animation: navPlusPulse 2s ease-out infinite; }
+svg.nav-plus path { transform-origin: 12px 12px; animation: navPlusTurn 4s ease-in-out infinite; }
+@keyframes navPlusPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-ink) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+@keyframes navPlusTurn { 0%, 70% { transform: rotate(0); } 90%, 100% { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus, svg.nav-plus path { animation: none; } }
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
 
@@ -1966,7 +1981,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
           </button>
           <button type="button" onclick="openProfileSheet('legal')" class="pf-row">
             <span class="pf-ico c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-            <span class="pf-txt"><b>প্রাইভেসি ও শর্তাবলী</b><small>Privacy, DMCA, Terms</small></span>
+            <span class="pf-txt"><b>প্রাইভেসি ও শর্তাবলী</b><small>গোপনীয়তা, কপিরাইট, শর্তাবলী</small></span>
             <span class="pf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
       </div>
@@ -2327,7 +2342,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span>সেভ</span>
       </button>
       <button type="button" onclick="switchTab('submit')" data-tab="submit" aria-label="Publish" title="Publish" class="nav-btn flex items-center justify-center w-full h-full text-slate-400 transition">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>আপলোড</span>
+        <svg class="w-6 h-6 nav-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>আপলোড</span>
       </button>
       <button type="button" onclick="switchTab('profile')" data-tab="profile" aria-label="Profile" title="Profile" class="nav-btn flex items-center justify-center w-full h-full text-slate-400 transition">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>প্রোফাইল</span>
@@ -2537,16 +2552,20 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
         </svg>
       </div>
       <div class="space-y-1">
-        <h3 class="text-base font-extrabold">আপনি কি লগআউট করতে চান?</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।</p>
+        <h3 id="logoutTitle" class="text-base font-extrabold">আপনি কি লগআউট করতে চান?</h3>
+        <p id="logoutText" class="text-xs text-slate-400 leading-relaxed">লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।</p>
       </div>
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
+      <div id="logoutAskRow" class="grid grid-cols-2 gap-2.5 pt-1">
         <button type="button" onclick="closeLogoutConfirmModal()" class="py-2.5 rounded-xl bg-slate-800/80 text-slate-300 border border-white/10 text-xs font-bold active:scale-95 transition">
           না, বাতিল
         </button>
         <button type="button" onclick="confirmLogout()" class="py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-lg shadow-red-900/30 active:scale-95 transition">
           হ্যাঁ, লগআউট
         </button>
+      </div>
+      <div id="logoutDoneRow" class="hidden space-y-2 pt-1">
+        <button type="button" onclick="loginAfterLogout()" class="lo-login">সরাসরি লগইন করুন</button>
+        <button type="button" onclick="closeLogoutConfirmModal()" class="lo-close">বন্ধ করুন</button>
       </div>
     </div>
   </div>
@@ -6394,7 +6413,22 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     };
 
 
+    function setLogoutPopup(done) {
+      const en = currentLang === 'en';
+      document.getElementById('logoutAskRow').classList.toggle('hidden', done);
+      document.getElementById('logoutDoneRow').classList.toggle('hidden', !done);
+      document.getElementById('logoutTitle').textContent = done ? (en ? 'You are logged out' : 'লগআউট সম্পন্ন হয়েছে') : (en ? 'Do you want to log out?' : 'আপনি কি লগআউট করতে চান?');
+      document.getElementById('logoutText').textContent = done ? (en ? 'Log in again with one tap.' : 'আবার লগইন করতে নিচের বোতামে চাপুন।')
+        : (en ? 'Logging out will require signing in again for install permissions, reviews, and admin tools.' : 'লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।');
+      document.querySelector('.lo-login').textContent = en ? 'Log in now' : 'সরাসরি লগইন করুন';
+      document.querySelector('.lo-close').textContent = en ? 'Close' : 'বন্ধ করুন';
+    }
+    window.loginAfterLogout = () => {
+      window.closeLogoutConfirmModal(true);
+      window.openLoginScreen();
+    };
     window.openLogoutConfirmModal = () => {
+      setLogoutPopup(false);
       const m = document.getElementById('logoutConfirmModal');
       m.classList.remove('hidden'); m.classList.add('flex');
       syncBodyScrollLock();
@@ -6407,10 +6441,9 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       if (!fromPopState) cleanupModalHistoryEntry('logoutConfirmModal');
     };
     window.confirmLogout = async () => {
-      window.closeLogoutConfirmModal(true);
       await signOut(auth);
       if (activeTab === 'admin') window.switchTab('store');
-      showToast('লগআউট সম্পন্ন হয়েছে', 'info');
+      setLogoutPopup(true);
     };
 
     let pendingProfilePhotoDataUrl = null;
@@ -7121,7 +7154,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       document.getElementById('profileSheetTitle').textContent = titles[type];
       sheet.dataset.type = type;
       if (type === 'contact') body.innerHTML = link('href="https://wa.me/8801906684756" target="_blank" rel="noopener noreferrer"', 'WhatsApp — 01906684756') + link('href="mailto:sobuj.islam.ofc@gmail.com"', 'ইমেইল — sobuj.islam.ofc@gmail.com') + link('href="tel:01906684756"', 'সরাসরি কল — 01906684756');
-      if (type === 'legal') body.innerHTML = btn("openLegalDoc('privacy')", 'Privacy Policy') + btn("openLegalDoc('dmca')", 'DMCA') + btn("openLegalDoc('terms')", 'Terms');
+      if (type === 'legal') body.innerHTML = btn("openLegalDoc('privacy')", currentLang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি') + btn("openLegalDoc('dmca')", currentLang === 'en' ? 'DMCA' : 'কপিরাইট নীতি') + btn("openLegalDoc('terms')", currentLang === 'en' ? 'Terms' : 'ব্যবহারের শর্তাবলী');
       if (type === 'help') body.innerHTML = [
         ['অ্যাপ কীভাবে ডাউনলোড করব?', 'Google দিয়ে লগইন করে অ্যাপের পেজ থেকে ইনস্টল বাটনে চাপুন।'],
         ['ডাউনলোডের পর কী করব?', 'ডাউনলোড হওয়া APK ফাইলটি খুলে ইনস্টল করুন।'],
@@ -7202,7 +7235,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       const isEn = currentLang === 'en';
       const docs = {
         privacy: {
-          title: isEn ? 'Privacy Policy' : 'গোপনীয়তা নীতি (Privacy Policy)',
+          title: isEn ? 'Privacy Policy' : 'গোপনীয়তা নীতি',
           updated: isEn ? 'Last updated: December 2026' : 'সর্বশেষ আপডেট: ডিসেম্বর ২০২৬',
           ok: isEn ? 'OK' : 'ঠিক আছে',
           body: isEn ? `
@@ -7264,7 +7297,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
           `
         },
         dmca: {
-          title: isEn ? 'DMCA Copyright Notice' : 'DMCA কপিরাইট নোটিশ',
+          title: isEn ? 'DMCA Copyright Notice' : 'কপিরাইট নোটিশ',
           updated: isEn ? 'Last updated: December 2026' : 'সর্বশেষ আপডেট: ডিসেম্বর ২০২৬',
           ok: isEn ? 'OK' : 'ঠিক আছে',
           body: isEn ? `
@@ -7318,7 +7351,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
           `
         },
         terms: {
-          title: isEn ? 'Terms of Service' : 'ব্যবহারের শর্তাবলী (Terms of Service)',
+          title: isEn ? 'Terms of Service' : 'ব্যবহারের শর্তাবলী',
           updated: isEn ? 'Last updated: December 2026' : 'সর্বশেষ আপডেট: ডিসেম্বর ২০২৬',
           ok: isEn ? 'OK' : 'ঠিক আছে',
           body: isEn ? `
@@ -7606,9 +7639,25 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     const stCard = (html, title = '') => `${title ? `<h3>${title}</h3>` : ''}<section>${html}</section>`;
     const stLink = (href, title, desc) => `<a class="st-row" href="${href}" target="_blank" rel="noopener noreferrer"><span><b>${title}</b><small>${desc}</small></span><i class="st-ch">${stIcon('next')}</i></a>`;
 
+    const ST_GUEST_AVATAR = `<svg class="st-av" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="avBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#c3d0ee"/></linearGradient>
+        <linearGradient id="avBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6fd8"/><stop offset="1" stop-color="#1b2f86"/></linearGradient>
+        <radialGradient id="avHead" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#7f9bea"/><stop offset="1" stop-color="#27429f"/></radialGradient>
+        <clipPath id="avClip"><circle cx="32" cy="32" r="32"/></clipPath>
+      </defs>
+      <g clip-path="url(#avClip)">
+        <rect width="64" height="64" fill="url(#avBg)"/>
+        <path d="M8 66c0-15 10-24 24-24s24 9 24 24z" fill="url(#avBody)"/>
+        <path d="M24 43l8 9 8-9-3-2H27z" fill="#fff"/>
+        <path d="M27 34h10v8c-2 3-8 3-10 0z" fill="#3552b4"/>
+        <circle cx="32" cy="25" r="12.5" fill="url(#avHead)"/>
+      </g>
+    </svg>`;
+
     function stMain() {
       const name = currentUser ? (currentUser.displayName || currentUser.email?.split('@')[0] || 'User') : 'অতিথি ব্যবহারকারী';
-      const avatar = currentUser ? `<img src="${escapeHTML(getEffectiveUserPhoto(currentUser))}" alt="">` : escapeHTML(name.charAt(0));
+      const avatar = currentUser ? `<img src="${escapeHTML(getEffectiveUserPhoto(currentUser))}" alt="">` : ST_GUEST_AVATAR;
       const tile = (key, icon, title, sub, on) => `<button type="button" class="st-tile ${on ? 'on' : ''}" role="switch" aria-checked="${on}" data-act="toggle:${key}"><span><i>${stIcon(icon)}</i>${stSwitch(on)}</span><b>${title}</b><small>${sub}</small></button>`;
       const state = (on) => on ? 'চালু আছে' : 'বন্ধ আছে';
       const dark = !document.documentElement.classList.contains('light');
@@ -7631,12 +7680,12 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
         ${stCard(stRow('page:alerts', 'bell', 'অ্যালার্টের ধরন', 'নতুন অ্যাপ ও আপডেট')
           + stRow('page:sound', 'sound', 'সাউন্ড ও ভাইব্রেশন', 'অ্যাপের ভেতরের বার্তা')
           + stRow('page:dnd', 'moon', 'বিরক্ত করবেন না', 'নির্দিষ্ট সময়ে চুপ থাকবে'), 'নোটিফিকেশন')}
-        ${stCard(stRow('page:privacy', 'shield', 'প্রাইভেসি ও শর্তাবলী', 'Privacy, Terms, DMCA')
+        ${stCard(stRow('page:privacy', 'shield', 'প্রাইভেসি ও শর্তাবলী', currentLang === 'en' ? 'Privacy, Terms, DMCA' : 'গোপনীয়তা, শর্তাবলী, কপিরাইট')
           + stRow('install', 'phone', 'অ্যাপ ইনস্টল করুন', 'হোম স্ক্রিনে যোগ করুন')
           + stRow('page:support', 'chat', 'লাইভ সাপোর্ট', 'WhatsApp, ইমেইল, কল')
           + stRow('page:report', 'flag', 'মতামত ও রিপোর্ট', 'সমস্যা বা পরামর্শ জানান')
           + stRow('share', 'share', 'স্টোর শেয়ার করুন', 'বন্ধুদের আমন্ত্রণ জানান'), 'প্রাইভেসি ও সাপোর্ট')}
-        <div class="st-btns"><button type="button" data-act="reset">${stIcon('reset')}রিসেট</button><button type="button" id="settingsLogoutBtn" class="red ${currentUser ? '' : 'hidden'}" data-act="logout">${stIcon('out')}লগআউট</button></div>
+        <div class="st-btns"><button type="button" data-act="reset">${stIcon('reset')}রিসেট</button><button type="button" id="settingsLogoutBtn" class="red ${currentUser ? '' : 'hidden'}" data-act="logout">${stIcon('out')}লগআউট</button>${currentUser ? '' : '<button type="button" id="settingsLoginBtn" class="go" data-act="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>লগইন</button>'}</div>
         <p class="st-foot">BD App Store • v6.3</p>`;
     }
 
@@ -7721,7 +7770,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       sound: ['সাউন্ড ও ভাইব্রেশন', () => stCard(stToggle('sound', 'বার্তার সাউন্ড', '', !!userPrefs.sound) + stToggle('vibrate', 'ভাইব্রেশন', 'সমর্থিত ফোনে কাজ করবে', !!userPrefs.vibrate)) + `<p class="st-note">এটি শুধু অ্যাপের ভেতরের বার্তার জন্য। পুশ নোটিফিকেশনের শব্দ ফোনের সেটিংস থেকে ঠিক হয়।</p>`],
       dnd: ['বিরক্ত করবেন না', () => stCard(stToggle('dnd', 'বিরক্ত করবেন না', 'নতুন অ্যাপ ও আপডেটের বার্তা, সাউন্ড বন্ধ থাকবে', !!userPrefs.dnd)
         + `<label class="st-row"><span><b>শুরু</b></span><input type="time" data-time="dndFrom" value="${escapeHTML(userPrefs.dndFrom || '23:00')}"></label><label class="st-row"><span><b>শেষ</b></span><input type="time" data-time="dndTo" value="${escapeHTML(userPrefs.dndTo || '07:00')}"></label>`) + `<p class="st-note">ফোনের পুশ নোটিফিকেশন বন্ধ রাখতে ফোনের Do Not Disturb ব্যবহার করুন।</p>`],
-      privacy: ['প্রাইভেসি ও শর্তাবলী', () => stCard(stAction('legal:privacy', 'Privacy Policy') + stAction('legal:terms', 'Terms of Service') + stAction('legal:dmca', 'DMCA'))],
+      privacy: ['প্রাইভেসি ও শর্তাবলী', () => stCard(stAction('legal:privacy', currentLang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি') + stAction('legal:terms', currentLang === 'en' ? 'Terms of Service' : 'ব্যবহারের শর্তাবলী') + stAction('legal:dmca', currentLang === 'en' ? 'DMCA' : 'কপিরাইট নীতি'))],
       support: ['লাইভ সাপোর্ট', () => stCard(stLink('https://wa.me/8801906684756', 'WhatsApp', '01906684756') + stLink('mailto:sobuj.islam.ofc@gmail.com', 'ইমেইল', 'sobuj.islam.ofc@gmail.com') + stLink('tel:01906684756', 'সরাসরি কল', '01906684756'))],
       report: ['মতামত ও রিপোর্ট', () => rpPage()]
     };
@@ -7892,6 +7941,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       } else if (type === 'install') return window.openPwaInstallPopup();
       else if (type === 'share') await window.shareStore();
       else if (type === 'logout') return window.openLogoutConfirmModal();
+      else if (type === 'login') return window.openLoginScreen();
       else if (type === 'legal') return window.openLegalDoc(key);
       else if (type === 'sync') await window.syncInstalledAppsStatus(true);
       else if (type === 'clearCache') await window.clearAppCaches();
@@ -9125,7 +9175,9 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 (() => {
   const header = document.querySelector('body > header');
   const fit = () => { if (header && header.offsetHeight && !header.classList.contains('is-scrolled') && !document.body.classList.contains('tab-profile')) document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px'); };
-  if (window.ResizeObserver && header) new ResizeObserver(fit).observe(header);
+  let fitTimer = 0;
+  const fitLater = () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { if (header && !header.classList.contains('bd-s2')) fit(); }, 400); };
+  if (window.ResizeObserver && header) new ResizeObserver(fitLater).observe(header);
   fit();
 
   const form = document.getElementById('publicSubmitForm');
@@ -9166,9 +9218,22 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 </script>
 
   <style id="bd-header-stages">
-body > header .bd-appbar, #bdSearchWrap, #categoryChipsBar { max-height: 160px; transition: max-height .22s ease, opacity .18s ease; }
-body > header:not(.bd-s2) #categoryChipsBar { overflow: hidden !important; max-height: 0 !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; opacity: 0; pointer-events: none; }
-body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { overflow: hidden !important; max-height: 0 !important; min-height: 0 !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; opacity: 0; pointer-events: none; }
+body > header .bd-appbar, body > header #bdSearchWrap, body > header #categoryChipsBar {
+  --bd-ease: cubic-bezier(.4, 0, .2, 1);
+  max-height: 96px;
+  transition: max-height .34s var(--bd-ease), height .34s var(--bd-ease), margin .34s var(--bd-ease), padding .34s var(--bd-ease), border-width .34s var(--bd-ease), opacity .24s ease, transform .34s var(--bd-ease), visibility .34s;
+}
+/* keep the app bar until the header actually switches, so nothing moves twice */
+body > header.is-scrolled:not(.bd-s2) .bd-appbar { height: 48px; opacity: 1; visibility: visible; }
+/* icons stay visible in both states and glide up as the rows above collapse */
+/* scrolled: app bar and search slide up and fade */
+body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { overflow: hidden !important; height: 0 !important; max-height: 0 !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; opacity: 0; visibility: hidden; transform: translateY(-14px); pointer-events: none; }
+body > header.bd-s2 #categoryChipsBar { margin-top: 0; }
+body > header > div.max-w-lg { transition: padding .34s cubic-bezier(.4, 0, .2, 1); }
+body > header.bd-s2 > div.max-w-lg { padding-top: 6px !important; padding-bottom: 2px !important; }
+@media (prefers-reduced-motion: reduce) {
+  body > header .bd-appbar, body > header #bdSearchWrap, body > header #categoryChipsBar, body > header > div.max-w-lg { transition: none; }
+}
 </style>
 <script id="bd-header-scroll">
 (() => {
@@ -9177,7 +9242,7 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
   const store = document.getElementById('view-store');
   const main = document.querySelector('main');
   if (!header || !search || !store || !main) return;
-  let stage = 0, ticking = false, lockUntil = 0;
+  let stage = 0, ticking = false;
   const onStore = () => !store.classList.contains('hidden');
   const fit = () => {
     if (!onStore()) { main.style.paddingTop = ''; return; }
@@ -9185,17 +9250,15 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
   };
   const update = () => {
     ticking = false;
-    if (Date.now() < lockUntil) return;
     const y = window.scrollY;
-    // ০: অ্যাপবার+সার্চ, ১: শুধু সার্চ, ২: শুধু আইকন
-    let next = !onStore() || y < 40 ? 0 : y < 150 ? 1 : 2;
-    if (search.contains(document.activeElement) && next === 2) next = 1;
+    // Two states only. Separate on/off points stop the header from flickering
+    let next = stage;
+    if (!onStore() || y < 12) next = 0;
+    else if (y > 40 && !search.contains(document.activeElement)) next = 2;
     if (next === stage) return;
-    stage = next; lockUntil = Date.now() + 60;
-    header.classList.toggle('bd-s1', stage === 1);
+    stage = next;
     header.classList.toggle('bd-s2', stage === 2);
-    setTimeout(update, 80);
-    if (stage === 0) setTimeout(fit, 260);
+    if (stage === 0) setTimeout(fit, 380);
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', fit);
@@ -9208,6 +9271,13 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
   const meta = document.querySelector('meta[name="viewport"]');
   const original = meta ? meta.getAttribute('content') : '';
   let wasHidden = false, timer = 0;
+  // Re-measure the header only while it is fully expanded, so the content gap stays correct
+  const syncHeader = () => {
+    const h = document.querySelector('body > header');
+    if (!h || !h.offsetHeight || document.body.classList.contains('tab-profile')) return;
+    if (['is-scrolled', 'bd-s1', 'bd-s2'].some((c) => h.classList.contains(c))) return;
+    document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px');
+  };
   const refresh = () => {
     // Reset page zoom for a moment, then restore the original tag so pinch-zoom still works
     if (meta) meta.setAttribute('content', original + ', maximum-scale=1.0');
@@ -9217,6 +9287,7 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
       void document.body.offsetHeight; // force layout
       window.dispatchEvent(new Event('resize'));
       window.dispatchEvent(new Event('scroll'));
+      setTimeout(syncHeader, 350); // after the header transition has finished
     }, 250);
   };
   document.addEventListener('visibilitychange', () => {
