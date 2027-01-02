@@ -9125,9 +9125,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 (() => {
   const header = document.querySelector('body > header');
   const fit = () => { if (header && header.offsetHeight && !header.classList.contains('is-scrolled') && !document.body.classList.contains('tab-profile')) document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px'); };
-  let fitTimer = 0;
-  const fitLater = () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { if (header && !header.classList.contains('bd-s2')) fit(); }, 400); };
-  if (window.ResizeObserver && header) new ResizeObserver(fitLater).observe(header);
+  if (window.ResizeObserver && header) new ResizeObserver(fit).observe(header);
   fit();
 
   const form = document.getElementById('publicSubmitForm');
@@ -9168,22 +9166,9 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 </script>
 
   <style id="bd-header-stages">
-body > header .bd-appbar, body > header #bdSearchWrap, body > header #categoryChipsBar {
-  --bd-ease: cubic-bezier(.4, 0, .2, 1);
-  max-height: 96px;
-  transition: max-height .34s var(--bd-ease), height .34s var(--bd-ease), margin .34s var(--bd-ease), padding .34s var(--bd-ease), border-width .34s var(--bd-ease), opacity .24s ease, transform .34s var(--bd-ease), visibility .34s;
-}
-/* keep the app bar until the header actually switches, so nothing moves twice */
-body > header.is-scrolled:not(.bd-s2) .bd-appbar { height: 48px; opacity: 1; visibility: visible; }
-/* icons stay visible in both states and glide up as the rows above collapse */
-/* scrolled: app bar and search slide up and fade */
-body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { overflow: hidden !important; height: 0 !important; max-height: 0 !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; opacity: 0; visibility: hidden; transform: translateY(-14px); pointer-events: none; }
-body > header.bd-s2 #categoryChipsBar { margin-top: 0; }
-body > header > div.max-w-lg { transition: padding .34s cubic-bezier(.4, 0, .2, 1); }
-body > header.bd-s2 > div.max-w-lg { padding-top: 6px !important; padding-bottom: 2px !important; }
-@media (prefers-reduced-motion: reduce) {
-  body > header .bd-appbar, body > header #bdSearchWrap, body > header #categoryChipsBar, body > header > div.max-w-lg { transition: none; }
-}
+body > header .bd-appbar, #bdSearchWrap, #categoryChipsBar { max-height: 160px; transition: max-height .22s ease, opacity .18s ease; }
+body > header:not(.bd-s2) #categoryChipsBar { overflow: hidden !important; max-height: 0 !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; opacity: 0; pointer-events: none; }
+body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { overflow: hidden !important; max-height: 0 !important; min-height: 0 !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; opacity: 0; pointer-events: none; }
 </style>
 <script id="bd-header-scroll">
 (() => {
@@ -9192,7 +9177,7 @@ body > header.bd-s2 > div.max-w-lg { padding-top: 6px !important; padding-bottom
   const store = document.getElementById('view-store');
   const main = document.querySelector('main');
   if (!header || !search || !store || !main) return;
-  let stage = 0, ticking = false;
+  let stage = 0, ticking = false, lockUntil = 0;
   const onStore = () => !store.classList.contains('hidden');
   const fit = () => {
     if (!onStore()) { main.style.paddingTop = ''; return; }
@@ -9200,51 +9185,22 @@ body > header.bd-s2 > div.max-w-lg { padding-top: 6px !important; padding-bottom
   };
   const update = () => {
     ticking = false;
+    if (Date.now() < lockUntil) return;
     const y = window.scrollY;
-    // Two states only. Separate on/off points stop the header from flickering
-    let next = stage;
-    if (!onStore() || y < 12) next = 0;
-    else if (y > 40 && !search.contains(document.activeElement)) next = 2;
+    // ০: অ্যাপবার+সার্চ, ১: শুধু সার্চ, ২: শুধু আইকন
+    let next = !onStore() || y < 40 ? 0 : y < 150 ? 1 : 2;
+    if (search.contains(document.activeElement) && next === 2) next = 1;
     if (next === stage) return;
-    stage = next;
+    stage = next; lockUntil = Date.now() + 60;
+    header.classList.toggle('bd-s1', stage === 1);
     header.classList.toggle('bd-s2', stage === 2);
-    if (stage === 0) setTimeout(fit, 380);
+    setTimeout(update, 80);
+    if (stage === 0) setTimeout(fit, 260);
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', fit);
   new MutationObserver(() => { update(); setTimeout(fit, 260); }).observe(store, { attributes: true, attributeFilter: ['class'] });
   setTimeout(fit, 300);
-})();
-</script>
-<script id="bd-foreground-refresh">
-(() => {
-  const meta = document.querySelector('meta[name="viewport"]');
-  const original = meta ? meta.getAttribute('content') : '';
-  let wasHidden = false, timer = 0;
-  // Re-measure the header only while it is fully expanded, so the content gap stays correct
-  const syncHeader = () => {
-    const h = document.querySelector('body > header');
-    if (!h || !h.offsetHeight || document.body.classList.contains('tab-profile')) return;
-    if (['is-scrolled', 'bd-s1', 'bd-s2'].some((c) => h.classList.contains(c))) return;
-    document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px');
-  };
-  const refresh = () => {
-    // Reset page zoom for a moment, then restore the original tag so pinch-zoom still works
-    if (meta) meta.setAttribute('content', original + ', maximum-scale=1.0');
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (meta) meta.setAttribute('content', original);
-      void document.body.offsetHeight; // force layout
-      window.dispatchEvent(new Event('resize'));
-      window.dispatchEvent(new Event('scroll'));
-      setTimeout(syncHeader, 350); // after the header transition has finished
-    }, 250);
-  };
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { wasHidden = true; return; }
-    if (wasHidden) { wasHidden = false; refresh(); }
-  });
-  window.addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
 })();
 </script>
 </body>
