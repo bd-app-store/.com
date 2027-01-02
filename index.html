@@ -9203,5 +9203,28 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
   setTimeout(fit, 300);
 })();
 </script>
+<script id="bd-foreground-refresh">
+(() => {
+  const meta = document.querySelector('meta[name="viewport"]');
+  const original = meta ? meta.getAttribute('content') : '';
+  let wasHidden = false, timer = 0;
+  const refresh = () => {
+    // Reset page zoom for a moment, then restore the original tag so pinch-zoom still works
+    if (meta) meta.setAttribute('content', original + ', maximum-scale=1.0');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (meta) meta.setAttribute('content', original);
+      void document.body.offsetHeight; // force layout
+      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event('scroll'));
+    }, 250);
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { wasHidden = true; return; }
+    if (wasHidden) { wasHidden = false; refresh(); }
+  });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
+})();
+</script>
 </body>
 </html>
