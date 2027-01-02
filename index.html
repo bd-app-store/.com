@@ -9153,28 +9153,44 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 })();
 </script>
 
-  <script id="bd-search-autohide">
-  (() => {
-    const header = document.querySelector('body > header');
-    const search = document.getElementById('bdSearchWrap');
-    if (!header || !search) return;
-    const TOP_ZONE = 120;     // never hide near the top, so the page top stays clean
-    const MIN_DELTA = 6;      // ignore tiny jitters
-    let lastY = window.scrollY, ticking = false;
-    const isTyping = () => search.contains(document.activeElement);
-    const update = () => {
-      ticking = false;
-      const y = window.scrollY;
-      const dy = y - lastY;
-      if (y <= TOP_ZONE || isTyping()) { header.classList.remove('bd-sh'); lastY = y; return; }
-      if (dy > MIN_DELTA) { header.classList.add('bd-sh'); lastY = y; }
-      else if (dy < -MIN_DELTA) { header.classList.remove('bd-sh'); lastY = y; }
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    search.addEventListener('focusin', () => header.classList.remove('bd-sh'));
-  })();
-  </script>
+  <style id="bd-header-stages">
+body > header { padding-top: env(safe-area-inset-top, 0px); }
+body > header .bd-appbar, #bdSearchWrap, #categoryChipsBar { overflow: hidden; max-height: 90px; transition: max-height .22s ease, opacity .18s ease; }
+body > header:not(.bd-s2) #categoryChipsBar { max-height: 0 !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; opacity: 0; pointer-events: none; }
+body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { max-height: 0 !important; min-height: 0 !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; opacity: 0; pointer-events: none; }
+</style>
+<script id="bd-header-scroll">
+(() => {
+  const header = document.querySelector('body > header');
+  const search = document.getElementById('bdSearchWrap');
+  const store = document.getElementById('view-store');
+  const main = document.querySelector('main');
+  if (!header || !search || !store || !main) return;
+  let stage = 0, ticking = false, lockUntil = 0;
+  const onStore = () => !store.classList.contains('hidden');
+  const fit = () => {
+    if (!onStore()) { main.style.paddingTop = ''; return; }
+    if (stage === 0) main.style.paddingTop = (header.offsetHeight + 10) + 'px';
+  };
+  const update = () => {
+    ticking = false;
+    if (Date.now() < lockUntil) return;
+    const y = window.scrollY;
+    // ০: অ্যাপবার+সার্চ, ১: শুধু সার্চ, ২: শুধু আইকন
+    let next = !onStore() || y < 40 ? 0 : y < 150 ? 1 : 2;
+    if (search.contains(document.activeElement) && next === 2) next = 1;
+    if (next === stage) return;
+    stage = next; lockUntil = Date.now() + 60;
+    header.classList.toggle('bd-s1', stage === 1);
+    header.classList.toggle('bd-s2', stage === 2);
+    setTimeout(update, 80);
+    if (stage === 0) setTimeout(fit, 260);
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', fit);
+  new MutationObserver(() => { update(); setTimeout(fit, 260); }).observe(store, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(fit, 300);
+})();
+</script>
 </body>
 </html>
