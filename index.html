@@ -2,12 +2,12 @@
 <html lang="bn" class="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <script>
   /* শুধু অ্যাপে (WebView): লোডের সময় স্ক্রিন জুম হয়ে ছোট-বড় হওয়া বন্ধ রাখে, ব্রাউজারে কিছু বদলায় না */
   (() => {
     if (!/^(file|capacitor|ionic):$/.test(location.protocol) && !/;\s*wv\)|\bwv\b|WebView|HopWeb/i.test(navigator.userAgent)) return;
-    document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+    document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no';
     document.documentElement.style.cssText += ';-webkit-text-size-adjust:100%;text-size-adjust:100%';
   })();
   </script>
