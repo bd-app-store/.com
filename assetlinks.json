@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "bd.apps.store",
+        "sha256_cert_fingerprints": ["22:B7:38:30:04:8D:39:14:4A:20:8F:2F:3E:85:02:8D:DB:BE:AE:D0:08:10:6F:30:50:70:B4:F7:DA:C9:91:9E"]
+      }
+    }]
