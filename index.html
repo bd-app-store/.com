@@ -1635,8 +1635,14 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
       <div id="categoryChipsBar" class="grid grid-cols-6 items-center justify-items-center gap-0 w-full overflow-visible pt-3 pb-0.5"></div>
     </div>
   </header>
-  <script>/* পেজ আঁকার আগেই হেডারের আসল উচ্চতা বসানো, যাতে নিচের অংশ লাফ না দেয় */
-  (() => { const h = document.querySelector('body > header'); if (h && h.offsetHeight) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); })();</script>
+  <script>/* পেজ আঁকার আগেই হেডারের আসল উচ্চতা বসানো; ফন্ট ও পুরো পেজ লোড হওয়ার পরেও আবার মেপে নেওয়া, যাতে নিচের অংশ লাফ না দেয় */
+  (() => {
+    const h = document.querySelector('body > header');
+    const set = () => { if (h && h.offsetHeight) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); };
+    set();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+    window.addEventListener('load', set, { once: true });
+  })();</script>
 
   <!-- MAIN CONTENT -->
   <main class="max-w-lg mx-auto px-4 pt-[140px] space-y-5">
@@ -9298,6 +9304,7 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
     if (wasHidden) { wasHidden = false; refresh(); }
   });
   window.addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
+  window.addEventListener('focus', refresh);
 })();
 </script>
 </body>
