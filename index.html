@@ -9272,6 +9272,13 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
   setTimeout(fit, 300);
 })();
 </script>
+<style id="bd-status-bar">
+/* Keep the header clear of the phone's status bar and keep the background in the app's theme colour */
+html { background-color: #F6F8FB; }
+html:not(.light) { background-color: #0B101B; }
+body > header { padding-top: env(safe-area-inset-top, 0px); }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
 <script id="bd-viewport-focus">
 (() => {
   const header = document.querySelector('body > header');
@@ -9292,9 +9299,16 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
 
   // Recalculate positions only; never resize the window or viewport
   const recalcLayout = () => {
+    syncThemeColor();
     applyViewport();
     measureHeader();
     void document.body.offsetHeight;
+  };
+
+  // Keep the browser/status-bar colour in step with the current theme
+  const syncThemeColor = () => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', document.documentElement.classList.contains('light') ? '#F6F8FB' : '#0B101B');
   };
 
   window.addEventListener('focus', recalcLayout);
