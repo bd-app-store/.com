@@ -2497,6 +2497,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
     <div class="relative glass-card modal-surface bg-[#111827] border border-white/15 rounded-2xl p-5 max-w-xs w-full text-center space-y-4">
       <h3 class="text-base font-bold">অ্যাপটি ডিলিট করবেন?</h3>
+      <textarea id="deleteReason" rows="3" maxlength="500" placeholder="ডিলিটের কারণ লিখুন (পাবলিশার দেখবে)" class="w-full rounded-xl bg-slate-800 border border-white/15 p-3 text-sm text-left"></textarea>
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-medium">না</button>
         <button type="button" id="confirmDeleteBtn" class="py-2.5 rounded-xl bg-red-600 text-white text-sm font-semibold">হ্যাঁ, ডিলিট</button>
@@ -3223,7 +3224,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, FacebookAuthProvider, RecaptchaVerifier, signInWithPhoneNumber, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, where, getDocs, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, where, getDocs, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
     const firebaseConfig = {
@@ -3238,7 +3239,10 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const db = getFirestore(app);
+    // আগের ডেটা ফোনে ক্যাশ থাকে, তাই রিফ্রেশে সাথে সাথে দেখায়
+    let db;
+    try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+    catch (err) { console.warn('Offline cache unavailable:', err); db = getFirestore(app); }
 
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -4768,6 +4772,8 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
         const st = s.status || 'pending';
         const badge = st === 'approved'
           ? '<span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">অনুমোদিত ✓</span>'
+          : st === 'removed'
+            ? '<span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25">ডিলিট করা হয়েছে</span>'
           : st === 'rejected'
             ? '<span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25">বাতিল</span>'
             : '<span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/20">যাচাই চলছে</span>';
@@ -5190,7 +5196,7 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     // ==================== NAVIGATION, THEME & PAYMENT ====================
     // ===== Submission reports view: lives inside the app (no page reload) =====
     let subsUnsub = null, subsAll = [], subsLoaded = false, subsFilter = 'all', subsSearch = '', subsArmed = null;
-    const SUB_STATUS_LABEL = { pending: 'অপেক্ষমাণ', approved: 'অনুমোদিত', rejected: 'বাতিল' };
+    const SUB_STATUS_LABEL = { pending: 'অপেক্ষমাণ', approved: 'অনুমোদিত', rejected: 'বাতিল', removed: 'ডিলিট করা' };
 
     function syncSubmissionsListener() {
       if (!isAdminUser(currentUser)) {
@@ -6908,9 +6914,71 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
     };
 
     window.resetAdminForm = () => { publishingSubmissionId = ''; document.getElementById('appForm').reset(); document.getElementById('editAppId').value = ''; window.updateAdminIconPreview(''); document.getElementById('formHeading').textContent = 'নতুন অ্যাপ আপলোড করুন'; document.getElementById('saveAppBtn').textContent = 'পাবলিশ করুন'; document.getElementById('cancelEditBtn').classList.add('hidden'); };
-    window.askDelete = (encId) => { pendingDeleteId = decodeURIComponent(encId); const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'confirmDelete' }); };
+    window.askDelete = (encId) => { document.getElementById('deleteReason').value = ''; pendingDeleteId = decodeURIComponent(encId); const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'confirmDelete' }); };
     window.closeConfirmModal = (fromPopState = false) => { pendingDeleteId = null; const m = document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('confirmModal'); };
-    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => { if (!pendingDeleteId) return; const targetId = pendingDeleteId; try { await deleteDoc(doc(db, 'apps', targetId)); try { const rv = await getDocs(collection(db, 'apps', targetId, 'reviews')); await Promise.all(rv.docs.map(d => deleteDoc(d.ref))); } catch (err) { console.warn('Review cleanup:', err); } showToast('অ্যাপ ডিলিট হয়েছে', 'info'); window.closeConfirmModal(); } catch { showToast('ডিলিট ব্যর্থ', 'error'); } });
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      const targetId = pendingDeleteId;
+      const reason = document.getElementById('deleteReason').value.trim();
+      const btn = document.getElementById('confirmDeleteBtn');
+      btn.disabled = true;
+      try {
+        const appRef = doc(db, 'apps', targetId);
+        const appData = (await getDoc(appRef)).data() || {};
+        let subRef = null;
+        if (appData.sourceSubmissionId) {
+          const ref = doc(db, 'app_submissions', appData.sourceSubmissionId);
+          if ((await getDoc(ref)).exists()) subRef = ref;
+        }
+        if (subRef && !reason) { showToast('পাবলিশারের জন্য ডিলিটের কারণ লিখুন', 'error'); return; }
+        const batch = writeBatch(db);
+        batch.delete(appRef);
+        if (subRef) batch.update(subRef, { status: 'removed', removedReason: reason, removedAt: serverTimestamp() });
+        await batch.commit();
+        try { const rv = await getDocs(collection(db, 'apps', targetId, 'reviews')); await Promise.all(rv.docs.map(d => deleteDoc(d.ref))); } catch (err) { console.warn('Review cleanup:', err); }
+        showToast(subRef ? 'অ্যাপ ডিলিট হয়েছে, পাবলিশার নোটিশ পাবে' : 'অ্যাপ ডিলিট হয়েছে', 'info');
+        window.closeConfirmModal();
+      } catch (err) {
+        console.error('Delete failed:', err);
+        showToast('ডিলিট ব্যর্থ', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // পাবলিশারের জন্য অ্যাপ ডিলিটের নোটিশ
+    let removalUnsub = null;
+    function showRemovalNotice(id, data) {
+      const key = 'bd_removed_seen_' + id;
+      if (localStorage.getItem(key) || document.getElementById(key)) return;
+      const wrap = document.createElement('div');
+      wrap.id = key;
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.75)';
+      const card = document.createElement('div');
+      card.style.cssText = 'background:#fff;color:#111827;border-radius:16px;padding:20px;max-width:340px;width:100%;max-height:80vh;overflow:auto';
+      const title = document.createElement('h3');
+      title.style.cssText = 'font-weight:700;margin-bottom:8px';
+      title.textContent = 'আপনার অ্যাপটি ডিলিট করা হয়েছে';
+      const body = document.createElement('p');
+      body.style.cssText = 'white-space:pre-wrap;font-size:14px';
+      body.textContent = `অ্যাপ: ${data.name || ''}\nকারণ: ${data.removedReason || ''}`;
+      const ok = document.createElement('button');
+      ok.type = 'button';
+      ok.textContent = 'বুঝেছি';
+      ok.style.cssText = 'margin-top:16px;width:100%;padding:10px;border-radius:12px;background:#dc2626;color:#fff;font-weight:600';
+      ok.onclick = () => { localStorage.setItem(key, '1'); wrap.remove(); };
+      card.append(title, body, ok);
+      wrap.append(card);
+      document.body.append(wrap);
+    }
+    onAuthStateChanged(auth, (user) => {
+      if (removalUnsub) { removalUnsub(); removalUnsub = null; }
+      document.querySelectorAll('[id^="bd_removed_seen_"]').forEach(el => el.remove());
+      if (!user) return;
+      removalUnsub = onSnapshot(query(collection(db, 'app_submissions'), where('ownerUid', '==', user.uid)), (snap) => {
+        snap.docs.forEach(d => { const data = d.data(); if (data.status === 'removed') showRemovalNotice(d.id, data); });
+      }, (err) => console.warn('Removal notice:', err));
+    });
 
     // ==================== STORE SORT, REPORTS, SETTINGS & LEGAL ====================
     window.setStoreSort = (mode) => {
@@ -7790,14 +7858,15 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 
     let deepLinkOpened = false;
     onSnapshot(collection(db, 'apps'), (snap) => {
+      if (snap.empty && snap.metadata.fromCache) return; // খালি ক্যাশ: সার্ভারের অপেক্ষা
       window.__bdAppBootResolved = true;
       document.getElementById('loadingState')?.classList.add('hidden');
-      // Skeleton stays for a fixed 1 second, then the page is shown
-      setTimeout(() => document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden'), 1000);
       // Data arrived after the startup watchdog showed a warning: remove the stale warning
       window.bdClearNetFail && window.bdClearNetFail();
       allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderStore(true); renderHeroSlide(heroSlideIndex);
+      // পেছনে পেজ সাজানো শেষ, এবার কঙ্কাল সরাও
+      document.getElementById('pageLoadingOverlay')?.classList.add('is-hidden');
       if (activeTab === 'saved') renderSaved(); if (activeTab === 'admin') renderAdminDashboard();
       window.syncInstalledAppsStatus(false);
       runStoreAlerts();
