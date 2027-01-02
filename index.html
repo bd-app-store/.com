@@ -1635,14 +1635,8 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
       <div id="categoryChipsBar" class="grid grid-cols-6 items-center justify-items-center gap-0 w-full overflow-visible pt-3 pb-0.5"></div>
     </div>
   </header>
-  <script>/* পেজ আঁকার আগেই হেডারের আসল উচ্চতা বসানো; ফন্ট ও পুরো পেজ লোড হওয়ার পরেও আবার মেপে নেওয়া, যাতে নিচের অংশ লাফ না দেয় */
-  (() => {
-    const h = document.querySelector('body > header');
-    const set = () => { if (h && h.offsetHeight) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); };
-    set();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
-    window.addEventListener('load', set, { once: true });
-  })();</script>
+  <script>/* পেজ আঁকার আগেই হেডারের আসল উচ্চতা বসানো, যাতে নিচের অংশ লাফ না দেয় */
+  (() => { const h = document.querySelector('body > header'); if (h && h.offsetHeight) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); })();</script>
 
   <!-- MAIN CONTENT -->
   <main class="max-w-lg mx-auto px-4 pt-[140px] space-y-5">
@@ -9207,10 +9201,6 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
 
 <script id="bd-ui-enhance">
 (() => {
-  const header = document.querySelector('body > header');
-  const fit = () => { if (header && header.offsetHeight && !header.classList.contains('is-scrolled') && !document.body.classList.contains('tab-profile')) document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px'); };
-  if (window.ResizeObserver && header) new ResizeObserver(fit).observe(header);
-  fit();
 
   const form = document.getElementById('publicSubmitForm');
   const stepper = document.getElementById('bdStepper');
@@ -9278,33 +9268,31 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
     if (stage === 0) setTimeout(fit, 450);
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener('resize', fit);
   new MutationObserver(() => { update(); setTimeout(fit, 260); }).observe(store, { attributes: true, attributeFilter: ['class'] });
   setTimeout(fit, 300);
 })();
 </script>
-<script id="bd-foreground-refresh">
+<script id="bd-viewport-focus">
 (() => {
   const meta = document.querySelector('meta[name="viewport"]');
-  const original = meta ? meta.getAttribute('content') : '';
-  let wasHidden = false, timer = 0;
-  const refresh = () => {
-    // Reset page zoom for a moment, then restore the original tag so pinch-zoom still works
-    if (meta) meta.setAttribute('content', original + ', maximum-scale=1.0');
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (meta) meta.setAttribute('content', original);
-      void document.body.offsetHeight; // force layout
-      window.dispatchEvent(new Event('resize'));
-      window.dispatchEvent(new Event('scroll'));
-    }, 250);
+  const baseVp = meta ? meta.getAttribute('content') : '';
+  const header = document.querySelector('body > header');
+  const measure = () => {
+    if (!header || !header.offsetHeight) return;
+    if (header.classList.contains('is-scrolled') || header.classList.contains('bd-s1') || header.classList.contains('bd-s2') || document.body.classList.contains('tab-profile')) return;
+    document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px');
   };
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { wasHidden = true; return; }
-    if (wasHidden) { wasHidden = false; refresh(); }
-  });
-  window.addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
-  window.addEventListener('focus', refresh);
+  const resetViewport = () => {
+    if (meta) { meta.setAttribute('content', ''); void document.body.offsetHeight; meta.setAttribute('content', baseVp); }
+    void document.body.offsetHeight;
+    measure();
+  };
+  window.addEventListener('focus', resetViewport);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resetViewport(); });
+  window.addEventListener('pageshow', resetViewport);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener('load', measure, { once: true });
+  measure();
 })();
 </script>
 </body>
