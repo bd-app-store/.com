@@ -1,7 +1,7 @@
 {
   "background_color": "#ffffff",
   "dir": "ltr",
-  "display": "fullscreen",
+  "display": "standalone",
   "name": "BD Store",
   "orientation": "any",
   "scope": "https://bd-app-store.github.io/.com/",
