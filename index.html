@@ -5228,7 +5228,13 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
       }
       renderProfile();
       showToast('ডাউনলোড লিংক খোলা হয়েছে। ডাউনলোড শেষে ফাইলটি ইনস্টল করুন।', 'success');
-      try { await updateDoc(doc(db, 'apps', id), { downloads: increment(1) }); } catch {}
+      try {
+        // প্রতি অ্যাকাউন্টে একবারই গণনা (Rules দ্বিতীয়বার বাতিল করে)
+        const count = writeBatch(db);
+        count.set(doc(db, 'apps', id, 'downloaders', currentUser.uid), { at: serverTimestamp() });
+        count.update(doc(db, 'apps', id), { downloads: increment(1) });
+        await count.commit();
+      } catch {}
     };
 
     // ==================== NAVIGATION, THEME & PAYMENT ====================
