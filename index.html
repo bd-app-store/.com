@@ -9274,25 +9274,36 @@ body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd
 </script>
 <script id="bd-viewport-focus">
 (() => {
-  const meta = document.querySelector('meta[name="viewport"]');
-  const baseVp = meta ? meta.getAttribute('content') : '';
   const header = document.querySelector('body > header');
-  const measure = () => {
+
+  // Measure the header and apply it to the layout container (no window resize, no meta toggling)
+  const measureHeader = () => {
     if (!header || !header.offsetHeight) return;
     if (header.classList.contains('is-scrolled') || header.classList.contains('bd-s1') || header.classList.contains('bd-s2') || document.body.classList.contains('tab-profile')) return;
     document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px');
   };
-  const resetViewport = () => {
-    if (meta) { meta.setAttribute('content', ''); void document.body.offsetHeight; meta.setAttribute('content', baseVp); }
-    void document.body.offsetHeight;
-    measure();
+
+  // Read the real visible viewport and apply it to the body container
+  const applyViewport = () => {
+    const vv = window.visualViewport;
+    const h = Math.round(vv ? vv.height : window.innerHeight);
+    if (h > 0) document.body.style.minHeight = h + 'px';
   };
-  window.addEventListener('focus', resetViewport);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resetViewport(); });
-  window.addEventListener('pageshow', resetViewport);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  window.addEventListener('load', measure, { once: true });
-  measure();
+
+  // Recalculate positions only; never resize the window or viewport
+  const recalcLayout = () => {
+    applyViewport();
+    measureHeader();
+    void document.body.offsetHeight;
+  };
+
+  window.addEventListener('focus', recalcLayout);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recalcLayout(); });
+  window.addEventListener('pageshow', recalcLayout);
+  if (window.visualViewport) window.visualViewport.addEventListener('scroll', applyViewport, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHeader);
+  window.addEventListener('load', recalcLayout, { once: true });
+  recalcLayout();
 })();
 </script>
 </body>
