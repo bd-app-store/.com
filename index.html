@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+  <script>
+  /* শুধু অ্যাপে (WebView): লোডের সময় স্ক্রিন জুম হয়ে ছোট-বড় হওয়া বন্ধ রাখে, ব্রাউজারে কিছু বদলায় না */
+  (() => {
+    if (!/^(file|capacitor|ionic):$/.test(location.protocol) && !/;\s*wv\)|\bwv\b|WebView|HopWeb/i.test(navigator.userAgent)) return;
+    document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+    document.documentElement.style.cssText += ';-webkit-text-size-adjust:100%;text-size-adjust:100%';
+  })();
+  </script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
   <title>BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড</title>
@@ -1477,6 +1485,8 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
   <style id="bd-viewport-fix">
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+    html, body { margin: 0; }
+    html { height: 100%; padding: 0; }
     body { min-height: 100vh; min-height: 100dvh; }
     @supports (height: 100dvh) {
       .pf-sheet { max-height: 80dvh; }
@@ -1489,6 +1499,31 @@ html:not(.light) .page-loading-overlay .skeleton-box { background: linear-gradie
 /* bottom nav: icons only, ringed upload */
 html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg { width: 24px; height: 24px; padding: 7px 17px; }
 html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding: 5px; border: 2px solid currentColor; border-radius: 50%; }
+/* login after logout */
+.st-btns button.go { background: var(--solid); border-color: var(--solid); color: #fff; }
+.lo-login { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; border-radius: 12px; background: #1d4ed8; color: #fff; font-size: 13px; font-weight: 800; }
+.lo-close { display: block; width: 100%; padding: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+html body #installLoginModal { z-index: 96; }
+/* settings guest avatar */
+#proSettingsModal .st-who u { box-shadow: 0 0 0 4px rgba(255,255,255,.14), 0 8px 18px rgba(3,10,40,.4); }
+#proSettingsModal .st-who u svg.st-av { width: 100%; height: 100%; }
+/* upload plus animation */
+html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { animation: navPlusPulse 2s ease-out infinite; }
+svg.nav-plus path { transform-origin: 12px 12px; animation: navPlusTurn 4s ease-in-out infinite; }
+@keyframes navPlusPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-ink) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+@keyframes navPlusTurn { 0%, 70% { transform: rotate(0); } 90%, 100% { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus, svg.nav-plus path { animation: none; } }
+</style>
+<style id="bd-header-stages">
+body > header .bd-appbar, #bdSearchWrap, #categoryChipsBar { max-height: 110px; transition: max-height .42s cubic-bezier(.4,0,.2,1), min-height .42s cubic-bezier(.4,0,.2,1), margin .42s cubic-bezier(.4,0,.2,1), padding .42s cubic-bezier(.4,0,.2,1), opacity .3s ease, transform .42s cubic-bezier(.4,0,.2,1); }
+body > header > div.max-w-lg { transition: padding .42s cubic-bezier(.4,0,.2,1); }
+body > header:not(.bd-s2) #categoryChipsBar { transform: translateY(12px); }
+body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { transform: translateY(-12px); }
+body > header.bd-s2 > div.max-w-lg { padding-top: 0 !important; padding-bottom: 0 !important; }
+body > header.bd-s2 #categoryChipsBar { margin-top: 0 !important; padding-top: 2px !important; padding-bottom: 4px !important; }
+@media (prefers-reduced-motion: reduce) { body > header .bd-appbar, #bdSearchWrap, #categoryChipsBar, body > header > div.max-w-lg { transition: none; } }
+body > header:not(.bd-s2) #categoryChipsBar { overflow: hidden !important; max-height: 0 !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; opacity: 0; pointer-events: none; }
+body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { overflow: hidden !important; max-height: 0 !important; min-height: 0 !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
@@ -1600,6 +1635,8 @@ html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding
       <div id="categoryChipsBar" class="grid grid-cols-6 items-center justify-items-center gap-0 w-full overflow-visible pt-3 pb-0.5"></div>
     </div>
   </header>
+  <script>/* পেজ আঁকার আগেই হেডারের আসল উচ্চতা বসানো, যাতে নিচের অংশ লাফ না দেয় */
+  (() => { const h = document.querySelector('body > header'); if (h && h.offsetHeight) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); })();</script>
 
   <!-- MAIN CONTENT -->
   <main class="max-w-lg mx-auto px-4 pt-[140px] space-y-5">
@@ -2542,16 +2579,20 @@ html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding
         </svg>
       </div>
       <div class="space-y-1">
-        <h3 class="text-base font-extrabold">আপনি কি লগআউট করতে চান?</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।</p>
+        <h3 id="logoutTitle" class="text-base font-extrabold">আপনি কি লগআউট করতে চান?</h3>
+        <p id="logoutText" class="text-xs text-slate-400 leading-relaxed">লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।</p>
       </div>
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
+      <div id="logoutAskRow" class="grid grid-cols-2 gap-2.5 pt-1">
         <button type="button" onclick="closeLogoutConfirmModal()" class="py-2.5 rounded-xl bg-slate-800/80 text-slate-300 border border-white/10 text-xs font-bold active:scale-95 transition">
           না, বাতিল
         </button>
         <button type="button" onclick="confirmLogout()" class="py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-lg shadow-red-900/30 active:scale-95 transition">
           হ্যাঁ, লগআউট
         </button>
+      </div>
+      <div id="logoutDoneRow" class="hidden space-y-2 pt-1">
+        <button type="button" onclick="loginAfterLogout()" class="lo-login"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span id="loLoginText">সরাসরি লগইন করুন</span></button>
+        <button type="button" onclick="closeLogoutConfirmModal()" class="lo-close">বন্ধ করুন</button>
       </div>
     </div>
   </div>
@@ -6399,7 +6440,22 @@ html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding
     };
 
 
+    function setLogoutPopup(done) {
+      const en = currentLang === 'en';
+      document.getElementById('logoutAskRow').classList.toggle('hidden', done);
+      document.getElementById('logoutDoneRow').classList.toggle('hidden', !done);
+      document.getElementById('logoutTitle').textContent = done ? (en ? 'You are logged out' : 'লগআউট সম্পন্ন হয়েছে') : (en ? 'Do you want to log out?' : 'আপনি কি লগআউট করতে চান?');
+      document.getElementById('logoutText').textContent = done ? (en ? 'Log in again with one tap.' : 'আবার লগইন করতে নিচের বোতামে চাপুন।')
+        : (en ? 'Logging out will require signing in again for install permissions, reviews, and admin tools.' : 'লগআউট করলে অ্যাপ ইনস্টল পারমিশন, রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।');
+      document.getElementById('loLoginText').textContent = en ? 'Log in now' : 'সরাসরি লগইন করুন';
+      document.querySelector('.lo-close').textContent = en ? 'Close' : 'বন্ধ করুন';
+    }
+    window.loginAfterLogout = () => {
+      window.closeLogoutConfirmModal(true);
+      window.openLoginScreen();
+    };
     window.openLogoutConfirmModal = () => {
+      setLogoutPopup(false);
       const m = document.getElementById('logoutConfirmModal');
       m.classList.remove('hidden'); m.classList.add('flex');
       syncBodyScrollLock();
@@ -6412,10 +6468,9 @@ html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding
       if (!fromPopState) cleanupModalHistoryEntry('logoutConfirmModal');
     };
     window.confirmLogout = async () => {
-      window.closeLogoutConfirmModal(true);
       await signOut(auth);
       if (activeTab === 'admin') window.switchTab('store');
-      showToast('লগআউট সম্পন্ন হয়েছে', 'info');
+      setLogoutPopup(true);
     };
 
     let pendingProfilePhotoDataUrl = null;
@@ -7612,9 +7667,25 @@ html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding
     const stCard = (html, title = '') => `${title ? `<h3>${title}</h3>` : ''}<section>${html}</section>`;
     const stLink = (href, title, desc) => `<a class="st-row" href="${href}" target="_blank" rel="noopener noreferrer"><span><b>${title}</b><small>${desc}</small></span><i class="st-ch">${stIcon('next')}</i></a>`;
 
+    const ST_GUEST_AVATAR = `<svg class="st-av" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="avBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#c3d0ee"/></linearGradient>
+        <linearGradient id="avBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6fd8"/><stop offset="1" stop-color="#1b2f86"/></linearGradient>
+        <radialGradient id="avHead" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#7f9bea"/><stop offset="1" stop-color="#27429f"/></radialGradient>
+        <clipPath id="avClip"><circle cx="32" cy="32" r="32"/></clipPath>
+      </defs>
+      <g clip-path="url(#avClip)">
+        <rect width="64" height="64" fill="url(#avBg)"/>
+        <path d="M8 66c0-15 10-24 24-24s24 9 24 24z" fill="url(#avBody)"/>
+        <path d="M24 43l8 9 8-9-3-2H27z" fill="#fff"/>
+        <path d="M27 34h10v8c-2 3-8 3-10 0z" fill="#3552b4"/>
+        <circle cx="32" cy="25" r="12.5" fill="url(#avHead)"/>
+      </g>
+    </svg>`;
+
     function stMain() {
       const name = currentUser ? (currentUser.displayName || currentUser.email?.split('@')[0] || 'User') : stL('অতিথি ব্যবহারকারী', 'Guest user');
-      const avatar = currentUser ? `<img src="${escapeHTML(getEffectiveUserPhoto(currentUser))}" alt="">` : escapeHTML(name.charAt(0));
+      const avatar = currentUser ? `<img src="${escapeHTML(getEffectiveUserPhoto(currentUser))}" alt="">` : ST_GUEST_AVATAR;
       const tile = (key, icon, title, sub, on) => `<button type="button" class="st-tile ${on ? 'on' : ''}" role="switch" aria-checked="${on}" data-act="toggle:${key}"><span><i>${stIcon(icon)}</i>${stSwitch(on)}</span><b>${title}</b><small>${sub}</small></button>`;
       const state = (on) => on ? 'চালু আছে' : 'বন্ধ আছে';
       const dark = !document.documentElement.classList.contains('light');
@@ -7642,7 +7713,7 @@ html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding
           + stRow('page:support', 'chat', 'লাইভ সাপোর্ট', stL('হোয়াটসঅ্যাপ, ইমেইল, কল', 'WhatsApp, email, call'))
           + stRow('page:report', 'flag', 'মতামত ও রিপোর্ট', 'সমস্যা বা পরামর্শ জানান')
           + stRow('share', 'share', 'স্টোর শেয়ার করুন', 'বন্ধুদের আমন্ত্রণ জানান'), 'প্রাইভেসি ও সাপোর্ট')}
-        <div class="st-btns"><button type="button" data-act="reset">${stIcon('reset')}রিসেট</button><button type="button" id="settingsLogoutBtn" class="red ${currentUser ? '' : 'hidden'}" data-act="logout">${stIcon('out')}লগআউট</button></div>
+        <div class="st-btns"><button type="button" data-act="reset">${stIcon('reset')}রিসেট</button><button type="button" id="settingsLogoutBtn" class="red ${currentUser ? '' : 'hidden'}" data-act="logout">${stIcon('out')}লগআউট</button>${currentUser ? '' : '<button type="button" id="settingsLoginBtn" class="go" data-act="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>' + stL('লগইন', 'Log in') + '</button>'}</div>
         <p class="st-foot">BD App Store • v6.3</p>`;
     }
 
@@ -7898,6 +7969,7 @@ html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding
       } else if (type === 'install') return window.openPwaInstallPopup();
       else if (type === 'share') await window.shareStore();
       else if (type === 'logout') return window.openLogoutConfirmModal();
+      else if (type === 'login') return window.openLoginScreen();
       else if (type === 'legal') return window.openLegalDoc(key);
       else if (type === 'sync') await window.syncInstalledAppsStatus(true);
       else if (type === 'clearCache') await window.clearAppCaches();
@@ -9171,17 +9243,7 @@ html body #bottomNavGrid#bottomNavGrid > button.nav-btn > svg.nav-plus { padding
 })();
 </script>
 
-  <style id="bd-header-stages">
-body > header .bd-appbar, #bdSearchWrap, #categoryChipsBar { max-height: 110px; transition: max-height .42s cubic-bezier(.4,0,.2,1), min-height .42s cubic-bezier(.4,0,.2,1), margin .42s cubic-bezier(.4,0,.2,1), padding .42s cubic-bezier(.4,0,.2,1), opacity .3s ease, transform .42s cubic-bezier(.4,0,.2,1); }
-body > header > div.max-w-lg { transition: padding .42s cubic-bezier(.4,0,.2,1); }
-body > header:not(.bd-s2) #categoryChipsBar { transform: translateY(12px); }
-body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { transform: translateY(-12px); }
-body > header.bd-s2 > div.max-w-lg { padding-top: 0 !important; padding-bottom: 0 !important; }
-body > header.bd-s2 #categoryChipsBar { margin-top: 0 !important; padding-top: 2px !important; padding-bottom: 4px !important; }
-@media (prefers-reduced-motion: reduce) { body > header .bd-appbar, #bdSearchWrap, #categoryChipsBar, body > header > div.max-w-lg { transition: none; } }
-body > header:not(.bd-s2) #categoryChipsBar { overflow: hidden !important; max-height: 0 !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; opacity: 0; pointer-events: none; }
-body > header.bd-s1 .bd-appbar, body > header.bd-s2 .bd-appbar, body > header.bd-s2 #bdSearchWrap { overflow: hidden !important; max-height: 0 !important; min-height: 0 !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; opacity: 0; pointer-events: none; }
-</style>
+  
 <script id="bd-header-scroll">
 (() => {
   const header = document.querySelector('body > header');
